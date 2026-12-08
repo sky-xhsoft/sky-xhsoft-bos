@@ -14,9 +14,9 @@
 
 ## 3. 核心界面模块
 
-1. **菜单与首页（`MenuDesigner.vue`）**：
-   - 左侧拖拽编排应用侧栏菜单分组与菜单项（关联 `table:` / `portal:` / `custom:` 入口与打开容器）；
-   - 设置应用默认首页（如门户页或看板页）及可见性策略（二选一：跟随菜单授权 vs 独立子系统白名单）。
+1. **菜单与首页（`MenuDesigner.vue`，复用 `1064_navigation_urls.sql` 存量列）**：
+   - 左侧拖拽编排应用侧栏菜单分组（`sys_tablecategory` / `sys_accordion`）与菜单项（`sys_directory.url`，支持 `table:<name>[?layout=<key>]`、`portal:<id>`、`report:<id>[?template=1]`、`<ns>:<name>[?k=v]` 及默认打开容器参数），同步支持配置 `sys_subsystem.sidebar_style`（存量列 `189126`）；
+   - 设置应用默认首页（读写存量列 `sys_subsystem.url` 与 `sys_subsystem.nav_home` `189900`）及可见性策略（二选一：跟随菜单授权 vs 独立子系统白名单）。
 2. **授权与诊断（`PermissionDraftMatrix.vue`）**：
    - 复用并升级权限矩阵，明确标注“当前操作写入授权草稿，发布后生效”；
    - 右侧抽屉集成“有效权限模拟器”（调用 `V2-04` 接口）。
