@@ -382,10 +382,10 @@ onUnmounted(() => {
   </main>
   <div v-else class="app-shell">
     <header class="topbar">
-      <a class="brand shell-brand" href="/" aria-label="sky-xhsoft-bos 首页" @click.prevent="setHome(true)">
+      <a class="brand shell-brand" href="/" aria-label="SKY-BOS 首页" @click.prevent="setHome(true)">
         <span class="brand-mark">X</span>
         <span>
-          sky-xhsoft-bos
+          SKY-BOS
           <span class="brand-dot">.</span>
         </span>
       </a>
