@@ -1,0 +1,4 @@
+<jasperReport name="@report_name" pageWidth="595" pageHeight="842">
+  <!--fields-->
+  <title><band height="@title_band_height"><!--object_detail--></band></title>
+</jasperReport>

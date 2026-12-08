@@ -1,0 +1,4088 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "XH-SKY R0 API",
+    "version": "0.1.0",
+    "description": "动态实体字段以GET /api/meta/{table}为契约；未发布表/字段不可访问；只写xhsky_dev数据库。"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8090"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "xhsky_session"
+      }
+    },
+    "schemas": {
+      "WReferenceRule": {
+        "type": "object",
+        "description": "有序集合操作：filter 与 ids 二选一；后操作覆盖。filter 只能使用被引用表已发布字段，禁止嵌套 rules 或 SQL。",
+        "properties": {
+          "filter": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "exclude": {
+            "type": "boolean"
+          },
+          "label": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      },
+      "WReferenceSelection": {
+        "type": "object",
+        "description": "查询可提交紧凑 rules；对象保存时在事务内解析为关联子表快照，_revision 防止覆盖并发修改。labels 为显示信息，不参与授权。",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "excluded_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "excluded_labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "exclude": {
+            "type": "boolean"
+          },
+          "rules": {
+            "type": "array",
+            "maxItems": 64,
+            "items": {
+              "$ref": "#/components/schemas/WReferenceRule"
+            }
+          },
+          "_revision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "ReadListQuery": {
+        "type": "object",
+        "required": ["filter", "sort", "direction", "page_size", "layout"],
+        "properties": {
+          "filter": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "sort": {
+            "type": "string"
+          },
+          "direction": {
+            "type": "string"
+          },
+          "page_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "layout": {
+            "type": "integer"
+          }
+        }
+      },
+      "ReadListResult": {
+        "type": "object",
+        "required": ["rows", "total"],
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "page": {
+            "type": "integer"
+          },
+          "page_size": {
+            "type": "integer"
+          },
+          "start": {
+            "type": "integer"
+          },
+          "tree": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "subtotal": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "subtotal_unavailable": {
+            "type": "boolean",
+            "description": "optional小计计算失败；行、total和查询仍有效"
+          }
+        }
+      },
+      "ReadListScreen": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ReadListResult"
+          },
+          {
+            "type": "object",
+            "required": ["model", "query"],
+            "properties": {
+              "model": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "query": {
+                "$ref": "#/components/schemas/ReadListQuery"
+              }
+            }
+          }
+        ]
+      },
+      "ReadObjectScreen": {
+        "type": "object",
+        "required": ["model", "record"],
+        "properties": {
+          "model": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "record": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "parent_key": {
+            "type": "string",
+            "description": "经过原parent校验的固定外键；没有父上下文时省略"
+          }
+        }
+      },
+      "ReadRecordCounts": {
+        "type": "object",
+        "required": ["tabs", "counts"],
+        "properties": {
+          "tabs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "按发布关联顺序，逐表Q权限与主记录FILTER后可见的页签"
+          },
+          "counts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "description": "只包含可计数的已授权子表，缺失表示不可用，不能解释为0；空表明确为0"
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/api/time-rules/{id}/upcoming": {
+      "get": {
+        "summary": "时间规则到期预测（H5）：按已发布规则的锚点、偏移、条件计算窗口内将触发的记录与时间；以调用者身份读取；即时事件规则返回 422",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "name": "within",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "description": "72h、90m、3d 等，范围 (0, 90d]"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "默认 100，上限 500"
+          },
+          {
+            "name": "occurrence",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "next（默认）或 first"
+          },
+          {
+            "name": "scope_field",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "与 scope_ids 同时提供"
+          },
+          {
+            "name": "scope_ids",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "逗号分隔，最多 1000 个"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "表或记录权限不足"
+          },
+          "404": {
+            "description": "未发布、已停用或不可见"
+          },
+          "422": {
+            "description": "即时事件规则"
+          }
+        }
+      }
+    },
+    "/api/forms/{id}/time-rules/upcoming": {
+      "get": {
+        "summary": "表单全部已发布时间规则的到期预测（H5）；rule 按规则键取其中一条",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          },
+          {
+            "name": "within",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "rule",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "occurrence",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "scope_field",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "scope_ids",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功"
+          },
+          "400": {
+            "description": "参数无效"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "表或记录权限不足"
+          },
+          "404": {
+            "description": "未发布、已停用或不可见"
+          }
+        }
+      }
+    },
+    "/api/data/{table}/{id}/legend-choices": {
+      "get": {
+        "summary": "AD_TABLE 显示图例草稿候选",
+        "description": "仅 table=ad_table。按已发布的表/字段和对象Q权限读取当前表草稿字段，返回选项组含非空CSS的启用字段。新增表尚无候选。候选与保存不发布配置。",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["ad_table"]
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "按字段顺序排列的候选",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["value", "label"],
+                    "properties": {
+                      "value": {
+                        "type": "string"
+                      },
+                      "label": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "表、字段或对象不可访问"
+          },
+          "404": {
+            "description": "此表不支持图例配置"
+          }
+        }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "summary": "服务与数据库健康",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [],
+        "security": []
+      }
+    },
+    "/api/login": {
+      "post": {
+        "summary": "登录并设置8小时会话",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["username", "password"],
+                "properties": {
+                  "username": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/me": {
+      "get": {
+        "summary": "当前用户、显示名与CSRF令牌",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [],
+        "security": [
+          {
+            "session": []
+          }
+        ]
+      }
+    },
+    "/api/logout": {
+      "post": {
+        "summary": "撤销当前会话",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-XHSKY-CSRF",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "登录/me返回的csrf"
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/menu": {
+      "get": {
+        "summary": "启用链和Q权限过滤的有序菜单；受管目录项的 target 可为 {kind:\"page\",page_key,props} 或 {kind:\"report\",report_id,bound_template,table}（H2），受控虚拟表单项带 source_key",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true,
+                    "properties": {
+                      "aliasname": {
+                        "type": "string",
+                        "description": "AD_TABLE.ALIASNAME；快捷码按大小写不敏感的精确/前缀匹配查找菜单"
+                      },
+                      "icon": {
+                        "type": "string",
+                        "description": "AD_TABLE.AD_ACCORDION_IMG；仅 http/https 或单斜线开头的相对路径，空或非法值返回空串；加载失败显示原菜单图标"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [],
+        "security": [
+          {
+            "session": []
+          }
+        ]
+      }
+    },
+    "/api/files": {
+      "post": {
+        "summary": "上传字段文件：缺省kind=image（PNG/JPEG/GIF/WebP≤5MB）；kind=attachment按内容识别PDF、Office、文本/CSV、ZIP、常见图片≤20MB，拒绝HTML/SVG/脚本/可执行及宏。需登录与X-XHSKY-CSRF；同租户同内容同用途同原名去重（图片忽略原名），刷新24小时宽限期。清理扫描image/file物理列；失效或跨租户地址保存返回422。file字段仅允许http/https或/api/files/<id>",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["image", "attachment"],
+              "default": "image"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["file"],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["url"],
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "pattern": "^/api/files/[0-9a-f]{32}$"
+                    },
+                    "content_type": {
+                      "type": "string"
+                    },
+                    "filename": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "integer"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": ["image", "attachment"]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "未选择文件或上传内容无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CSRF或来源无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "图片超过5MB或附件超过20MB",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "文件类型不支持或不是multipart",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "空文件",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/files/{id}": {
+      "get": {
+        "summary": "读取文件（登录且同租户）：图片inline，附件attachment并带UTF-8 filename*；嗅探Content-Type、nosniff、CSP sandbox与private缓存。metadata=1只返回url/filename/size/content_type/kind JSON",
+        "parameters": [
+          {
+            "name": "metadata",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "enum": [1]
+            },
+            "description": "只返回文件元数据JSON，不读取二进制内容"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{32}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "文件内容，或metadata=1的文件元数据",
+            "content": {
+              "application/pdf": {},
+              "application/zip": {},
+              "application/octet-stream": {},
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    },
+                    "filename": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "integer"
+                    },
+                    "content_type": {
+                      "type": "string"
+                    },
+                    "kind": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "image/png": {},
+              "image/jpeg": {},
+              "image/gif": {},
+              "image/webp": {}
+            }
+          },
+          "401": {
+            "description": "未登录",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "文件不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/meta/{table}": {
+      "get": {
+        "summary": "自描述模型：字段、MASK、引用、布局、默认视图、子表、UI扩展声明",
+        "description": "tabs来自AD_REFBYTABLE，保留配置顺序、FILTER与权限。display_mode=I 在对象字段下方，T（默认）与对象信息并列。assoc=1在两种位置直接显示单对象表单，不受inline列表编辑模式影响；零条提供有权限的新建入口，多条显示冲突。读取先查关联ID再GET完整对象；POST/PATCH在统一写入路径阻止同一父键第二条（409，包括无parent参数的直接写入）。一对一可独立保存，也随主对象先主后子分事务保存，子失败保留草稿。assoc=n时inline仅控制列表编辑：Y下方新增/修改面板，B提示并按Y降级，N/空按is_menu_object决定单对象，NP允许、NS禁止。两种位置共用parent_table/parent_id固定父键与权限接口。",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "page": {
+                      "type": "string",
+                      "description": "发布版 AD_TABLE.URL 的站内定制页面声明。前端仅挂载注册页面，未知标识显示配置错误并回退通用列表。"
+                    },
+                    "row_url": {
+                      "type": "string",
+                      "description": "AD_TABLE.URL 配置的记录链接，打开已有记录时附加其 ID。"
+                    },
+                    "row_target": {
+                      "type": "string",
+                      "description": "记录链接的可选目标窗口。"
+                    },
+                    "tabs": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "table": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "foreign_key": {
+                            "type": "string"
+                          },
+                          "assoc": {
+                            "type": "string",
+                            "enum": ["1", "n"]
+                          },
+                          "inline": {
+                            "type": "string",
+                            "enum": ["Y", "N", "B", "NP", "NS", ""]
+                          },
+                          "display_mode": {
+                            "type": "string",
+                            "enum": ["I", "T"],
+                            "default": "T"
+                          },
+                          "is_menu_object": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    },
+                    "initialize_empty": {
+                      "type": "boolean",
+                      "description": "AD_TABLESQL在M权限下可从AD_TABLE父对象显式初始化空记录，仍保持MQ；不是通用新增权限。"
+                    },
+                    "configured_mask": {
+                      "type": "string",
+                      "description": "表的原始功能配置（权限过滤前），仅用于区分菜单未配置与权限不足；授权仍以mask和服务端检查为准。P/U表示取消提交，不是打印。"
+                    },
+                    "ui": {
+                      "type": "object",
+                      "description": "受控模板插件声明；详见 docs/领域/通用模板-展示配置.md，不授予权限或执行代码",
+                      "additionalProperties": {
+                        "type": ["string", "boolean"]
+                      }
+                    },
+                    "path": {
+                      "type": "string",
+                      "description": "元数据所属子系统 / 表类别路径"
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": ["text", "number", "date"],
+                            "description": "兼容字段类型；DATE 与 DATETIME 均为 date，通过 datetime 标志区分。"
+                          },
+                          "coltype": {
+                            "type": "string",
+                            "description": "AD_COLUMN.COLTYPE 原始类型；合计按 NUMBER(p,s) 的 s 位固定小数显示，NUMBER(p) 为整数，缺省保留最多六位小数。"
+                          },
+                          "datetime": {
+                            "type": "boolean",
+                            "default": false,
+                            "description": "COLTYPE 以 DATETIME 开头时为 true。前端按浏览器本地时区显示/编辑到秒，并提交带本地时区偏移的 RFC3339；服务端按绝对时刻存储。服务端仍兼容 YYYY-MM-DD HH:mm:ss、datetime-local（秒或分钟）等无时区值，按 UTC 解析；兼容日期值按 UTC 零点解析。DATE 字段保持原行为。"
+                          },
+                          "display_type": {
+                            "type": "string",
+                            "description": "既有 AD_COLUMN.displaytype；包含 radio/check/select/checkbox-group/multiselect/popup-multi/json/xml/richtext；richtext保存时按HTML白名单清洗后校验长度，xml按格式良好的单根XML校验（不支持DTD），错误含行列位置。richtext图片支持http/https与站内/api/files/<id>，链接另支持mailto。"
+                          },
+                          "multiple": {
+                            "type": "boolean",
+                            "description": "多值语义；由已发布属性或多选显示类型确定"
+                          },
+                          "display_rows": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "description": "AD_COLUMN.DISPLAYROWS；未配置时普通字段 1，长度 >256 的文本默认 6。正数配置覆盖默认行数。"
+                          },
+                          "display_cols": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "description": "AD_COLUMN.DISPLAYCOLS；对象页跨字段位数，按当前每行列数封顶。未配置普通字段 1，长度 >128 的文本默认 2。"
+                          },
+                          "display_width": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "description": "AD_COLUMN.DISPLAYWIDTH（charsPerRow）；输入宽度依据，受容器宽度限制。未配置：单列 20、单行多列 80、多行多列 60。"
+                          },
+                          "comments": {
+                            "type": "string",
+                            "description": "AD_COLUMN.COMMENTS，作为纯文本说明。"
+                          },
+                          "show_comments": {
+                            "type": "boolean",
+                            "description": "AD_COLUMN.SHOW_COMMENTS=Y 时为 true；N/空为 false。对象字段旁仅在 true 时显示 comments。"
+                          }
+                        },
+                        "additionalProperties": true,
+                        "required": [
+                          "display_rows",
+                          "display_cols",
+                          "display_width",
+                          "comments",
+                          "show_comments"
+                        ]
+                      }
+                    },
+                    "tree": {
+                      "type": "object",
+                      "description": "ISTREE=Y 且结构字段至少在主列表(scene=4)或子表(scene=5)可读时返回；各列表按其场景分别启用。父字段引用本表PK、汇总字段为是否选项；未授权时使用普通列表。",
+                      "required": ["parent", "summary"],
+                      "properties": {
+                        "parent": {
+                          "type": "string",
+                          "description": "父节点字段键"
+                        },
+                        "summary": {
+                          "type": "string",
+                          "description": "汇总标识字段键：Y 汇总，N 明细"
+                        }
+                      }
+                    },
+                    "real_table": {
+                      "type": "string",
+                      "description": "可选：受控发布的真实存储表名。逻辑表保留自身名称、ID、字段子集、标签、布局、目录及菜单身份；表操作、字段MASK/grade、FILTER、目录行范围与租户/组织范围须与真实表取交集。运行时修改 REALTABLE_ID 不能改变已发布映射（422）。"
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ]
+      }
+    },
+    "/api/data/{table}/initialize": {
+      "post": {
+        "summary": "显式初始化表SQL空记录",
+        "description": "仅支持ad_tablesql，要求parent_table=ad_table、已存在父记录的M权限、子表MQ中的M权限及有效一对一关系。固定父键、审计字段和可用标志，不接收业务字段，不执行SQL或回调。重复调用返回原记录，不覆盖已有文本；隐藏记录不可越权返回。普通POST仍受MQ限制。",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["ad_tablesql"]
+            }
+          },
+          {
+            "name": "parent_table",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["ad_table"]
+            }
+          },
+          {
+            "name": "parent_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "空记录已初始化，返回id"
+          },
+          "200": {
+            "description": "已有记录，返回id"
+          },
+          "400": {
+            "description": "父上下文或一对一关系无效"
+          },
+          "403": {
+            "description": "无父或子记录读写权限"
+          },
+          "404": {
+            "description": "不支持的表或父记录不存在"
+          }
+        }
+      }
+    },
+    "/api/data/{table}": {
+      "get": {
+        "summary": "通用列表：分页、排序、结构化过滤、固定父记录",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ReadListResult"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ReadListScreen"
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-XHSKY-Policy-Version": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "同一事务的发布版本"
+              },
+              "X-XHSKY-Schema-Version": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "同一事务的发布版本"
+              },
+              "X-XHSKY-Context-Version": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "同一事务的发布版本"
+              }
+            }
+          },
+          "400": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "页码（从1开始）；给出 start 时忽略"
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "原 XH-SKY 起始行（从0开始，pc.scrollPage）；-1 为末页，即最后 page_size 行（start = total - page_size）；超出范围按末页处理；响应返回实际 start"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "1..100，默认20"
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "已发布字段键，逗号分隔，先后即排序优先级；引用使用权限内显示值；同值以ID升序稳定排序"
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "与sort字段逐项对应的asc/desc（逗号分隔），省略时全升序；数量不符、重复字段或未发布字段返回400"
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "JSON：文本、数值/日期范围、选项数组 IN、引用 WReferenceSelection；rules 按当前权限和来源固定过滤重新编译，参数化查询；总长度最多12000字节。；{\"input\": 文本} 按原 XH-SKY 条件语法解析（QueryUtils.toSQLClause / Expression.parseORExpr：= != * ? % is null in、数字 > < >= <= ~、日期 YYYYMMDD 与 ~ 区间；空格/逗号分隔为“或”，超过 20 项为 IN；引用字段匹配被引用表录入键；大写字段转大写）；{\"quick\": 文本} 为子表快速查找（单一条件，不拆分）"
+          },
+          {
+            "name": "parent_table",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "parent_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subtotal",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["1", "only", "optional"]
+            },
+            "description": "1返回行和总合计；only只返回总合计；optional同一次请求附带小计，使用savepoint隔离小计失败（subtotal_unavailable=true），不丢弃成功行。均沿用同一授权查询与ISBIG守卫；UI保留独立only异步读取，避免延迟小计阻塞列表行。显式1/only错误仍使请求失败。"
+          },
+          {
+            "name": "subtotal_request",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "客户端合计请求批次，用于区分同条件刷新时的在途GET；服务端不将此值用于筛选或授权。"
+          },
+          {
+            "name": "tree",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["0", "1"]
+            },
+            "description": "1 请求完整的授权树结果，复用筛选、目录/租户行范围与字段权限；忽略分页偏移，最多5000条，超过返回422并要求缩小查询。结构字段不可读或未启用树返回422；默认仍为普通分页。"
+          },
+          {
+            "name": "screen",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["1"]
+            },
+            "description": "1返回列表首屏聚合；采用个人默认QLC、展示页大小和排序，filter覆盖QLC默认条件，start=0，默认不等待小计；仅显式subtotal=optional时附带小计。compact=1选择子表默认10行，否则20行。query返回实际采用的状态；后续翻页/排序保留原参数语义，不带screen。"
+          },
+          {
+            "name": "custom_page",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["1"]
+            },
+            "description": "与 screen=1 一起用于表级页面。若发布模型声明了已注册的定制页面，则返回 model、query 和空行，页面使用各自授权的数据入口。其他声明仍执行通用列表查询。"
+          },
+          {
+            "name": "compact",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["0", "1"]
+            },
+            "description": "仅screen=1首屏使用；1表示子表布局场景和默认10行，元数据pagesize优先"
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "description": " 逻辑表查询所有入口（单对象、引用、合计、导出、批改、复制与子表）均保留真实表及逻辑表权限/行范围交集，字段能力亦取交集。"
+      },
+      "post": {
+        "summary": "元数据校验后创建，返回{id}",
+        "description": " 受控逻辑表显式写入真实表，双方字段约束均校验；真实表隐藏/省略字段的必填、默认及服务端赋值仍生效。本层回调未配置时沿用已注册真实表回调，未注册回调拒绝执行。写入前及回调后检查权限与行范围，失败整事务回滚。树节点禁止自指/环、有子节点的汇总不能改成明细；父路径必须可读，必要时须有父行修改权限才能自动提升汇总。移动/删除最后一个子节点不自动降级旧父节点。",
+        "responses": {
+          "400": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "parent_table",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "parent_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-XHSKY-CSRF",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "登录/me返回的csrf"
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/data/{table}/{id}": {
+      "get": {
+        "summary": "对象详情（含引用显示值）",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": true
+                    },
+                    {
+                      "$ref": "#/components/schemas/ReadObjectScreen"
+                    }
+                  ]
+                }
+              }
+            },
+            "headers": {
+              "X-XHSKY-Policy-Version": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "同一事务的发布版本"
+              },
+              "X-XHSKY-Schema-Version": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "同一事务的发布版本"
+              },
+              "X-XHSKY-Context-Version": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "同一事务的发布版本"
+              }
+            }
+          },
+          "400": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "screen",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["1"]
+            },
+            "description": "1返回{model,record,parent_key?}；model与GET /meta语义一致，record与普通GET语义一致，逐项保留记录权限、字段权限、父对象和固定父键校验。"
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ]
+      },
+      "patch": {
+        "description": "AD_COLUMN.NAME由服务端自动生成upper(所属表NAME + 点号 + 完整DBNAME)，支持关联链、hr及表达式文本，并替换${TABLE}；客户端按MASK/trigger只读。受控修改DBNAME或所属表、表NAME变化时在同一事务同步字段NAME；表NAME与所属表的默认修改MASK仍按原系统限制。PATCH 只提交修改字段；长度、格式、正则、JSON/XML 等值规则只校验提交值。richtext提交值先清洗HTML白名单再检查长度/必填；只读展示仍须前端二次清洗。可编辑且可见的必填字段即使未提交，也须在原记录中非空（纯空白视为空）；未修改字段的其他历史值不重验。字符串长度以 Unicode 字符数计，新增仍完整校验。受控逻辑表显式写入真实表，双方字段约束均校验；真实表隐藏/省略字段的必填、默认及服务端赋值仍生效。本层回调未配置时沿用已注册真实表回调，未注册回调拒绝执行。写入前及回调后检查权限与行范围，失败整事务回滚。树节点禁止自指/环、有子节点的汇总不能改成明细；父路径必须可读，必要时须有父行修改权限才能自动提升汇总。移动/删除最后一个子节点不自动降级旧父节点。",
+        "summary": "仅更新已发布、MASK可写字段",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "parent_table",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "parent_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-XHSKY-CSRF",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "登录/me返回的csrf"
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "引用保护的删除",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-XHSKY-CSRF",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "登录/me返回的csrf"
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "description": " 逻辑入口检查真实表删除权限与行范围，在真实存储删除；引用检查覆盖同一存储的逻辑别名。树节点仍有子节点时409，失败保留原数据。"
+      }
+    },
+    "/api/references/{table}": {
+      "get": {
+        "summary": "引用AK/DK候选；来源字段动态过滤与通用列表、写入校验一致",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "label": {
+                        "type": "string"
+                      },
+                      "ak": {
+                        "type": "string",
+                        "description": "当前权限下可读的目标AK；未发布或不可读时省略"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ak",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "source_table",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "source_field",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "record",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "description": "record是URL编码的依赖字段JSON，不是SQL。ak精确匹配AK；id精确查ID。来源参数成对使用。通用/data列表也可接受source_table/source_field/record作为引用弹窗附加约束。"
+      }
+    },
+    "/api/favorites": {
+      "get": {
+        "summary": "当前用户可访问的收藏",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [],
+        "security": [
+          {
+            "session": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "幂等添加收藏",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-XHSKY-CSRF",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "登录/me返回的csrf"
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["table"],
+                "properties": {
+                  "table": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/favorites/{table}": {
+      "delete": {
+        "summary": "删除本人收藏",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-XHSKY-CSRF",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "登录/me返回的csrf"
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ]
+      }
+    },
+    "/api/views/{table}": {
+      "post": {
+        "summary": "保存个人/共享视图、设置默认视图或删除（查询模板定义）；字段可为引用链（TABLE.COL;COL2），key 由服务端生成",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-XHSKY-CSRF",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "登录/me返回的csrf"
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "default_id": {
+                    "type": "integer"
+                  },
+                  "default": {
+                    "type": "boolean"
+                  },
+                  "view": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "conditions": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      },
+                      "selections": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      },
+                      "orders": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      }
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/references/{table}/selection-preview": {
+      "post": {
+        "summary": "多选条件预览：包含/排除总数及当前页成员",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "included": {
+                      "type": "integer"
+                    },
+                    "excluded": {
+                      "type": "integer"
+                    },
+                    "ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "excluded_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "source_table",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "source_field",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "record",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-XHSKY-CSRF",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "登录/me返回的csrf"
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "description": "不接受客户端 SQL 或任意表名。重用来源字段鉴权、目标 Q 范围、固定过滤和有序规则；最多100个候选ID。只读POST仍要求CSRF。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["rules"],
+                "properties": {
+                  "rules": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 64,
+                    "items": {
+                      "$ref": "#/components/schemas/WReferenceRule"
+                    }
+                  },
+                  "candidates": {
+                    "type": "array",
+                    "maxItems": 100,
+                    "items": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/data/{table}/{id}/logs": {
+      "get": {
+        "summary": "当前可读对象的已提交操作日志（每页20条）",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "total": {
+                      "type": "integer"
+                    },
+                    "rows": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "action": {
+                            "type": "string",
+                            "enum": ["A", "M", "D"]
+                          },
+                          "actor": {
+                            "type": "string"
+                          },
+                          "time": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "request": {
+                            "type": ["object", "null"],
+                            "properties": {
+                              "method": {
+                                "type": "string"
+                              },
+                              "path": {
+                                "type": "string"
+                              },
+                              "query": {
+                                "type": "object"
+                              },
+                              "body": {},
+                              "truncated": {
+                                "type": "boolean"
+                              }
+                            },
+                            "additionalProperties": false
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "description": "request 为脱敏后的客户端请求（method/path/query/body）；旧日志为 null。按当前字段读取权限过滤，超过32KiB按JSON结构裁剪并标记truncated。批量/导入记录触发写入的execute请求。"
+      }
+    },
+    "/api/views/{table}/columns": {
+      "get": {
+        "summary": "查询模板定义“可用字段”树（原 querydefxml.jsp）：表字段；path 为引用链时返回被引用表的字段。每一级校验表读权限与字段可见性",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "以 ; 分隔的引用字段名，如 DIRECTORY_ID 或 DIRECTORY_ID;AD_TABLECATEGORY_ID（最多 7 级）"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "c": {
+                        "type": "string",
+                        "description": "字段引用，如 AD_TABLE.DIRECTORY_ID;AD_TABLECATEGORY_ID"
+                      },
+                      "d": {
+                        "type": "string",
+                        "description": "描述，如 安全目录.类别"
+                      },
+                      "ref": {
+                        "type": "boolean",
+                        "description": "是否引用字段（可继续展开）"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "参数/权限/校验错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "参数/权限/校验错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/meta/{table}/tabs": {
+      "get": {
+        "summary": "某条主记录显示的子表页签（原 UserWebImpl.constructTabs）：AD_REFBYTABLE.FILTER 不满足的页签不返回",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "tabs": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "显示的子表表名"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "参数/权限/校验错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "参数/权限/校验错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/data/{table}/{id}/submit": {
+      "post": {
+        "summary": "通用提交（原 ListSubmit / submitObject）：表须有 S 与 STATUS 字段；记录可用且状态为 1；调用提交程序 AD_TABLE.PROC_SUBMIT（空则 <表名>SUBMIT），为已移植回调或数据库函数 public.<名称>(bigint)，返回 (code, message) 时 code≠0 失败；配置了审核流程的表、专用提交的表拒绝",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "参数/权限/状态错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "参数/权限/状态错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "参数/权限/状态错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "参数/权限/状态错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/data/{table}/{id}/counts": {
+      "get": {
+        "summary": "批量读取父对象的可见关联页签及计数",
+        "description": "关系仅来自已发布模型，不接受任意子表名。先校验父记录；逐子表执行原Authorize/Where（字段、目录继承、行范围、租户、逻辑底表），C额外父范围不变。权限事实仅当前事务批量预载，FILTER与计数合成一条UNION ALL查询，无逐页签查询或子表行读取。配置内容按原/data规则读取草稿，权限与关系仍使用发布版。GET不缓存业务计数。",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadRecordCounts"
+                }
+              }
+            },
+            "headers": {
+              "X-XHSKY-Policy-Version": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "同一事务的发布版本"
+              },
+              "X-XHSKY-Schema-Version": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "同一事务的发布版本"
+              },
+              "X-XHSKY-Context-Version": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "同一事务的发布版本"
+              }
+            }
+          },
+          "400": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "参数/权限/校验/引用错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

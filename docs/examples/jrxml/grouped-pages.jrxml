@@ -1,0 +1,31 @@
+<jasperReport name="自造分组分页样例" pageWidth="300" pageHeight="200" leftMargin="10" rightMargin="10" topMargin="10" bottomMargin="10">
+  <style name="base" fontSize="10" forecolor="#003366"/>
+  <style name="heading" style="base" isBold="true" hAlign="Center"/>
+  <parameter name="heading"><defaultValueExpression>"销售明细"</defaultValueExpression></parameter>
+  <parameter name="show" class="java.lang.Boolean"><defaultValueExpression>true</defaultValueExpression></parameter>
+  <parameter name="factor" class="java.math.BigDecimal"><defaultValueExpression>1</defaultValueExpression></parameter>
+  <field name="CATEGORY"/><field name="NAME"/><field name="QTY"/><field name="DAY"/>
+  <variable name="total" calculation="Sum"><variableExpression>$F{QTY}</variableExpression></variable>
+  <variable name="subtotal" calculation="Sum" resetType="Group" resetGroup="category"><variableExpression>$F{QTY}</variableExpression></variable>
+  <variable name="count" calculation="Count"><variableExpression>$F{NAME}</variableExpression></variable>
+  <variable name="current" calculation="Nothing"><variableExpression>$F{NAME}</variableExpression></variable>
+  <group name="category" isStartNewPage="true">
+    <groupExpression>$F{CATEGORY}</groupExpression>
+    <groupHeader><band height="20"><textField><reportElement style="heading" x="0" y="0" width="280" height="20"/><textFieldExpression>"分类:" + $F{CATEGORY}</textFieldExpression></textField></band></groupHeader>
+    <groupFooter><band height="20"><textField><reportElement x="0" y="0" width="280" height="20"/><textFieldExpression>"小计:" + $V{subtotal}</textFieldExpression></textField></band></groupFooter>
+  </group>
+  <title><band height="25"><textField><reportElement style="heading" x="0" y="0" width="280" height="20"/><textFieldExpression>$P{heading}</textFieldExpression></textField><line><reportElement x="0" y="24" width="280" height="0"/></line></band></title>
+  <pageHeader><band height="15"><staticText><reportElement x="0" y="0" width="280" height="15"/><text>重复页眉</text></staticText></band></pageHeader>
+  <columnHeader><band height="15"><staticText><reportElement x="0" y="0" width="280" height="15"/><text>名称 / 数量 / 日期</text></staticText></band></columnHeader>
+  <detail><band height="30">
+    <rectangle><reportElement x="0" y="0" width="280" height="30"/><graphicElement><pen lineWidth="1" lineStyle="Solid" lineColor="#336699"/></graphicElement></rectangle>
+    <textField><reportElement x="2" y="2" width="100" height="25"><printWhenExpression>$P{show} &amp;&amp; $F{NAME} != null</printWhenExpression></reportElement><textElement verticalAlignment="Middle"/><textFieldExpression>$F{NAME} == null ? "无名称" : $F{NAME}</textFieldExpression></textField>
+    <textField pattern="#,##0.00"><reportElement x="105" y="2" width="75" height="25"/><textFieldExpression>($F{QTY} * $P{factor}) / 1</textFieldExpression></textField>
+    <textField pattern="yyyy-MM-dd"><reportElement x="185" y="2" width="90" height="25"/><textFieldExpression>$F{DAY}</textFieldExpression></textField>
+  </band></detail>
+  <columnFooter><band height="10"><staticText><reportElement x="0" y="0" width="280" height="10"/><text>重复列脚</text></staticText></band></columnFooter>
+  <pageFooter><band height="15"><textField><reportElement x="0" y="0" width="280" height="15"/><textFieldExpression>"页:" + $V{PAGE_NUMBER}</textFieldExpression></textField></band></pageFooter>
+  <lastPageFooter><band height="15"><textField evaluationTime="Report"><reportElement x="0" y="0" width="280" height="15"/><textFieldExpression>"末页:" + $V{PAGE_NUMBER} + " 总计:" + $V{total}</textFieldExpression></textField></band></lastPageFooter>
+  <summary><band height="20"><textField><reportElement x="0" y="0" width="280" height="20"/><textFieldExpression>"条数:" + $V{REPORT_COUNT} + "/" + $V{count} + " 最后:" + $V{current}</textFieldExpression></textField></band></summary>
+  <noData><band height="20"><staticText><reportElement x="0" y="0" width="280" height="20"/><text>无明细</text></staticText></band></noData>
+</jasperReport>

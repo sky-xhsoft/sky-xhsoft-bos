@@ -1,0 +1,137 @@
+{
+  "au_comments": {
+    "object-fields": "workflow-fields",
+    "object-title": "工作流"
+  },
+  "au_pi_user": {
+    "object-fields": "workflow-fields",
+    "object-title": "工作流"
+  },
+  "au_process": {
+    "object-fields": "workflow-fields",
+    "object-title": "工作流"
+  },
+  "au_process_tpl": {
+    "object-fields": "workflow-fields",
+    "object-actions": "workflow-actions",
+    "object-title": "工作流"
+  },
+  "au_phase_user": {
+    "object-fields": "workflow-fields",
+    "object-title": "工作流"
+  },
+  "au_phase": {
+    "object-fields": "workflow-fields",
+    "object-title": "工作流"
+  },
+  "sys_param": {
+    "object-actions": "foundation-actions",
+    "object-fields": "foundation-fields"
+  },
+  "sys_notice2": {
+    "object-actions": "foundation-actions",
+    "object-fields": "foundation-fields",
+    "lock-status": true,
+    "notice": "短信仅使用本地记录器，不会真正外发。“提交”“生成消息”和“发送结果”分别记录。"
+  },
+  "sys_message": {
+    "object-actions": "foundation-actions",
+    "object-fields": "foundation-fields",
+    "notice": "短信仅使用本地记录器，不会真正外发。“提交”“生成消息”和“发送结果”分别记录。"
+  },
+  "sys_v_param": {
+    "object-actions": "foundation-actions",
+    "object-fields": "foundation-fields"
+  },
+  "sys_trigger": {
+    "object-actions": "foundation-actions",
+    "object-fields": "foundation-fields"
+  },
+  "sys_processqueue": {
+    "object-actions": "foundation-actions",
+    "object-fields": "foundation-fields"
+  },
+  "sys_process": {
+    "object-actions": "foundation-actions",
+    "object-fields": "foundation-fields"
+  },
+  "sys_pinstance": {
+    "object-actions": "foundation-actions",
+    "object-fields": "foundation-fields"
+  },
+  "sys_option": {
+    "object-actions": "foundation-actions",
+    "object-fields": "foundation-fields"
+  },
+  "sys_users": {
+    "object-details": "identity-management"
+  },
+  "sys_groups": {
+    "object-details": "identity-management"
+  },
+  "sys_column": {
+    "object-details": "validation-rules"
+  },
+  "sys_tablesql": {
+    "one-to-one": "table-sql"
+  },
+  "sys_table": {
+    "object-details": "layout-settings"
+  },
+  "sys_sequence": {
+    "object-details": "sequence-preview"
+  },
+  "sys_listdataconf": {
+    "object-toolbar": "config-cache",
+    "notice": "配置在“门户”组件中分别控制数据、列表样式和对象布局；对象页可刷新配置缓存。"
+  },
+  "sys_listuiconf": {
+    "object-toolbar": "config-cache",
+    "notice": "配置在“门户”组件中分别控制数据、列表样式和对象布局；对象页可刷新配置缓存。"
+  },
+  "sys_objuiconf": {
+    "object-toolbar": "config-cache",
+    "notice": "配置在“门户”组件中分别控制数据、列表样式和对象布局；对象页可刷新配置缓存。"
+  },
+  "sys_dw_tools": {
+    "notice": "维护工具名称、下载连接与图标，在下方“可用工具”中打开启用的链接。",
+    "list-after": "download-tools"
+  },
+  "re_print_template": {
+    "notice": "列表套打使用启用的 L 类型模板；自动更新按当前可读元数据生成打印布局。"
+  },
+  "re_v_cxtab_category": {
+    "notice": "维护报表类别。仍有子类别或模板引用时，请先清理引用后删除。"
+  },
+  "re_v_cxtab": {
+    "object-toolbar": "ba-definition",
+    "object-fields": "ba-template-fields",
+    "notice": "统计报表重新装载系统结构后可从报表分析运行。“定义维度和度量”设置受控字段、汇总、公式和过滤。列表和单对象打印的 JRXML 在本模板的“定制报表模板”字段上传。"
+  },
+  "re_cxtab_dimension": {
+    "notice": "可直接新增维度。修改字段引用、位置与排序时，请在模板中打开“定义维度和度量”。"
+  },
+  "re_cxtab_fact": {
+    "notice": "可直接新增度量。自定义计算列支持变量和四则运算公式。修改汇总字段或公式时请使用模板设计器。"
+  },
+  "re_query": {
+    "object-toolbar": "ba-definition",
+    "notice": "先关联受控报表模板，再定义维度、度量和过滤并运行。原立方体ID、MDX查询语句和查询参数仅归档，含旧文本时提示未迁移。"
+  },
+  "re_cxtab_jpara": {
+    "notice": "参数映射当前报表的事实字段后用于受控过滤。原Jasper表达式、默认值脚本不执行。"
+  },
+  "re_cxtab_reftable": {
+    "notice": "声明可访问的引用表，不执行额外SQL；实际引用链仍逐级检查字段和行权限。"
+  },
+  "re_cxtab_sql": {
+    "notice": "只读结构化配置包。由模板“生成报表语句”生成，不执行旧SQL脚本。"
+  },
+  "re_cxtab_dexp": {
+    "notice": "只读结构化配置包。由模板“生成报表语句”生成，不执行旧SQL脚本。"
+  },
+  "re_report": {
+    "object-toolbar": "bc-report-file",
+    "notice": "模板支持 O/L/S。主模板不填所属表；派生模板选择同类型主模板，可手动更新或启用自动更新。"
+  }
+}

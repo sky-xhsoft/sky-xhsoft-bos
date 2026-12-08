@@ -1,0 +1,8449 @@
+{
+ "as_of": "2026-11-26",
+ "fictional": true,
+ "format": "crm-demo-data-v1",
+ "note": "全部为虚构数据。ref 是演示数据内的稳定业务编号；以 @ 开头的取值引用对应 ref。服务端取号字段（客户编号等）由系统生成，加载器按 ref 建立映射并核对生成值。",
+ "tables": [
+  {
+   "table": "sys_users",
+   "op": "create",
+   "records": [
+    {
+     "ref": "USR-DEMO-01",
+     "values": {
+      "email": "demomgr1@example.test",
+      "name": "demomgr1",
+      "truename": "周明远"
+     }
+    },
+    {
+     "ref": "USR-DEMO-02",
+     "values": {
+      "email": "demomgr2@example.test",
+      "name": "demomgr2",
+      "truename": "林海波"
+     }
+    },
+    {
+     "ref": "USR-DEMO-03",
+     "values": {
+      "email": "demomgr3@example.test",
+      "name": "demomgr3",
+      "truename": "赵岚"
+     }
+    },
+    {
+     "ref": "USR-DEMO-04",
+     "values": {
+      "email": "demosales1@example.test",
+      "name": "demosales1",
+      "truename": "陈思雨"
+     }
+    },
+    {
+     "ref": "USR-DEMO-05",
+     "values": {
+      "email": "demosales2@example.test",
+      "name": "demosales2",
+      "truename": "刘子轩"
+     }
+    },
+    {
+     "ref": "USR-DEMO-06",
+     "values": {
+      "email": "demosales3@example.test",
+      "name": "demosales3",
+      "truename": "黄嘉怡"
+     }
+    },
+    {
+     "ref": "USR-DEMO-07",
+     "values": {
+      "email": "demosales4@example.test",
+      "name": "demosales4",
+      "truename": "吴天佑"
+     }
+    },
+    {
+     "ref": "USR-DEMO-08",
+     "values": {
+      "email": "demosales5@example.test",
+      "name": "demosales5",
+      "truename": "郑雅文"
+     }
+    },
+    {
+     "ref": "USR-DEMO-09",
+     "values": {
+      "email": "demosales6@example.test",
+      "name": "demosales6",
+      "truename": "孙浩然"
+     }
+    }
+   ]
+  },
+  {
+   "table": "sys_users",
+   "op": "existing",
+   "records": [
+    {
+     "ref": "USR-ADMIN",
+     "values": {},
+     "where": {
+      "name": "admin"
+     }
+    }
+   ]
+  },
+  {
+   "table": "sys_users",
+   "op": "membership",
+   "records": [
+    {
+     "ref": "USR-DEMO-01",
+     "values": {
+      "group": "CRM 主管"
+     }
+    },
+    {
+     "ref": "USR-DEMO-02",
+     "values": {
+      "group": "CRM 主管"
+     }
+    },
+    {
+     "ref": "USR-DEMO-03",
+     "values": {
+      "group": "CRM 主管"
+     }
+    },
+    {
+     "ref": "USR-DEMO-04",
+     "values": {
+      "group": "CRM 销售"
+     }
+    },
+    {
+     "ref": "USR-DEMO-05",
+     "values": {
+      "group": "CRM 销售"
+     }
+    },
+    {
+     "ref": "USR-DEMO-06",
+     "values": {
+      "group": "CRM 销售"
+     }
+    },
+    {
+     "ref": "USR-DEMO-07",
+     "values": {
+      "group": "CRM 销售"
+     }
+    },
+    {
+     "ref": "USR-DEMO-08",
+     "values": {
+      "group": "CRM 销售"
+     }
+    },
+    {
+     "ref": "USR-DEMO-09",
+     "values": {
+      "group": "CRM 销售"
+     }
+    },
+    {
+     "ref": "USR-ADMIN",
+     "values": {
+      "group": "CRM 主管"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_stage",
+   "op": "existing",
+   "records": [
+    {
+     "ref": "STG-CONTACT",
+     "values": {},
+     "where": {
+      "code": "CONTACT"
+     }
+    },
+    {
+     "ref": "STG-NEEDS",
+     "values": {},
+     "where": {
+      "code": "NEEDS"
+     }
+    },
+    {
+     "ref": "STG-OFFER",
+     "values": {},
+     "where": {
+      "code": "OFFER"
+     }
+    },
+    {
+     "ref": "STG-NEGOTIATE",
+     "values": {},
+     "where": {
+      "code": "NEGOTIATE"
+     }
+    },
+    {
+     "ref": "STG-WON",
+     "values": {},
+     "where": {
+      "code": "WON"
+     }
+    },
+    {
+     "ref": "STG-LOST",
+     "values": {},
+     "where": {
+      "code": "LOST"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_team",
+   "op": "create",
+   "records": [
+    {
+     "ref": "TM-EAST",
+     "values": {
+      "code": "TM-EAST",
+      "manager_id": "@USR-DEMO-01",
+      "name": "华东销售组",
+      "notes": "虚构演示团队"
+     }
+    },
+    {
+     "ref": "TM-SOUTH",
+     "values": {
+      "code": "TM-SOUTH",
+      "manager_id": "@USR-DEMO-02",
+      "name": "华南销售组",
+      "notes": "虚构演示团队"
+     }
+    },
+    {
+     "ref": "TM-NORTH",
+     "values": {
+      "code": "TM-NORTH",
+      "manager_id": "@USR-DEMO-03",
+      "name": "华北销售组",
+      "notes": "虚构演示团队"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_team_member",
+   "op": "create",
+   "records": [
+    {
+     "ref": "TMB-11",
+     "values": {
+      "member_id": "@USR-DEMO-01",
+      "notes": "主管",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "TMB-12",
+     "values": {
+      "member_id": "@USR-DEMO-04",
+      "notes": "销售代表",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "TMB-13",
+     "values": {
+      "member_id": "@USR-DEMO-05",
+      "notes": "销售代表",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "TMB-21",
+     "values": {
+      "member_id": "@USR-DEMO-02",
+      "notes": "主管",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "TMB-22",
+     "values": {
+      "member_id": "@USR-DEMO-06",
+      "notes": "销售代表",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "TMB-23",
+     "values": {
+      "member_id": "@USR-DEMO-07",
+      "notes": "销售代表",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "TMB-31",
+     "values": {
+      "member_id": "@USR-DEMO-03",
+      "notes": "主管",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "TMB-32",
+     "values": {
+      "member_id": "@USR-DEMO-08",
+      "notes": "销售代表",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "TMB-33",
+     "values": {
+      "member_id": "@USR-DEMO-09",
+      "notes": "销售代表",
+      "team_id": "@TM-NORTH"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_pool_rule",
+   "op": "create",
+   "records": [
+    {
+     "ref": "PR-1",
+     "values": {
+      "claim_cap": 40,
+      "idle_days": 30,
+      "name": "华东销售组公海规则",
+      "no_deal_days": 90,
+      "notes": "虚构规则，仅用于演示",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "PR-2",
+     "values": {
+      "claim_cap": 50,
+      "idle_days": 45,
+      "name": "华南销售组公海规则",
+      "no_deal_days": 120,
+      "notes": "虚构规则，仅用于演示",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "PR-3",
+     "values": {
+      "claim_cap": 60,
+      "idle_days": 60,
+      "name": "华北销售组公海规则",
+      "no_deal_days": 150,
+      "notes": "虚构规则，仅用于演示",
+      "team_id": "@TM-NORTH"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_team",
+   "op": "patch",
+   "records": [
+    {
+     "ref": "TM-EAST",
+     "values": {
+      "pool_rule_id": "@PR-1"
+     }
+    },
+    {
+     "ref": "TM-SOUTH",
+     "values": {
+      "pool_rule_id": "@PR-2"
+     }
+    },
+    {
+     "ref": "TM-NORTH",
+     "values": {
+      "pool_rule_id": "@PR-3"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_campaign",
+   "op": "create",
+   "records": [
+    {
+     "ref": "CMP-01",
+     "values": {
+      "actual_cost": 76500,
+      "assignee_id": "@USR-DEMO-04",
+      "budget": 80000,
+      "end_on": "2026-05-24",
+      "kind": "EXPO",
+      "name": "春季智能制造展",
+      "start_on": "2026-05-20"
+     }
+    },
+    {
+     "ref": "CMP-02",
+     "values": {
+      "actual_cost": 18200,
+      "assignee_id": "@USR-DEMO-05",
+      "budget": 20000,
+      "end_on": "2026-06-29",
+      "kind": "WEBINAR",
+      "name": "线上数字化转型研讨会",
+      "start_on": "2026-06-29"
+     }
+    },
+    {
+     "ref": "CMP-03",
+     "values": {
+      "actual_cost": 21800,
+      "assignee_id": "@USR-DEMO-06",
+      "budget": 30000,
+      "end_on": "2026-10-27",
+      "kind": "PROMOTION",
+      "name": "老客户转介绍季",
+      "start_on": "2026-07-29"
+     }
+    },
+    {
+     "ref": "CMP-04",
+     "values": {
+      "actual_cost": 39600,
+      "assignee_id": "@USR-DEMO-07",
+      "budget": 45000,
+      "end_on": "2026-10-17",
+      "kind": "PROMOTION",
+      "name": "行业白皮书推广",
+      "start_on": "2026-08-18"
+     }
+    },
+    {
+     "ref": "CMP-05",
+     "values": {
+      "actual_cost": 98000,
+      "assignee_id": "@USR-DEMO-08",
+      "budget": 120000,
+      "end_on": "2026-10-02",
+      "kind": "EXPO",
+      "name": "秋季工业博览会",
+      "start_on": "2026-09-27"
+     }
+    },
+    {
+     "ref": "CMP-06",
+     "values": {
+      "actual_cost": 12000,
+      "assignee_id": "@USR-DEMO-09",
+      "budget": 50000,
+      "end_on": "2026-12-08",
+      "kind": "OTHER",
+      "name": "年终客户答谢会",
+      "start_on": "2026-12-06"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_product_category",
+   "op": "create",
+   "records": [
+    {
+     "ref": "CAT-SOFT",
+     "values": {
+      "code": "PC-SOFT",
+      "name": "软件",
+      "parent_id": null,
+      "sort_no": 10,
+      "summary_flag": "Y"
+     }
+    },
+    {
+     "ref": "CAT-HARD",
+     "values": {
+      "code": "PC-HARD",
+      "name": "硬件",
+      "parent_id": null,
+      "sort_no": 20,
+      "summary_flag": "Y"
+     }
+    },
+    {
+     "ref": "CAT-SERV",
+     "values": {
+      "code": "PC-SERV",
+      "name": "服务",
+      "parent_id": null,
+      "sort_no": 30,
+      "summary_flag": "Y"
+     }
+    },
+    {
+     "ref": "CAT-PLAT",
+     "values": {
+      "code": "PC-PLAT",
+      "name": "平台软件",
+      "parent_id": "@CAT-SOFT",
+      "sort_no": 40,
+      "summary_flag": "N"
+     }
+    },
+    {
+     "ref": "CAT-APP",
+     "values": {
+      "code": "PC-APP",
+      "name": "行业应用",
+      "parent_id": "@CAT-SOFT",
+      "sort_no": 50,
+      "summary_flag": "N"
+     }
+    },
+    {
+     "ref": "CAT-TERM",
+     "values": {
+      "code": "PC-TERM",
+      "name": "终端设备",
+      "parent_id": "@CAT-HARD",
+      "sort_no": 60,
+      "summary_flag": "N"
+     }
+    },
+    {
+     "ref": "CAT-SENS",
+     "values": {
+      "code": "PC-SENS",
+      "name": "传感配件",
+      "parent_id": "@CAT-HARD",
+      "sort_no": 70,
+      "summary_flag": "N"
+     }
+    },
+    {
+     "ref": "CAT-IMPL",
+     "values": {
+      "code": "PC-IMPL",
+      "name": "实施与培训",
+      "parent_id": "@CAT-SERV",
+      "sort_no": 80,
+      "summary_flag": "N"
+     }
+    },
+    {
+     "ref": "CAT-MAIN",
+     "values": {
+      "code": "PC-MAIN",
+      "name": "维保与咨询",
+      "parent_id": "@CAT-SERV",
+      "sort_no": 90,
+      "summary_flag": "N"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_product",
+   "op": "create",
+   "records": [
+    {
+     "ref": "P-PLAT-STD",
+     "values": {
+      "category_id": "@CAT-PLAT",
+      "code": "P-PLAT-STD",
+      "cost_price": 21600,
+      "name": "星舟业务平台 标准版",
+      "product_state": "ON",
+      "specification": "虚构产品，规格以演示为准",
+      "standard_price": 36000,
+      "unit": "YEAR"
+     }
+    },
+    {
+     "ref": "P-PLAT-PRO",
+     "values": {
+      "category_id": "@CAT-PLAT",
+      "code": "P-PLAT-PRO",
+      "cost_price": 34800,
+      "name": "星舟业务平台 专业版",
+      "product_state": "ON",
+      "specification": "虚构产品，规格以演示为准",
+      "standard_price": 58000,
+      "unit": "YEAR"
+     }
+    },
+    {
+     "ref": "P-MOD-CRM",
+     "values": {
+      "category_id": "@CAT-PLAT",
+      "code": "P-MOD-CRM",
+      "cost_price": 7200,
+      "name": "客户关系扩展模块",
+      "product_state": "ON",
+      "specification": "虚构产品，规格以演示为准",
+      "standard_price": 12000,
+      "unit": "SET"
+     }
+    },
+    {
+     "ref": "P-MOD-RPT",
+     "values": {
+      "category_id": "@CAT-PLAT",
+      "code": "P-MOD-RPT",
+      "cost_price": 5900,
+      "name": "报表分析模块",
+      "product_state": "ON",
+      "specification": "虚构产品，规格以演示为准",
+      "standard_price": 9800,
+      "unit": "SET"
+     }
+    },
+    {
+     "ref": "P-APP-MFG",
+     "values": {
+      "category_id": "@CAT-APP",
+      "code": "P-APP-MFG",
+      "cost_price": 25200,
+      "name": "制造行业应用包",
+      "product_state": "ON",
+      "specification": "虚构产品，规格以演示为准",
+      "standard_price": 42000,
+      "unit": "SET"
+     }
+    },
+    {
+     "ref": "P-HW-TERM",
+     "values": {
+      "category_id": "@CAT-TERM",
+      "code": "P-HW-TERM",
+      "cost_price": 1700,
+      "name": "手持采集终端",
+      "product_state": "ON",
+      "specification": "虚构产品，规格以演示为准",
+      "standard_price": 2680,
+      "unit": "EACH"
+     }
+    },
+    {
+     "ref": "P-HW-GATE",
+     "values": {
+      "category_id": "@CAT-TERM",
+      "code": "P-HW-GATE",
+      "cost_price": 2900,
+      "name": "数据网关",
+      "product_state": "ON",
+      "specification": "虚构产品，规格以演示为准",
+      "standard_price": 4500,
+      "unit": "EACH"
+     }
+    },
+    {
+     "ref": "P-HW-SENS",
+     "values": {
+      "category_id": "@CAT-SENS",
+      "code": "P-HW-SENS",
+      "cost_price": 1200,
+      "name": "传感器套件",
+      "product_state": "ON",
+      "specification": "虚构产品，规格以演示为准",
+      "standard_price": 1980,
+      "unit": "SET"
+     }
+    },
+    {
+     "ref": "P-HW-LBL",
+     "values": {
+      "category_id": "@CAT-SENS",
+      "code": "P-HW-LBL",
+      "cost_price": 800,
+      "name": "标签打印机（旧款）",
+      "product_state": "OFF",
+      "specification": "虚构产品，规格以演示为准",
+      "standard_price": 1280,
+      "unit": "EACH"
+     }
+    },
+    {
+     "ref": "P-HW-CABL",
+     "values": {
+      "category_id": "@CAT-SENS",
+      "code": "P-HW-CABL",
+      "cost_price": 520,
+      "name": "布线套件",
+      "product_state": "ON",
+      "specification": "虚构产品，规格以演示为准",
+      "standard_price": 860,
+      "unit": "SET"
+     }
+    },
+    {
+     "ref": "P-SV-IMPL",
+     "values": {
+      "category_id": "@CAT-IMPL",
+      "code": "P-SV-IMPL",
+      "cost_price": 500,
+      "name": "实施服务",
+      "product_state": "ON",
+      "specification": "虚构产品，规格以演示为准",
+      "standard_price": 800,
+      "unit": "HOUR"
+     }
+    },
+    {
+     "ref": "P-SV-TRN",
+     "values": {
+      "category_id": "@CAT-IMPL",
+      "code": "P-SV-TRN",
+      "cost_price": 380,
+      "name": "培训服务",
+      "product_state": "ON",
+      "specification": "虚构产品，规格以演示为准",
+      "standard_price": 600,
+      "unit": "HOUR"
+     }
+    },
+    {
+     "ref": "P-SV-INST",
+     "values": {
+      "category_id": "@CAT-IMPL",
+      "code": "P-SV-INST",
+      "cost_price": 900,
+      "name": "上门安装",
+      "product_state": "ON",
+      "specification": "虚构产品，规格以演示为准",
+      "standard_price": 1500,
+      "unit": "EACH"
+     }
+    },
+    {
+     "ref": "P-SV-SUP",
+     "values": {
+      "category_id": "@CAT-MAIN",
+      "code": "P-SV-SUP",
+      "cost_price": 10800,
+      "name": "年度维保",
+      "product_state": "ON",
+      "specification": "虚构产品，规格以演示为准",
+      "standard_price": 18000,
+      "unit": "YEAR"
+     }
+    },
+    {
+     "ref": "P-SV-CONS",
+     "values": {
+      "category_id": "@CAT-MAIN",
+      "code": "P-SV-CONS",
+      "cost_price": 700,
+      "name": "业务咨询",
+      "product_state": "ON",
+      "specification": "虚构产品，规格以演示为准",
+      "standard_price": 1200,
+      "unit": "HOUR"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_account",
+   "op": "create",
+   "records": [
+    {
+     "ref": "CUS-202611-00001",
+     "values": {
+      "address": "虚构路 100 号（演示地址）",
+      "annual_revenue": 5000000,
+      "campaign_id": "@CMP-01",
+      "email": "info01@example.test",
+      "employee_count": 50,
+      "grade": "A",
+      "industry": "TECH",
+      "name": "星舟演示集团",
+      "notes": "虚构客户，仅用于演示",
+      "parent_id": null,
+      "phone": "021-55501000",
+      "short_name": "星舟演示",
+      "source": "CAMPAIGN",
+      "summary_flag": "Y",
+      "team_id": "@TM-EAST",
+      "website": "https://www.example.test/c01"
+     }
+    },
+    {
+     "ref": "CUS-202611-00002",
+     "values": {
+      "address": "虚构路 101 号（演示地址）",
+      "annual_revenue": 10000000,
+      "campaign_id": null,
+      "email": "info02@example.test",
+      "employee_count": 100,
+      "grade": "D",
+      "industry": "MFG",
+      "name": "远洋演示控股",
+      "notes": "虚构客户，仅用于演示",
+      "parent_id": null,
+      "phone": "021-55501001",
+      "short_name": "远洋演示",
+      "source": "REFERRAL",
+      "summary_flag": "Y",
+      "team_id": "@TM-SOUTH",
+      "website": "https://www.example.test/c02"
+     }
+    },
+    {
+     "ref": "CUS-202611-00003",
+     "values": {
+      "address": "虚构路 102 号（演示地址）",
+      "annual_revenue": 15000000,
+      "campaign_id": null,
+      "email": "info03@example.test",
+      "employee_count": 150,
+      "grade": "C",
+      "industry": "RETAIL",
+      "name": "星河智造科技有限公司",
+      "notes": "虚构客户，仅用于演示",
+      "parent_id": "@CUS-202611-00001",
+      "phone": "021-55501002",
+      "short_name": "星河智造",
+      "source": "INBOUND",
+      "summary_flag": "N",
+      "team_id": "@TM-NORTH",
+      "website": "https://www.example.test/c03"
+     }
+    },
+    {
+     "ref": "CUS-202611-00004",
+     "values": {
+      "address": "虚构路 103 号（演示地址）",
+      "annual_revenue": 20000000,
+      "campaign_id": null,
+      "email": "info04@example.test",
+      "employee_count": 200,
+      "grade": "B",
+      "industry": "SERVICE",
+      "name": "云岭精密机械有限公司",
+      "notes": "虚构客户，仅用于演示",
+      "parent_id": "@CUS-202611-00001",
+      "phone": "021-55501003",
+      "short_name": "云岭精密",
+      "source": "OUTBOUND",
+      "summary_flag": "N",
+      "team_id": "@TM-EAST",
+      "website": "https://www.example.test/c04"
+     }
+    },
+    {
+     "ref": "CUS-202611-00005",
+     "values": {
+      "address": "虚构路 104 号（演示地址）",
+      "annual_revenue": 25000000,
+      "campaign_id": null,
+      "email": "info05@example.test",
+      "employee_count": 250,
+      "grade": "A",
+      "industry": "OTHER",
+      "name": "海辰食品加工有限公司",
+      "notes": "虚构客户，仅用于演示",
+      "parent_id": "@CUS-202611-00001",
+      "phone": "021-55501004",
+      "short_name": "海辰食品",
+      "source": "OTHER",
+      "summary_flag": "N",
+      "team_id": "@TM-SOUTH",
+      "website": "https://www.example.test/c05"
+     }
+    },
+    {
+     "ref": "CUS-202611-00006",
+     "values": {
+      "address": "虚构路 105 号（演示地址）",
+      "annual_revenue": 30000000,
+      "campaign_id": "@CMP-06",
+      "email": "info06@example.test",
+      "employee_count": 300,
+      "grade": "D",
+      "industry": "TECH",
+      "name": "远帆物流供应链有限公司",
+      "notes": "虚构客户，仅用于演示",
+      "parent_id": "@CUS-202611-00001",
+      "phone": "021-55501005",
+      "short_name": "远帆物流",
+      "source": "CAMPAIGN",
+      "summary_flag": "N",
+      "team_id": "@TM-NORTH",
+      "website": "https://www.example.test/c06"
+     }
+    },
+    {
+     "ref": "CUS-202611-00007",
+     "values": {
+      "address": "虚构路 106 号（演示地址）",
+      "annual_revenue": 35000000,
+      "campaign_id": null,
+      "email": "info07@example.test",
+      "employee_count": 350,
+      "grade": "C",
+      "industry": "MFG",
+      "name": "北辰新能源装备有限公司",
+      "notes": "虚构客户，仅用于演示",
+      "parent_id": "@CUS-202611-00002",
+      "phone": "021-55501006",
+      "short_name": "北辰新能",
+      "source": "REFERRAL",
+      "summary_flag": "N",
+      "team_id": "@TM-EAST",
+      "website": "https://www.example.test/c07"
+     }
+    },
+    {
+     "ref": "CUS-202611-00008",
+     "values": {
+      "address": "虚构路 107 号（演示地址）",
+      "annual_revenue": 40000000,
+      "campaign_id": null,
+      "email": "info08@example.test",
+      "employee_count": 400,
+      "grade": "B",
+      "industry": "RETAIL",
+      "name": "金穗农业科技有限公司",
+      "notes": "虚构客户，仅用于演示",
+      "parent_id": "@CUS-202611-00002",
+      "phone": "021-55501007",
+      "short_name": "金穗农业",
+      "source": "INBOUND",
+      "summary_flag": "N",
+      "team_id": "@TM-SOUTH",
+      "website": "https://www.example.test/c08"
+     }
+    },
+    {
+     "ref": "CUS-202611-00009",
+     "values": {
+      "address": "虚构路 108 号（演示地址）",
+      "annual_revenue": 45000000,
+      "campaign_id": null,
+      "email": "info09@example.test",
+      "employee_count": 450,
+      "grade": "A",
+      "industry": "SERVICE",
+      "name": "明湖医疗器械有限公司",
+      "notes": "虚构客户，仅用于演示",
+      "parent_id": "@CUS-202611-00002",
+      "phone": "021-55501008",
+      "short_name": "明湖医疗",
+      "source": "OUTBOUND",
+      "summary_flag": "N",
+      "team_id": "@TM-NORTH",
+      "website": "https://www.example.test/c09"
+     }
+    },
+    {
+     "ref": "CUS-202611-00010",
+     "values": {
+      "address": "虚构路 109 号（演示地址）",
+      "annual_revenue": 5000000,
+      "campaign_id": null,
+      "email": "info10@example.test",
+      "employee_count": 500,
+      "grade": "D",
+      "industry": "OTHER",
+      "name": "青禾包装材料有限公司",
+      "notes": "虚构客户，仅用于演示",
+      "parent_id": null,
+      "phone": "021-55501009",
+      "short_name": "青禾包装",
+      "source": "OTHER",
+      "summary_flag": "N",
+      "team_id": "@TM-EAST",
+      "website": "https://www.example.test/c10"
+     }
+    },
+    {
+     "ref": "CUS-202611-00011",
+     "values": {
+      "address": "虚构路 110 号（演示地址）",
+      "annual_revenue": 10000000,
+      "campaign_id": "@CMP-05",
+      "email": "info11@example.test",
+      "employee_count": 550,
+      "grade": "C",
+      "industry": "TECH",
+      "name": "鼎盛汽车配件有限公司",
+      "notes": "虚构客户，仅用于演示",
+      "parent_id": null,
+      "phone": "021-55501010",
+      "short_name": "鼎盛汽车",
+      "source": "CAMPAIGN",
+      "summary_flag": "N",
+      "team_id": "@TM-SOUTH",
+      "website": "https://www.example.test/c11"
+     }
+    },
+    {
+     "ref": "CUS-202611-00012",
+     "values": {
+      "address": "虚构路 111 号（演示地址）",
+      "annual_revenue": 15000000,
+      "campaign_id": null,
+      "email": "info12@example.test",
+      "employee_count": 600,
+      "grade": "B",
+      "industry": "MFG",
+      "name": "百川纺织有限公司",
+      "notes": "虚构客户，仅用于演示",
+      "parent_id": null,
+      "phone": "021-55501011",
+      "short_name": "百川纺织",
+      "source": "REFERRAL",
+      "summary_flag": "N",
+      "team_id": "@TM-NORTH",
+      "website": "https://www.example.test/c12"
+     }
+    },
+    {
+     "ref": "CUS-202611-00013",
+     "values": {
+      "address": "虚构路 112 号（演示地址）",
+      "annual_revenue": 20000000,
+      "campaign_id": null,
+      "email": "info13@example.test",
+      "employee_count": 50,
+      "grade": "A",
+      "industry": "RETAIL",
+      "name": "晨曦教育科技有限公司",
+      "notes": "虚构客户，仅用于演示",
+      "parent_id": null,
+      "phone": "021-55501012",
+      "short_name": "晨曦教育",
+      "source": "INBOUND",
+      "summary_flag": "N",
+      "team_id": "@TM-EAST",
+      "website": "https://www.example.test/c13"
+     }
+    },
+    {
+     "ref": "CUS-202611-00014",
+     "values": {
+      "address": "虚构路 113 号（演示地址）",
+      "annual_revenue": 25000000,
+      "campaign_id": null,
+      "email": "info14@example.test",
+      "employee_count": 100,
+      "grade": "D",
+      "industry": "SERVICE",
+      "name": "瑞丰电子元件有限公司",
+      "notes": "虚构客户，仅用于演示",
+      "parent_id": null,
+      "phone": "021-55501013",
+      "short_name": "瑞丰电子",
+      "source": "OUTBOUND",
+      "summary_flag": "N",
+      "team_id": "@TM-SOUTH",
+      "website": "https://www.example.test/c14"
+     }
+    },
+    {
+     "ref": "CUS-202611-00015",
+     "values": {
+      "address": "虚构路 114 号（演示地址）",
+      "annual_revenue": 30000000,
+      "campaign_id": null,
+      "email": "info15@example.test",
+      "employee_count": 150,
+      "grade": "C",
+      "industry": "OTHER",
+      "name": "长风建材有限公司",
+      "notes": "虚构客户，仅用于演示",
+      "parent_id": null,
+      "phone": "021-55501014",
+      "short_name": "长风建材",
+      "source": "OTHER",
+      "summary_flag": "N",
+      "team_id": "@TM-NORTH",
+      "website": "https://www.example.test/c15"
+     }
+    },
+    {
+     "ref": "CUS-202611-00016",
+     "values": {
+      "address": "虚构路 115 号（演示地址）",
+      "annual_revenue": 35000000,
+      "campaign_id": "@CMP-04",
+      "email": "info16@example.test",
+      "employee_count": 200,
+      "grade": "B",
+      "industry": "TECH",
+      "name": "银杏连锁零售有限公司",
+      "notes": "虚构客户，仅用于演示",
+      "parent_id": null,
+      "phone": "021-55501015",
+      "short_name": "银杏连锁",
+      "source": "CAMPAIGN",
+      "summary_flag": "N",
+      "team_id": "@TM-EAST",
+      "website": "https://www.example.test/c16"
+     }
+    },
+    {
+     "ref": "CUS-202611-00017",
+     "values": {
+      "address": "虚构路 116 号（演示地址）",
+      "annual_revenue": 40000000,
+      "campaign_id": null,
+      "email": "info17@example.test",
+      "employee_count": 250,
+      "grade": "A",
+      "industry": "MFG",
+      "name": "启航软件服务有限公司",
+      "notes": "虚构客户，仅用于演示",
+      "parent_id": null,
+      "phone": "021-55501016",
+      "short_name": "启航软件",
+      "source": "REFERRAL",
+      "summary_flag": "N",
+      "team_id": "@TM-SOUTH",
+      "website": "https://www.example.test/c17"
+     }
+    },
+    {
+     "ref": "CUS-202611-00018",
+     "values": {
+      "address": "虚构路 117 号（演示地址）",
+      "annual_revenue": 45000000,
+      "campaign_id": null,
+      "email": "info18@example.test",
+      "employee_count": 300,
+      "grade": "D",
+      "industry": "RETAIL",
+      "name": "磐石重工有限公司",
+      "notes": "虚构客户，仅用于演示",
+      "parent_id": null,
+      "phone": "021-55501017",
+      "short_name": "磐石重工",
+      "source": "INBOUND",
+      "summary_flag": "N",
+      "team_id": "@TM-NORTH",
+      "website": "https://www.example.test/c18"
+     }
+    },
+    {
+     "ref": "CUS-202611-00019",
+     "values": {
+      "address": "虚构路 118 号（演示地址）",
+      "annual_revenue": 5000000,
+      "campaign_id": null,
+      "email": "info19@example.test",
+      "employee_count": 350,
+      "grade": "C",
+      "industry": "SERVICE",
+      "name": "锦绣家居有限公司",
+      "notes": "虚构客户，仅用于演示",
+      "parent_id": null,
+      "phone": "021-55501018",
+      "short_name": "锦绣家居",
+      "source": "OUTBOUND",
+      "summary_flag": "N",
+      "team_id": "@TM-EAST",
+      "website": "https://www.example.test/c19"
+     }
+    },
+    {
+     "ref": "CUS-202611-00020",
+     "values": {
+      "address": "虚构路 119 号（演示地址）",
+      "annual_revenue": 10000000,
+      "campaign_id": null,
+      "email": "info20@example.test",
+      "employee_count": 400,
+      "grade": "B",
+      "industry": "OTHER",
+      "name": "蓝港贸易有限公司",
+      "notes": "虚构客户，仅用于演示",
+      "parent_id": null,
+      "phone": "021-55501019",
+      "short_name": "蓝港贸易",
+      "source": "OTHER",
+      "summary_flag": "N",
+      "team_id": "@TM-SOUTH",
+      "website": "https://www.example.test/c20"
+     }
+    },
+    {
+     "ref": "CUS-202611-00021",
+     "values": {
+      "address": "虚构路 120 号（演示地址）",
+      "annual_revenue": 15000000,
+      "campaign_id": "@CMP-03",
+      "email": "info21@example.test",
+      "employee_count": 450,
+      "grade": "A",
+      "industry": "TECH",
+      "name": "天工自动化有限公司",
+      "notes": "虚构客户，仅用于演示",
+      "parent_id": null,
+      "phone": "021-55501020",
+      "short_name": "天工自动",
+      "source": "CAMPAIGN",
+      "summary_flag": "N",
+      "team_id": "@TM-NORTH",
+      "website": "https://www.example.test/c21"
+     }
+    },
+    {
+     "ref": "CUS-202611-00022",
+     "values": {
+      "address": "虚构路 121 号（演示地址）",
+      "annual_revenue": 20000000,
+      "campaign_id": null,
+      "email": "info22@example.test",
+      "employee_count": 500,
+      "grade": "D",
+      "industry": "MFG",
+      "name": "华裕化工有限公司",
+      "notes": "虚构客户，仅用于演示",
+      "parent_id": null,
+      "phone": "021-55501021",
+      "short_name": "华裕化工",
+      "source": "REFERRAL",
+      "summary_flag": "N",
+      "team_id": "@TM-EAST",
+      "website": "https://www.example.test/c22"
+     }
+    },
+    {
+     "ref": "CUS-202611-00023",
+     "values": {
+      "address": "虚构路 122 号（演示地址）",
+      "annual_revenue": 25000000,
+      "campaign_id": null,
+      "email": "info23@example.test",
+      "employee_count": 550,
+      "grade": "C",
+      "industry": "RETAIL",
+      "name": "朗润环保科技有限公司",
+      "notes": "虚构客户，仅用于演示",
+      "parent_id": null,
+      "phone": "021-55501022",
+      "short_name": "朗润环保",
+      "source": "INBOUND",
+      "summary_flag": "N",
+      "team_id": "@TM-SOUTH",
+      "website": "https://www.example.test/c23"
+     }
+    },
+    {
+     "ref": "CUS-202611-00024",
+     "values": {
+      "address": "虚构路 123 号（演示地址）",
+      "annual_revenue": 30000000,
+      "campaign_id": null,
+      "email": "info24@example.test",
+      "employee_count": 600,
+      "grade": "B",
+      "industry": "SERVICE",
+      "name": "宏图印刷有限公司",
+      "notes": "虚构客户，仅用于演示",
+      "parent_id": null,
+      "phone": "021-55501023",
+      "short_name": "宏图印刷",
+      "source": "OUTBOUND",
+      "summary_flag": "N",
+      "team_id": "@TM-NORTH",
+      "website": "https://www.example.test/c24"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_account",
+   "op": "action",
+   "action": "CRM_ASSIGN",
+   "records": [
+    {
+     "ref": "CUS-202611-00001",
+     "values": {
+      "recipient": "@USR-DEMO-04"
+     }
+    },
+    {
+     "ref": "CUS-202611-00002",
+     "values": {
+      "recipient": "@USR-DEMO-06"
+     }
+    },
+    {
+     "ref": "CUS-202611-00003",
+     "values": {
+      "recipient": "@USR-DEMO-08"
+     }
+    },
+    {
+     "ref": "CUS-202611-00004",
+     "values": {
+      "recipient": "@USR-DEMO-05"
+     }
+    },
+    {
+     "ref": "CUS-202611-00005",
+     "values": {
+      "recipient": "@USR-DEMO-07"
+     }
+    },
+    {
+     "ref": "CUS-202611-00006",
+     "values": {
+      "recipient": "@USR-DEMO-09"
+     }
+    },
+    {
+     "ref": "CUS-202611-00007",
+     "values": {
+      "recipient": "@USR-DEMO-04"
+     }
+    },
+    {
+     "ref": "CUS-202611-00008",
+     "values": {
+      "recipient": "@USR-DEMO-06"
+     }
+    },
+    {
+     "ref": "CUS-202611-00009",
+     "values": {
+      "recipient": "@USR-DEMO-08"
+     }
+    },
+    {
+     "ref": "CUS-202611-00010",
+     "values": {
+      "recipient": "@USR-DEMO-05"
+     }
+    },
+    {
+     "ref": "CUS-202611-00011",
+     "values": {
+      "recipient": "@USR-DEMO-07"
+     }
+    },
+    {
+     "ref": "CUS-202611-00012",
+     "values": {
+      "recipient": "@USR-DEMO-09"
+     }
+    },
+    {
+     "ref": "CUS-202611-00013",
+     "values": {
+      "recipient": "@USR-DEMO-04"
+     }
+    },
+    {
+     "ref": "CUS-202611-00014",
+     "values": {
+      "recipient": "@USR-DEMO-06"
+     }
+    },
+    {
+     "ref": "CUS-202611-00015",
+     "values": {
+      "recipient": "@USR-DEMO-08"
+     }
+    },
+    {
+     "ref": "CUS-202611-00016",
+     "values": {
+      "recipient": "@USR-DEMO-05"
+     }
+    },
+    {
+     "ref": "CUS-202611-00017",
+     "values": {
+      "recipient": "@USR-DEMO-07"
+     }
+    },
+    {
+     "ref": "CUS-202611-00018",
+     "values": {
+      "recipient": "@USR-DEMO-09"
+     }
+    },
+    {
+     "ref": "CUS-202611-00019",
+     "values": {
+      "recipient": "@USR-DEMO-04"
+     }
+    },
+    {
+     "ref": "CUS-202611-00020",
+     "values": {
+      "recipient": "@USR-DEMO-06"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_account",
+   "op": "action",
+   "action": "CRM_RELEASE",
+   "records": [
+    {
+     "ref": "CUS-202611-00021",
+     "values": {}
+    },
+    {
+     "ref": "CUS-202611-00022",
+     "values": {}
+    },
+    {
+     "ref": "CUS-202611-00023",
+     "values": {}
+    },
+    {
+     "ref": "CUS-202611-00024",
+     "values": {}
+    }
+   ]
+  },
+  {
+   "table": "crm_contact",
+   "op": "create",
+   "records": [
+    {
+     "ref": "CTC-202611-00001",
+     "values": {
+      "account_id": "@CUS-202611-00001",
+      "birthday": "1998-12-03",
+      "email": "contact01@example.test",
+      "job_title": "总经理",
+      "mobile": "13800010001",
+      "name": "王伟",
+      "notes": "虚构联系人",
+      "primary_flag": "Y",
+      "wechat": "demo_wx_001"
+     }
+    },
+    {
+     "ref": "CTC-202611-00002",
+     "values": {
+      "account_id": "@CUS-202611-00001",
+      "birthday": "1997-11-30",
+      "email": "contact02@example.test",
+      "job_title": "财务总监",
+      "mobile": "13800010002",
+      "name": "李芳",
+      "notes": "虚构联系人",
+      "primary_flag": "N",
+      "wechat": "demo_wx_002"
+     }
+    },
+    {
+     "ref": "CTC-202611-00003",
+     "values": {
+      "account_id": "@CUS-202611-00002",
+      "birthday": "1996-11-27",
+      "email": "contact03@example.test",
+      "job_title": "IT 主管",
+      "mobile": "13800010003",
+      "name": "张娜",
+      "notes": "虚构联系人",
+      "primary_flag": "Y",
+      "wechat": "demo_wx_003"
+     }
+    },
+    {
+     "ref": "CTC-202611-00004",
+     "values": {
+      "account_id": "@CUS-202611-00002",
+      "birthday": "1995-11-25",
+      "email": "contact04@example.test",
+      "job_title": "采购经理",
+      "mobile": "13800010004",
+      "name": "刘敏",
+      "notes": "虚构联系人",
+      "primary_flag": "N",
+      "wechat": "demo_wx_004"
+     }
+    },
+    {
+     "ref": "CTC-202611-00005",
+     "values": {
+      "account_id": "@CUS-202611-00003",
+      "birthday": "1994-11-22",
+      "email": "contact05@example.test",
+      "job_title": "运营总监",
+      "mobile": "13800010005",
+      "name": "陈静",
+      "notes": "虚构联系人",
+      "primary_flag": "Y",
+      "wechat": "demo_wx_005"
+     }
+    },
+    {
+     "ref": "CTC-202611-00006",
+     "values": {
+      "account_id": "@CUS-202611-00003",
+      "birthday": "1993-11-19",
+      "email": "contact06@example.test",
+      "job_title": "副总经理",
+      "mobile": "13800010006",
+      "name": "杨磊",
+      "notes": "虚构联系人",
+      "primary_flag": "N",
+      "wechat": "demo_wx_006"
+     }
+    },
+    {
+     "ref": "CTC-202611-00007",
+     "values": {
+      "account_id": "@CUS-202611-00004",
+      "birthday": "1992-11-16",
+      "email": "contact07@example.test",
+      "job_title": "信息部经理",
+      "mobile": "13800010007",
+      "name": "黄洋",
+      "notes": "虚构联系人",
+      "primary_flag": "Y",
+      "wechat": "demo_wx_007"
+     }
+    },
+    {
+     "ref": "CTC-202611-00008",
+     "values": {
+      "account_id": "@CUS-202611-00004",
+      "birthday": "1991-11-14",
+      "email": "contact08@example.test",
+      "job_title": "生产主管",
+      "mobile": "13800010008",
+      "name": "赵艳",
+      "notes": "虚构联系人",
+      "primary_flag": "N",
+      "wechat": "demo_wx_008"
+     }
+    },
+    {
+     "ref": "CTC-202611-00009",
+     "values": {
+      "account_id": "@CUS-202611-00005",
+      "birthday": "1990-11-11",
+      "email": "contact09@example.test",
+      "job_title": "总经理",
+      "mobile": "13800010009",
+      "name": "周勇",
+      "notes": "虚构联系人",
+      "primary_flag": "Y",
+      "wechat": "demo_wx_009"
+     }
+    },
+    {
+     "ref": "CTC-202611-00010",
+     "values": {
+      "account_id": "@CUS-202611-00005",
+      "birthday": "1989-11-08",
+      "email": "contact10@example.test",
+      "job_title": "财务总监",
+      "mobile": "13800010010",
+      "name": "吴杰",
+      "notes": "虚构联系人",
+      "primary_flag": "N",
+      "wechat": "demo_wx_010"
+     }
+    },
+    {
+     "ref": "CTC-202611-00011",
+     "values": {
+      "account_id": "@CUS-202611-00006",
+      "birthday": "1988-11-05",
+      "email": "contact11@example.test",
+      "job_title": "IT 主管",
+      "mobile": "13800010011",
+      "name": "徐娟",
+      "notes": "虚构联系人",
+      "primary_flag": "Y",
+      "wechat": "demo_wx_011"
+     }
+    },
+    {
+     "ref": "CTC-202611-00012",
+     "values": {
+      "account_id": "@CUS-202611-00006",
+      "birthday": "1987-11-03",
+      "email": "contact12@example.test",
+      "job_title": "采购经理",
+      "mobile": "13800010012",
+      "name": "孙涛",
+      "notes": "虚构联系人",
+      "primary_flag": "N",
+      "wechat": "demo_wx_012"
+     }
+    },
+    {
+     "ref": "CTC-202611-00013",
+     "values": {
+      "account_id": "@CUS-202611-00007",
+      "birthday": "1986-10-31",
+      "email": "contact13@example.test",
+      "job_title": "运营总监",
+      "mobile": "13800010013",
+      "name": "马明",
+      "notes": "虚构联系人",
+      "primary_flag": "Y",
+      "wechat": "demo_wx_013"
+     }
+    },
+    {
+     "ref": "CTC-202611-00014",
+     "values": {
+      "account_id": "@CUS-202611-00007",
+      "birthday": "1985-10-28",
+      "email": "contact14@example.test",
+      "job_title": "副总经理",
+      "mobile": "13800010014",
+      "name": "朱超",
+      "notes": "虚构联系人",
+      "primary_flag": "N",
+      "wechat": "demo_wx_014"
+     }
+    },
+    {
+     "ref": "CTC-202611-00015",
+     "values": {
+      "account_id": "@CUS-202611-00008",
+      "birthday": "1984-10-25",
+      "email": "contact15@example.test",
+      "job_title": "信息部经理",
+      "mobile": "13800010015",
+      "name": "胡秀英",
+      "notes": "虚构联系人",
+      "primary_flag": "Y",
+      "wechat": "demo_wx_015"
+     }
+    },
+    {
+     "ref": "CTC-202611-00016",
+     "values": {
+      "account_id": "@CUS-202611-00008",
+      "birthday": "1983-10-23",
+      "email": "contact16@example.test",
+      "job_title": "生产主管",
+      "mobile": "13800010016",
+      "name": "郭霞",
+      "notes": "虚构联系人",
+      "primary_flag": "N",
+      "wechat": "demo_wx_016"
+     }
+    },
+    {
+     "ref": "CTC-202611-00017",
+     "values": {
+      "account_id": "@CUS-202611-00009",
+      "birthday": "1982-10-20",
+      "email": "contact17@example.test",
+      "job_title": "总经理",
+      "mobile": "13800010017",
+      "name": "何平",
+      "notes": "虚构联系人",
+      "primary_flag": "Y",
+      "wechat": "demo_wx_017"
+     }
+    },
+    {
+     "ref": "CTC-202611-00018",
+     "values": {
+      "account_id": "@CUS-202611-00009",
+      "birthday": "1981-10-17",
+      "email": "contact18@example.test",
+      "job_title": "财务总监",
+      "mobile": "13800010018",
+      "name": "高刚",
+      "notes": "虚构联系人",
+      "primary_flag": "N",
+      "wechat": "demo_wx_018"
+     }
+    },
+    {
+     "ref": "CTC-202611-00019",
+     "values": {
+      "account_id": "@CUS-202611-00010",
+      "birthday": "1980-10-14",
+      "email": "contact19@example.test",
+      "job_title": "IT 主管",
+      "mobile": "13800010019",
+      "name": "林桂英",
+      "notes": "虚构联系人",
+      "primary_flag": "Y",
+      "wechat": "demo_wx_019"
+     }
+    },
+    {
+     "ref": "CTC-202611-00020",
+     "values": {
+      "account_id": "@CUS-202611-00010",
+      "birthday": "1979-10-12",
+      "email": "contact20@example.test",
+      "job_title": "采购经理",
+      "mobile": "13800010020",
+      "name": "罗玲",
+      "notes": "虚构联系人",
+      "primary_flag": "N",
+      "wechat": "demo_wx_020"
+     }
+    },
+    {
+     "ref": "CTC-202611-00021",
+     "values": {
+      "account_id": "@CUS-202611-00011",
+      "birthday": "1998-10-04",
+      "email": "contact21@example.test",
+      "job_title": "运营总监",
+      "mobile": "13800010021",
+      "name": "王鹏",
+      "notes": "虚构联系人",
+      "primary_flag": "Y",
+      "wechat": "demo_wx_021"
+     }
+    },
+    {
+     "ref": "CTC-202611-00022",
+     "values": {
+      "account_id": "@CUS-202611-00011",
+      "birthday": "1997-10-01",
+      "email": "contact22@example.test",
+      "job_title": "副总经理",
+      "mobile": "13800010022",
+      "name": "李辉",
+      "notes": "虚构联系人",
+      "primary_flag": "N",
+      "wechat": "demo_wx_022"
+     }
+    },
+    {
+     "ref": "CTC-202611-00023",
+     "values": {
+      "account_id": "@CUS-202611-00012",
+      "birthday": "1996-09-28",
+      "email": "contact23@example.test",
+      "job_title": "信息部经理",
+      "mobile": "13800010023",
+      "name": "张华",
+      "notes": "虚构联系人",
+      "primary_flag": "Y",
+      "wechat": "demo_wx_023"
+     }
+    },
+    {
+     "ref": "CTC-202611-00024",
+     "values": {
+      "account_id": "@CUS-202611-00012",
+      "birthday": "1995-09-26",
+      "email": "contact24@example.test",
+      "job_title": "生产主管",
+      "mobile": "13800010024",
+      "name": "刘宇",
+      "notes": "虚构联系人",
+      "primary_flag": "N",
+      "wechat": "demo_wx_024"
+     }
+    },
+    {
+     "ref": "CTC-202611-00025",
+     "values": {
+      "account_id": "@CUS-202611-00013",
+      "birthday": "1994-09-23",
+      "email": "contact25@example.test",
+      "job_title": "总经理",
+      "mobile": "13800010025",
+      "name": "陈琳",
+      "notes": "虚构联系人",
+      "primary_flag": "Y",
+      "wechat": "demo_wx_025"
+     }
+    },
+    {
+     "ref": "CTC-202611-00026",
+     "values": {
+      "account_id": "@CUS-202611-00013",
+      "birthday": "1993-09-20",
+      "email": "contact26@example.test",
+      "job_title": "财务总监",
+      "mobile": "13800010026",
+      "name": "杨宁",
+      "notes": "虚构联系人",
+      "primary_flag": "N",
+      "wechat": "demo_wx_026"
+     }
+    },
+    {
+     "ref": "CTC-202611-00027",
+     "values": {
+      "account_id": "@CUS-202611-00014",
+      "birthday": "1992-09-17",
+      "email": "contact27@example.test",
+      "job_title": "IT 主管",
+      "mobile": "13800010027",
+      "name": "黄凯",
+      "notes": "虚构联系人",
+      "primary_flag": "Y",
+      "wechat": "demo_wx_027"
+     }
+    },
+    {
+     "ref": "CTC-202611-00028",
+     "values": {
+      "account_id": "@CUS-202611-00014",
+      "birthday": "1991-09-15",
+      "email": "contact28@example.test",
+      "job_title": "采购经理",
+      "mobile": "13800010028",
+      "name": "赵倩",
+      "notes": "虚构联系人",
+      "primary_flag": "N",
+      "wechat": "demo_wx_028"
+     }
+    },
+    {
+     "ref": "CTC-202611-00029",
+     "values": {
+      "account_id": "@CUS-202611-00015",
+      "birthday": "1990-09-12",
+      "email": "contact29@example.test",
+      "job_title": "运营总监",
+      "mobile": "13800010029",
+      "name": "周斌",
+      "notes": "虚构联系人",
+      "primary_flag": "Y",
+      "wechat": "demo_wx_029"
+     }
+    },
+    {
+     "ref": "CTC-202611-00030",
+     "values": {
+      "account_id": "@CUS-202611-00015",
+      "birthday": "1989-09-09",
+      "email": "contact30@example.test",
+      "job_title": "副总经理",
+      "mobile": "13800010030",
+      "name": "吴颖",
+      "notes": "虚构联系人",
+      "primary_flag": "N",
+      "wechat": "demo_wx_030"
+     }
+    },
+    {
+     "ref": "CTC-202611-00031",
+     "values": {
+      "account_id": "@CUS-202611-00016",
+      "birthday": "1988-09-06",
+      "email": "contact31@example.test",
+      "job_title": "信息部经理",
+      "mobile": "13800010031",
+      "name": "徐璐",
+      "notes": "虚构联系人",
+      "primary_flag": "Y",
+      "wechat": "demo_wx_031"
+     }
+    },
+    {
+     "ref": "CTC-202611-00032",
+     "values": {
+      "account_id": "@CUS-202611-00016",
+      "birthday": "1987-09-04",
+      "email": "contact32@example.test",
+      "job_title": "生产主管",
+      "mobile": "13800010032",
+      "name": "孙航",
+      "notes": "虚构联系人",
+      "primary_flag": "N",
+      "wechat": "demo_wx_032"
+     }
+    },
+    {
+     "ref": "CTC-202611-00033",
+     "values": {
+      "account_id": "@CUS-202611-00017",
+      "birthday": "1986-09-01",
+      "email": "contact33@example.test",
+      "job_title": "总经理",
+      "mobile": "13800010033",
+      "name": "马欣",
+      "notes": "虚构联系人",
+      "primary_flag": "Y",
+      "wechat": "demo_wx_033"
+     }
+    },
+    {
+     "ref": "CTC-202611-00034",
+     "values": {
+      "account_id": "@CUS-202611-00017",
+      "birthday": "1985-08-29",
+      "email": "contact34@example.test",
+      "job_title": "财务总监",
+      "mobile": "13800010034",
+      "name": "朱浩",
+      "notes": "虚构联系人",
+      "primary_flag": "N",
+      "wechat": "demo_wx_034"
+     }
+    },
+    {
+     "ref": "CTC-202611-00035",
+     "values": {
+      "account_id": "@CUS-202611-00018",
+      "birthday": "1984-08-26",
+      "email": "contact35@example.test",
+      "job_title": "IT 主管",
+      "mobile": "13800010035",
+      "name": "胡萱",
+      "notes": "虚构联系人",
+      "primary_flag": "Y",
+      "wechat": "demo_wx_035"
+     }
+    },
+    {
+     "ref": "CTC-202611-00036",
+     "values": {
+      "account_id": "@CUS-202611-00018",
+      "birthday": "1983-08-24",
+      "email": "contact36@example.test",
+      "job_title": "采购经理",
+      "mobile": "13800010036",
+      "name": "郭俊",
+      "notes": "虚构联系人",
+      "primary_flag": "N",
+      "wechat": "demo_wx_036"
+     }
+    },
+    {
+     "ref": "CTC-202611-00037",
+     "values": {
+      "account_id": "@CUS-202611-00019",
+      "birthday": "1982-08-21",
+      "email": "contact37@example.test",
+      "job_title": "运营总监",
+      "mobile": "13800010037",
+      "name": "何婷",
+      "notes": "虚构联系人",
+      "primary_flag": "Y",
+      "wechat": "demo_wx_037"
+     }
+    },
+    {
+     "ref": "CTC-202611-00038",
+     "values": {
+      "account_id": "@CUS-202611-00019",
+      "birthday": "1981-08-18",
+      "email": "contact38@example.test",
+      "job_title": "副总经理",
+      "mobile": "13800010038",
+      "name": "高帆",
+      "notes": "虚构联系人",
+      "primary_flag": "N",
+      "wechat": "demo_wx_038"
+     }
+    },
+    {
+     "ref": "CTC-202611-00039",
+     "values": {
+      "account_id": "@CUS-202611-00020",
+      "birthday": "1980-08-15",
+      "email": "contact39@example.test",
+      "job_title": "信息部经理",
+      "mobile": "13800010039",
+      "name": "林琪",
+      "notes": "虚构联系人",
+      "primary_flag": "Y",
+      "wechat": "demo_wx_039"
+     }
+    },
+    {
+     "ref": "CTC-202611-00040",
+     "values": {
+      "account_id": "@CUS-202611-00020",
+      "birthday": "1979-08-13",
+      "email": "contact40@example.test",
+      "job_title": "生产主管",
+      "mobile": "13800010040",
+      "name": "罗睿",
+      "notes": "虚构联系人",
+      "primary_flag": "N",
+      "wechat": "demo_wx_040"
+     }
+    },
+    {
+     "ref": "CTC-202611-00041",
+     "values": {
+      "account_id": "@CUS-202611-00021",
+      "birthday": "1998-08-05",
+      "email": "contact41@example.test",
+      "job_title": "总经理",
+      "mobile": "13800010041",
+      "name": "王彤",
+      "notes": "虚构联系人",
+      "primary_flag": "Y",
+      "wechat": "demo_wx_041"
+     }
+    },
+    {
+     "ref": "CTC-202611-00042",
+     "values": {
+      "account_id": "@CUS-202611-00021",
+      "birthday": "1997-08-02",
+      "email": "contact42@example.test",
+      "job_title": "财务总监",
+      "mobile": "13800010042",
+      "name": "李晨",
+      "notes": "虚构联系人",
+      "primary_flag": "N",
+      "wechat": "demo_wx_042"
+     }
+    },
+    {
+     "ref": "CTC-202611-00043",
+     "values": {
+      "account_id": "@CUS-202611-00022",
+      "birthday": "1996-07-30",
+      "email": "contact43@example.test",
+      "job_title": "IT 主管",
+      "mobile": "13800010043",
+      "name": "张阳",
+      "notes": "虚构联系人",
+      "primary_flag": "Y",
+      "wechat": "demo_wx_043"
+     }
+    },
+    {
+     "ref": "CTC-202611-00044",
+     "values": {
+      "account_id": "@CUS-202611-00022",
+      "birthday": "1995-07-28",
+      "email": "contact44@example.test",
+      "job_title": "采购经理",
+      "mobile": "13800010044",
+      "name": "刘楠",
+      "notes": "虚构联系人",
+      "primary_flag": "N",
+      "wechat": "demo_wx_044"
+     }
+    },
+    {
+     "ref": "CTC-202611-00045",
+     "values": {
+      "account_id": "@CUS-202611-00023",
+      "birthday": "1994-07-25",
+      "email": "contact45@example.test",
+      "job_title": "运营总监",
+      "mobile": "13800010045",
+      "name": "陈岩",
+      "notes": "虚构联系人",
+      "primary_flag": "Y",
+      "wechat": "demo_wx_045"
+     }
+    },
+    {
+     "ref": "CTC-202611-00046",
+     "values": {
+      "account_id": "@CUS-202611-00023",
+      "birthday": "1993-07-22",
+      "email": "contact46@example.test",
+      "job_title": "副总经理",
+      "mobile": "13800010046",
+      "name": "杨雪",
+      "notes": "虚构联系人",
+      "primary_flag": "N",
+      "wechat": "demo_wx_046"
+     }
+    },
+    {
+     "ref": "CTC-202611-00047",
+     "values": {
+      "account_id": "@CUS-202611-00024",
+      "birthday": "1992-07-19",
+      "email": "contact47@example.test",
+      "job_title": "信息部经理",
+      "mobile": "13800010047",
+      "name": "黄雯",
+      "notes": "虚构联系人",
+      "primary_flag": "Y",
+      "wechat": "demo_wx_047"
+     }
+    },
+    {
+     "ref": "CTC-202611-00048",
+     "values": {
+      "account_id": "@CUS-202611-00024",
+      "birthday": "1991-07-17",
+      "email": "contact48@example.test",
+      "job_title": "生产主管",
+      "mobile": "13800010048",
+      "name": "赵博",
+      "notes": "虚构联系人",
+      "primary_flag": "N",
+      "wechat": "demo_wx_048"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_contact_pref",
+   "op": "create",
+   "records": [
+    {
+     "ref": "PREF-202611-00001",
+     "values": {
+      "channel": "CALL",
+      "contact_id": "@CTC-202611-00001",
+      "notes": "演示沟通偏好",
+      "quiet_from": "21:00",
+      "quiet_to": "08:00"
+     }
+    },
+    {
+     "ref": "PREF-202611-00003",
+     "values": {
+      "channel": "EMAIL",
+      "contact_id": "@CTC-202611-00003",
+      "notes": "演示沟通偏好",
+      "quiet_from": "22:30",
+      "quiet_to": "07:30"
+     }
+    },
+    {
+     "ref": "PREF-202611-00005",
+     "values": {
+      "channel": "WECHAT",
+      "contact_id": "@CTC-202611-00005",
+      "notes": "演示沟通偏好",
+      "quiet_from": "21:00",
+      "quiet_to": "08:00"
+     }
+    },
+    {
+     "ref": "PREF-202611-00007",
+     "values": {
+      "channel": "MEETING",
+      "contact_id": "@CTC-202611-00007",
+      "notes": "演示沟通偏好",
+      "quiet_from": "22:30",
+      "quiet_to": "07:30"
+     }
+    },
+    {
+     "ref": "PREF-202611-00009",
+     "values": {
+      "channel": "VISIT",
+      "contact_id": "@CTC-202611-00009",
+      "notes": "演示沟通偏好",
+      "quiet_from": "21:00",
+      "quiet_to": "08:00"
+     }
+    },
+    {
+     "ref": "PREF-202611-00011",
+     "values": {
+      "channel": "CALL",
+      "contact_id": "@CTC-202611-00011",
+      "notes": "演示沟通偏好",
+      "quiet_from": "22:30",
+      "quiet_to": "07:30"
+     }
+    },
+    {
+     "ref": "PREF-202611-00013",
+     "values": {
+      "channel": "EMAIL",
+      "contact_id": "@CTC-202611-00013",
+      "notes": "演示沟通偏好",
+      "quiet_from": "21:00",
+      "quiet_to": "08:00"
+     }
+    },
+    {
+     "ref": "PREF-202611-00015",
+     "values": {
+      "channel": "WECHAT",
+      "contact_id": "@CTC-202611-00015",
+      "notes": "演示沟通偏好",
+      "quiet_from": "22:30",
+      "quiet_to": "07:30"
+     }
+    },
+    {
+     "ref": "PREF-202611-00017",
+     "values": {
+      "channel": "MEETING",
+      "contact_id": "@CTC-202611-00017",
+      "notes": "演示沟通偏好",
+      "quiet_from": "21:00",
+      "quiet_to": "08:00"
+     }
+    },
+    {
+     "ref": "PREF-202611-00019",
+     "values": {
+      "channel": "VISIT",
+      "contact_id": "@CTC-202611-00019",
+      "notes": "演示沟通偏好",
+      "quiet_from": "22:30",
+      "quiet_to": "07:30"
+     }
+    },
+    {
+     "ref": "PREF-202611-00021",
+     "values": {
+      "channel": "CALL",
+      "contact_id": "@CTC-202611-00021",
+      "notes": "演示沟通偏好",
+      "quiet_from": "21:00",
+      "quiet_to": "08:00"
+     }
+    },
+    {
+     "ref": "PREF-202611-00023",
+     "values": {
+      "channel": "EMAIL",
+      "contact_id": "@CTC-202611-00023",
+      "notes": "演示沟通偏好",
+      "quiet_from": "22:30",
+      "quiet_to": "07:30"
+     }
+    },
+    {
+     "ref": "PREF-202611-00025",
+     "values": {
+      "channel": "WECHAT",
+      "contact_id": "@CTC-202611-00025",
+      "notes": "演示沟通偏好",
+      "quiet_from": "21:00",
+      "quiet_to": "08:00"
+     }
+    },
+    {
+     "ref": "PREF-202611-00027",
+     "values": {
+      "channel": "MEETING",
+      "contact_id": "@CTC-202611-00027",
+      "notes": "演示沟通偏好",
+      "quiet_from": "22:30",
+      "quiet_to": "07:30"
+     }
+    },
+    {
+     "ref": "PREF-202611-00029",
+     "values": {
+      "channel": "VISIT",
+      "contact_id": "@CTC-202611-00029",
+      "notes": "演示沟通偏好",
+      "quiet_from": "21:00",
+      "quiet_to": "08:00"
+     }
+    },
+    {
+     "ref": "PREF-202611-00031",
+     "values": {
+      "channel": "CALL",
+      "contact_id": "@CTC-202611-00031",
+      "notes": "演示沟通偏好",
+      "quiet_from": "22:30",
+      "quiet_to": "07:30"
+     }
+    },
+    {
+     "ref": "PREF-202611-00033",
+     "values": {
+      "channel": "EMAIL",
+      "contact_id": "@CTC-202611-00033",
+      "notes": "演示沟通偏好",
+      "quiet_from": "21:00",
+      "quiet_to": "08:00"
+     }
+    },
+    {
+     "ref": "PREF-202611-00035",
+     "values": {
+      "channel": "WECHAT",
+      "contact_id": "@CTC-202611-00035",
+      "notes": "演示沟通偏好",
+      "quiet_from": "22:30",
+      "quiet_to": "07:30"
+     }
+    },
+    {
+     "ref": "PREF-202611-00037",
+     "values": {
+      "channel": "MEETING",
+      "contact_id": "@CTC-202611-00037",
+      "notes": "演示沟通偏好",
+      "quiet_from": "21:00",
+      "quiet_to": "08:00"
+     }
+    },
+    {
+     "ref": "PREF-202611-00039",
+     "values": {
+      "channel": "VISIT",
+      "contact_id": "@CTC-202611-00039",
+      "notes": "演示沟通偏好",
+      "quiet_from": "22:30",
+      "quiet_to": "07:30"
+     }
+    },
+    {
+     "ref": "PREF-202611-00041",
+     "values": {
+      "channel": "CALL",
+      "contact_id": "@CTC-202611-00041",
+      "notes": "演示沟通偏好",
+      "quiet_from": "21:00",
+      "quiet_to": "08:00"
+     }
+    },
+    {
+     "ref": "PREF-202611-00043",
+     "values": {
+      "channel": "EMAIL",
+      "contact_id": "@CTC-202611-00043",
+      "notes": "演示沟通偏好",
+      "quiet_from": "22:30",
+      "quiet_to": "07:30"
+     }
+    },
+    {
+     "ref": "PREF-202611-00045",
+     "values": {
+      "channel": "WECHAT",
+      "contact_id": "@CTC-202611-00045",
+      "notes": "演示沟通偏好",
+      "quiet_from": "21:00",
+      "quiet_to": "08:00"
+     }
+    },
+    {
+     "ref": "PREF-202611-00047",
+     "values": {
+      "channel": "MEETING",
+      "contact_id": "@CTC-202611-00047",
+      "notes": "演示沟通偏好",
+      "quiet_from": "22:30",
+      "quiet_to": "07:30"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_lead",
+   "op": "create",
+   "records": [
+    {
+     "ref": "LEAD-202611-00001",
+     "values": {
+      "campaign_id": "@CMP-01",
+      "company_name": "汇智科技有限公司",
+      "contact_name": "王伟",
+      "email": "lead01@example.test",
+      "mobile": "13900020001",
+      "next_follow_at": "2026-11-27T10:00:00+08:00",
+      "source": "CAMPAIGN",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00002",
+     "values": {
+      "campaign_id": null,
+      "company_name": "凌云制造有限公司",
+      "contact_name": "杨艳",
+      "email": "lead02@example.test",
+      "mobile": "13900020002",
+      "next_follow_at": "2026-11-28T10:00:00+08:00",
+      "source": "REFERRAL",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00003",
+     "values": {
+      "campaign_id": null,
+      "company_name": "沃野商贸有限公司",
+      "contact_name": "徐秀英",
+      "email": "lead03@example.test",
+      "mobile": "13900020003",
+      "next_follow_at": "2026-11-29T10:00:00+08:00",
+      "source": "INBOUND",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00004",
+     "values": {
+      "campaign_id": null,
+      "company_name": "拓海实业有限公司",
+      "contact_name": "郭辉",
+      "email": "lead04@example.test",
+      "mobile": "13900020004",
+      "next_follow_at": "2026-11-30T10:00:00+08:00",
+      "source": "OUTBOUND",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00005",
+     "values": {
+      "campaign_id": null,
+      "company_name": "盛景科技有限公司",
+      "contact_name": "王斌",
+      "email": "lead05@example.test",
+      "mobile": "13900020005",
+      "next_follow_at": "2026-12-01T10:00:00+08:00",
+      "source": "OTHER",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00006",
+     "values": {
+      "campaign_id": "@CMP-06",
+      "company_name": "安途制造有限公司",
+      "contact_name": "杨俊",
+      "email": "lead06@example.test",
+      "mobile": "13900020006",
+      "next_follow_at": "2026-12-02T10:00:00+08:00",
+      "source": "CAMPAIGN",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00007",
+     "values": {
+      "campaign_id": null,
+      "company_name": "博远商贸有限公司",
+      "contact_name": "徐阳",
+      "email": "lead07@example.test",
+      "mobile": "13900020007",
+      "next_follow_at": "2026-12-03T10:00:00+08:00",
+      "source": "REFERRAL",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00008",
+     "values": {
+      "campaign_id": null,
+      "company_name": "卓越实业有限公司",
+      "contact_name": "郭芳",
+      "email": "lead08@example.test",
+      "mobile": "13900020008",
+      "next_follow_at": "2026-12-04T10:00:00+08:00",
+      "source": "INBOUND",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00009",
+     "values": {
+      "campaign_id": null,
+      "company_name": "恒信科技有限公司",
+      "contact_name": "王勇",
+      "email": "lead09@example.test",
+      "mobile": "13900020009",
+      "next_follow_at": "2026-12-05T10:00:00+08:00",
+      "source": "OUTBOUND",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00010",
+     "values": {
+      "campaign_id": null,
+      "company_name": "嘉禾制造有限公司",
+      "contact_name": "杨霞",
+      "email": "lead10@example.test",
+      "mobile": "13900020010",
+      "next_follow_at": "2026-12-06T10:00:00+08:00",
+      "source": "OTHER",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00011",
+     "values": {
+      "campaign_id": "@CMP-05",
+      "company_name": "易通商贸有限公司",
+      "contact_name": "徐华",
+      "email": "lead11@example.test",
+      "mobile": "13900020011",
+      "next_follow_at": "2026-12-07T10:00:00+08:00",
+      "source": "CAMPAIGN",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00012",
+     "values": {
+      "campaign_id": null,
+      "company_name": "天启实业有限公司",
+      "contact_name": "郭颖",
+      "email": "lead12@example.test",
+      "mobile": "13900020012",
+      "next_follow_at": "2026-12-08T10:00:00+08:00",
+      "source": "REFERRAL",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00013",
+     "values": {
+      "campaign_id": null,
+      "company_name": "太和科技有限公司",
+      "contact_name": "王婷",
+      "email": "lead13@example.test",
+      "mobile": "13900020013",
+      "next_follow_at": "2026-12-09T10:00:00+08:00",
+      "source": "INBOUND",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00014",
+     "values": {
+      "campaign_id": null,
+      "company_name": "清源制造有限公司",
+      "contact_name": "杨楠",
+      "email": "lead14@example.test",
+      "mobile": "13900020014",
+      "next_follow_at": "2026-12-10T10:00:00+08:00",
+      "source": "OUTBOUND",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00015",
+     "values": {
+      "campaign_id": null,
+      "company_name": "同舟商贸有限公司",
+      "contact_name": "徐娜",
+      "email": "lead15@example.test",
+      "mobile": "13900020015",
+      "next_follow_at": "2026-11-27T10:00:00+08:00",
+      "source": "OTHER",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00016",
+     "values": {
+      "campaign_id": "@CMP-04",
+      "company_name": "鸿运实业有限公司",
+      "contact_name": "郭杰",
+      "email": "lead16@example.test",
+      "mobile": "13900020016",
+      "next_follow_at": "2026-11-28T10:00:00+08:00",
+      "source": "CAMPAIGN",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00017",
+     "values": {
+      "campaign_id": null,
+      "company_name": "德润科技有限公司",
+      "contact_name": "王平",
+      "email": "lead17@example.test",
+      "mobile": "13900020017",
+      "next_follow_at": "2026-11-29T10:00:00+08:00",
+      "source": "REFERRAL",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00018",
+     "values": {
+      "campaign_id": null,
+      "company_name": "万里制造有限公司",
+      "contact_name": "杨宇",
+      "email": "lead18@example.test",
+      "mobile": "13900020018",
+      "next_follow_at": "2026-11-30T10:00:00+08:00",
+      "source": "INBOUND",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00019",
+     "values": {
+      "campaign_id": null,
+      "company_name": "新锐商贸有限公司",
+      "contact_name": "徐璐",
+      "email": "lead19@example.test",
+      "mobile": "13900020019",
+      "next_follow_at": "2026-12-01T10:00:00+08:00",
+      "source": "OUTBOUND",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00020",
+     "values": {
+      "campaign_id": null,
+      "company_name": "立达实业有限公司",
+      "contact_name": "郭帆",
+      "email": "lead20@example.test",
+      "mobile": "13900020020",
+      "next_follow_at": "2026-12-02T10:00:00+08:00",
+      "source": "OTHER",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00021",
+     "values": {
+      "campaign_id": "@CMP-03",
+      "company_name": "元启科技有限公司",
+      "contact_name": "王岩",
+      "email": "lead21@example.test",
+      "mobile": "13900020021",
+      "next_follow_at": "2026-12-03T10:00:00+08:00",
+      "source": "CAMPAIGN",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00022",
+     "values": {
+      "campaign_id": null,
+      "company_name": "岚山制造有限公司",
+      "contact_name": "杨敏",
+      "email": "lead22@example.test",
+      "mobile": "13900020022",
+      "next_follow_at": "2026-12-04T10:00:00+08:00",
+      "source": "REFERRAL",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00023",
+     "values": {
+      "campaign_id": null,
+      "company_name": "瑞祥商贸有限公司",
+      "contact_name": "徐娟",
+      "email": "lead23@example.test",
+      "mobile": "13900020023",
+      "next_follow_at": "2026-12-05T10:00:00+08:00",
+      "source": "INBOUND",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00024",
+     "values": {
+      "campaign_id": null,
+      "company_name": "泰岳实业有限公司",
+      "contact_name": "郭刚",
+      "email": "lead24@example.test",
+      "mobile": "13900020024",
+      "next_follow_at": "2026-12-06T10:00:00+08:00",
+      "source": "OUTBOUND",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00025",
+     "values": {
+      "campaign_id": null,
+      "company_name": "旭日科技有限公司",
+      "contact_name": "王琳",
+      "email": "lead25@example.test",
+      "mobile": "13900020025",
+      "next_follow_at": "2026-12-07T10:00:00+08:00",
+      "source": "OTHER",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00026",
+     "values": {
+      "campaign_id": "@CMP-02",
+      "company_name": "和美制造有限公司",
+      "contact_name": "杨航",
+      "email": "lead26@example.test",
+      "mobile": "13900020026",
+      "next_follow_at": "2026-12-08T10:00:00+08:00",
+      "source": "CAMPAIGN",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00027",
+     "values": {
+      "campaign_id": null,
+      "company_name": "乾元商贸有限公司",
+      "contact_name": "徐琪",
+      "email": "lead27@example.test",
+      "mobile": "13900020027",
+      "next_follow_at": "2026-12-09T10:00:00+08:00",
+      "source": "REFERRAL",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00028",
+     "values": {
+      "campaign_id": null,
+      "company_name": "致远实业有限公司",
+      "contact_name": "郭雪",
+      "email": "lead28@example.test",
+      "mobile": "13900020028",
+      "next_follow_at": "2026-12-10T10:00:00+08:00",
+      "source": "INBOUND",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00029",
+     "values": {
+      "campaign_id": null,
+      "company_name": "盈科科技有限公司",
+      "contact_name": "王静",
+      "email": "lead29@example.test",
+      "mobile": "13900020029",
+      "next_follow_at": "2026-11-27T10:00:00+08:00",
+      "source": "OUTBOUND",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00030",
+     "values": {
+      "campaign_id": null,
+      "company_name": "朗悦制造有限公司",
+      "contact_name": "杨涛",
+      "email": "lead30@example.test",
+      "mobile": "13900020030",
+      "next_follow_at": "2026-11-28T10:00:00+08:00",
+      "source": "OTHER",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00031",
+     "values": {
+      "campaign_id": "@CMP-01",
+      "company_name": "崇文商贸有限公司",
+      "contact_name": "徐桂英",
+      "email": "lead31@example.test",
+      "mobile": "13900020031",
+      "next_follow_at": "2026-11-29T10:00:00+08:00",
+      "source": "CAMPAIGN",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00032",
+     "values": {
+      "campaign_id": null,
+      "company_name": "海纳实业有限公司",
+      "contact_name": "郭宁",
+      "email": "lead32@example.test",
+      "mobile": "13900020032",
+      "next_follow_at": "2026-11-30T10:00:00+08:00",
+      "source": "REFERRAL",
+      "team_id": "@TM-SOUTH"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_lead",
+   "op": "action",
+   "action": "CRM_START_LEAD",
+   "records": [
+    {
+     "ref": "LEAD-202611-00013",
+     "values": {}
+    },
+    {
+     "ref": "LEAD-202611-00014",
+     "values": {}
+    },
+    {
+     "ref": "LEAD-202611-00015",
+     "values": {}
+    },
+    {
+     "ref": "LEAD-202611-00016",
+     "values": {}
+    },
+    {
+     "ref": "LEAD-202611-00017",
+     "values": {}
+    },
+    {
+     "ref": "LEAD-202611-00018",
+     "values": {}
+    },
+    {
+     "ref": "LEAD-202611-00019",
+     "values": {}
+    },
+    {
+     "ref": "LEAD-202611-00020",
+     "values": {}
+    },
+    {
+     "ref": "LEAD-202611-00021",
+     "values": {}
+    },
+    {
+     "ref": "LEAD-202611-00022",
+     "values": {}
+    },
+    {
+     "ref": "LEAD-202611-00023",
+     "values": {}
+    },
+    {
+     "ref": "LEAD-202611-00024",
+     "values": {}
+    }
+   ]
+  },
+  {
+   "table": "crm_lead",
+   "op": "action",
+   "action": "CRM_INVALIDATE_LEAD",
+   "records": [
+    {
+     "ref": "LEAD-202611-00025",
+     "values": {}
+    },
+    {
+     "ref": "LEAD-202611-00026",
+     "values": {}
+    },
+    {
+     "ref": "LEAD-202611-00027",
+     "values": {}
+    },
+    {
+     "ref": "LEAD-202611-00028",
+     "values": {}
+    }
+   ]
+  },
+  {
+   "table": "crm_lead",
+   "op": "action",
+   "action": "CRM_CONVERT",
+   "records": [
+    {
+     "ref": "LEAD-202611-00013",
+     "values": {
+      "account": "@CUS-202611-00006"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00014",
+     "values": {
+      "account": "@CUS-202611-00007"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00015",
+     "values": {
+      "account": "@CUS-202611-00008"
+     }
+    },
+    {
+     "ref": "LEAD-202611-00016",
+     "values": {
+      "account": "@CUS-202611-00009"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_opportunity",
+   "op": "create",
+   "records": [
+    {
+     "ref": "OPP-202611-00001",
+     "values": {
+      "account_id": "@CUS-202611-00003",
+      "assignee_id": "@USR-DEMO-08",
+      "expected_on": "2027-03-26",
+      "manual_amount": 30000,
+      "name": "星河智造 智能工厂升级项目",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "OPP-202611-00002",
+     "values": {
+      "account_id": "@CUS-202611-00004",
+      "assignee_id": "@USR-DEMO-05",
+      "expected_on": "2027-03-30",
+      "manual_amount": 45000,
+      "name": "云岭精密 业务平台采购项目",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "OPP-202611-00003",
+     "values": {
+      "account_id": "@CUS-202611-00005",
+      "assignee_id": "@USR-DEMO-07",
+      "expected_on": "2027-04-03",
+      "manual_amount": 60000,
+      "name": "海辰食品 设备联网改造项目",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "OPP-202611-00004",
+     "values": {
+      "account_id": "@CUS-202611-00006",
+      "assignee_id": "@USR-DEMO-09",
+      "expected_on": "2027-04-07",
+      "manual_amount": 75000,
+      "name": "远帆物流 数据看板建设项目",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "OPP-202611-00005",
+     "values": {
+      "account_id": "@CUS-202611-00007",
+      "assignee_id": "@USR-DEMO-04",
+      "expected_on": "2027-04-11",
+      "manual_amount": 90000,
+      "name": "北辰新能 销售协同系统项目",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "OPP-202611-00006",
+     "values": {
+      "account_id": "@CUS-202611-00008",
+      "assignee_id": "@USR-DEMO-06",
+      "expected_on": "2027-04-15",
+      "manual_amount": 105000,
+      "name": "金穗农业 年度维保续签项目",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "OPP-202611-00007",
+     "values": {
+      "account_id": "@CUS-202611-00009",
+      "assignee_id": "@USR-DEMO-08",
+      "expected_on": "2027-04-19",
+      "manual_amount": 120000,
+      "name": "明湖医疗 产线数字化项目",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "OPP-202611-00008",
+     "values": {
+      "account_id": "@CUS-202611-00010",
+      "assignee_id": "@USR-DEMO-05",
+      "expected_on": "2027-03-26",
+      "manual_amount": 135000,
+      "name": "青禾包装 仓储自动化项目",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "OPP-202611-00009",
+     "values": {
+      "account_id": "@CUS-202611-00011",
+      "assignee_id": "@USR-DEMO-07",
+      "expected_on": "2027-02-28",
+      "manual_amount": 30000,
+      "name": "鼎盛汽车 客户关系管理上线项目",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "OPP-202611-00010",
+     "values": {
+      "account_id": "@CUS-202611-00012",
+      "assignee_id": "@USR-DEMO-09",
+      "expected_on": "2027-03-04",
+      "manual_amount": 45000,
+      "name": "百川纺织 报表分析平台项目",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "OPP-202611-00011",
+     "values": {
+      "account_id": "@CUS-202611-00013",
+      "assignee_id": "@USR-DEMO-04",
+      "expected_on": "2027-03-08",
+      "manual_amount": 60000,
+      "name": "晨曦教育 智能工厂升级项目",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "OPP-202611-00012",
+     "values": {
+      "account_id": "@CUS-202611-00014",
+      "assignee_id": "@USR-DEMO-06",
+      "expected_on": "2027-03-12",
+      "manual_amount": 75000,
+      "name": "瑞丰电子 业务平台采购项目",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "OPP-202611-00013",
+     "values": {
+      "account_id": "@CUS-202611-00015",
+      "assignee_id": "@USR-DEMO-08",
+      "expected_on": "2027-03-16",
+      "manual_amount": 90000,
+      "name": "长风建材 设备联网改造项目",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "OPP-202611-00014",
+     "values": {
+      "account_id": "@CUS-202611-00016",
+      "assignee_id": "@USR-DEMO-05",
+      "expected_on": "2027-03-20",
+      "manual_amount": 105000,
+      "name": "银杏连锁 数据看板建设项目",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "OPP-202611-00015",
+     "values": {
+      "account_id": "@CUS-202611-00017",
+      "assignee_id": "@USR-DEMO-07",
+      "expected_on": "2027-02-24",
+      "manual_amount": 120000,
+      "name": "启航软件 销售协同系统项目",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "OPP-202611-00016",
+     "values": {
+      "account_id": "@CUS-202611-00018",
+      "assignee_id": "@USR-DEMO-09",
+      "expected_on": "2027-02-28",
+      "manual_amount": 135000,
+      "name": "磐石重工 年度维保续签项目",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "OPP-202611-00017",
+     "values": {
+      "account_id": "@CUS-202611-00019",
+      "assignee_id": "@USR-DEMO-04",
+      "expected_on": "2027-02-02",
+      "name": "锦绣家居 产线数字化项目",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "OPP-202611-00018",
+     "values": {
+      "account_id": "@CUS-202611-00020",
+      "assignee_id": "@USR-DEMO-06",
+      "expected_on": "2027-02-06",
+      "name": "蓝港贸易 仓储自动化项目",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "OPP-202611-00019",
+     "values": {
+      "account_id": "@CUS-202611-00003",
+      "assignee_id": "@USR-DEMO-08",
+      "expected_on": "2027-02-10",
+      "name": "星河智造 客户关系管理上线项目",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "OPP-202611-00020",
+     "values": {
+      "account_id": "@CUS-202611-00004",
+      "assignee_id": "@USR-DEMO-05",
+      "expected_on": "2027-02-14",
+      "name": "云岭精密 报表分析平台项目",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "OPP-202611-00021",
+     "values": {
+      "account_id": "@CUS-202611-00005",
+      "assignee_id": "@USR-DEMO-07",
+      "expected_on": "2027-02-18",
+      "name": "海辰食品 智能工厂升级项目",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "OPP-202611-00022",
+     "values": {
+      "account_id": "@CUS-202611-00006",
+      "assignee_id": "@USR-DEMO-09",
+      "expected_on": "2027-01-25",
+      "name": "远帆物流 业务平台采购项目",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "OPP-202611-00023",
+     "values": {
+      "account_id": "@CUS-202611-00007",
+      "assignee_id": "@USR-DEMO-04",
+      "expected_on": "2027-01-29",
+      "name": "北辰新能 设备联网改造项目",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "OPP-202611-00024",
+     "values": {
+      "account_id": "@CUS-202611-00008",
+      "assignee_id": "@USR-DEMO-06",
+      "expected_on": "2027-02-02",
+      "name": "金穗农业 数据看板建设项目",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "OPP-202611-00025",
+     "values": {
+      "account_id": "@CUS-202611-00009",
+      "assignee_id": "@USR-DEMO-08",
+      "expected_on": "2027-01-07",
+      "name": "明湖医疗 销售协同系统项目",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "OPP-202611-00026",
+     "values": {
+      "account_id": "@CUS-202611-00010",
+      "assignee_id": "@USR-DEMO-05",
+      "expected_on": "2027-01-11",
+      "name": "青禾包装 年度维保续签项目",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "OPP-202611-00027",
+     "values": {
+      "account_id": "@CUS-202611-00011",
+      "assignee_id": "@USR-DEMO-07",
+      "expected_on": "2027-01-15",
+      "name": "鼎盛汽车 产线数字化项目",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "OPP-202611-00028",
+     "values": {
+      "account_id": "@CUS-202611-00012",
+      "assignee_id": "@USR-DEMO-09",
+      "expected_on": "2027-01-19",
+      "name": "百川纺织 仓储自动化项目",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "OPP-202611-00029",
+     "values": {
+      "account_id": "@CUS-202611-00013",
+      "assignee_id": "@USR-DEMO-04",
+      "expected_on": "2026-12-26",
+      "name": "晨曦教育 客户关系管理上线项目",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "OPP-202611-00030",
+     "values": {
+      "account_id": "@CUS-202611-00014",
+      "assignee_id": "@USR-DEMO-06",
+      "expected_on": "2026-12-30",
+      "name": "瑞丰电子 报表分析平台项目",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "OPP-202611-00031",
+     "values": {
+      "account_id": "@CUS-202611-00015",
+      "assignee_id": "@USR-DEMO-08",
+      "expected_on": "2026-11-14",
+      "name": "长风建材 智能工厂升级项目",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "OPP-202611-00032",
+     "values": {
+      "account_id": "@CUS-202611-00016",
+      "assignee_id": "@USR-DEMO-05",
+      "expected_on": "2026-11-18",
+      "name": "银杏连锁 业务平台采购项目",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "OPP-202611-00033",
+     "values": {
+      "account_id": "@CUS-202611-00017",
+      "assignee_id": "@USR-DEMO-07",
+      "expected_on": "2026-11-22",
+      "name": "启航软件 设备联网改造项目",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "OPP-202611-00034",
+     "values": {
+      "account_id": "@CUS-202611-00018",
+      "assignee_id": "@USR-DEMO-09",
+      "expected_on": "2026-11-26",
+      "name": "磐石重工 数据看板建设项目",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "OPP-202611-00035",
+     "values": {
+      "account_id": "@CUS-202611-00019",
+      "assignee_id": "@USR-DEMO-04",
+      "expected_on": "2026-11-30",
+      "name": "锦绣家居 销售协同系统项目",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "OPP-202611-00036",
+     "values": {
+      "account_id": "@CUS-202611-00020",
+      "assignee_id": "@USR-DEMO-06",
+      "expected_on": "2026-11-06",
+      "name": "蓝港贸易 年度维保续签项目",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "OPP-202611-00037",
+     "values": {
+      "account_id": "@CUS-202611-00003",
+      "assignee_id": "@USR-DEMO-08",
+      "expected_on": "2026-11-10",
+      "name": "星河智造 产线数字化项目",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "OPP-202611-00038",
+     "values": {
+      "account_id": "@CUS-202611-00004",
+      "assignee_id": "@USR-DEMO-05",
+      "expected_on": "2026-11-19",
+      "name": "云岭精密 仓储自动化项目",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "OPP-202611-00039",
+     "values": {
+      "account_id": "@CUS-202611-00005",
+      "assignee_id": "@USR-DEMO-07",
+      "expected_on": "2026-11-23",
+      "name": "海辰食品 客户关系管理上线项目",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "OPP-202611-00040",
+     "values": {
+      "account_id": "@CUS-202611-00006",
+      "assignee_id": "@USR-DEMO-09",
+      "expected_on": "2026-11-27",
+      "name": "远帆物流 报表分析平台项目",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "OPP-202611-00041",
+     "values": {
+      "account_id": "@CUS-202611-00007",
+      "assignee_id": "@USR-DEMO-04",
+      "expected_on": "2026-12-01",
+      "name": "北辰新能 智能工厂升级项目",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "OPP-202611-00042",
+     "values": {
+      "account_id": "@CUS-202611-00008",
+      "assignee_id": "@USR-DEMO-06",
+      "expected_on": "2026-12-05",
+      "name": "金穗农业 业务平台采购项目",
+      "team_id": "@TM-SOUTH"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_quote",
+   "op": "create",
+   "records": [
+    {
+     "ref": "QUO-202611-00001",
+     "values": {
+      "account_id": "@CUS-202611-00019",
+      "assignee_id": "@USR-DEMO-04",
+      "contact_id": "@CTC-202611-00037",
+      "discount_pct": 5,
+      "opportunity_id": "@OPP-202611-00017",
+      "tax_pct": 13,
+      "valid_until": "2027-01-15T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "1557.00",
+      "quote_state": "DRAFT",
+      "subtotal": "31140.00",
+      "tax_amount": "3845.79",
+      "total_amount": "33428.79"
+     }
+    },
+    {
+     "ref": "QUO-202611-00002",
+     "values": {
+      "account_id": "@CUS-202611-00020",
+      "assignee_id": "@USR-DEMO-06",
+      "contact_id": "@CTC-202611-00039",
+      "discount_pct": 0,
+      "opportunity_id": "@OPP-202611-00018",
+      "tax_pct": 13,
+      "valid_until": "2027-01-16T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "0.00",
+      "quote_state": "DRAFT",
+      "subtotal": "68205.00",
+      "tax_amount": "8866.65",
+      "total_amount": "77071.65"
+     }
+    },
+    {
+     "ref": "QUO-202611-00003",
+     "values": {
+      "account_id": "@CUS-202611-00003",
+      "assignee_id": "@USR-DEMO-08",
+      "contact_id": "@CTC-202611-00005",
+      "discount_pct": 5,
+      "opportunity_id": "@OPP-202611-00019",
+      "tax_pct": 6,
+      "valid_until": "2027-01-17T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "3986.25",
+      "quote_state": "DRAFT",
+      "subtotal": "79725.00",
+      "tax_amount": "4544.33",
+      "total_amount": "80283.08"
+     }
+    },
+    {
+     "ref": "QUO-202611-00004",
+     "values": {
+      "account_id": "@CUS-202611-00004",
+      "assignee_id": "@USR-DEMO-05",
+      "contact_id": "@CTC-202611-00007",
+      "discount_pct": 3,
+      "opportunity_id": "@OPP-202611-00020",
+      "tax_pct": 6,
+      "valid_until": "2027-01-18T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "2034.30",
+      "quote_state": "APPROVED",
+      "subtotal": "67810.00",
+      "tax_amount": "3946.54",
+      "total_amount": "69722.24"
+     }
+    },
+    {
+     "ref": "QUO-202611-00005",
+     "values": {
+      "account_id": "@CUS-202611-00005",
+      "assignee_id": "@USR-DEMO-07",
+      "contact_id": "@CTC-202611-00009",
+      "discount_pct": 8,
+      "opportunity_id": "@OPP-202611-00021",
+      "tax_pct": 13,
+      "valid_until": "2027-01-19T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "4125.12",
+      "quote_state": "APPROVED",
+      "subtotal": "51564.00",
+      "tax_amount": "6167.05",
+      "total_amount": "53605.93"
+     }
+    },
+    {
+     "ref": "QUO-202611-00006",
+     "values": {
+      "account_id": "@CUS-202611-00006",
+      "assignee_id": "@USR-DEMO-09",
+      "contact_id": "@CTC-202611-00011",
+      "discount_pct": 3,
+      "opportunity_id": "@OPP-202611-00022",
+      "tax_pct": 6,
+      "valid_until": "2027-01-20T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "2550.00",
+      "quote_state": "SENT",
+      "subtotal": "85000.00",
+      "tax_amount": "4947.00",
+      "total_amount": "87397.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00007",
+     "values": {
+      "account_id": "@CUS-202611-00007",
+      "assignee_id": "@USR-DEMO-04",
+      "contact_id": "@CTC-202611-00013",
+      "discount_pct": 3,
+      "opportunity_id": "@OPP-202611-00023",
+      "tax_pct": 13,
+      "valid_until": "2027-01-21T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "1033.50",
+      "quote_state": "SENT",
+      "subtotal": "34450.00",
+      "tax_amount": "4344.15",
+      "total_amount": "37760.65"
+     }
+    },
+    {
+     "ref": "QUO-202611-00008",
+     "values": {
+      "account_id": "@CUS-202611-00008",
+      "assignee_id": "@USR-DEMO-06",
+      "contact_id": "@CTC-202611-00015",
+      "discount_pct": 3,
+      "opportunity_id": "@OPP-202611-00024",
+      "tax_pct": 6,
+      "valid_until": "2027-01-22T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "1887.36",
+      "quote_state": "SENT",
+      "subtotal": "62912.00",
+      "tax_amount": "3661.48",
+      "total_amount": "64686.12"
+     }
+    },
+    {
+     "ref": "QUO-202611-00009",
+     "values": {
+      "account_id": "@CUS-202611-00009",
+      "assignee_id": "@USR-DEMO-08",
+      "contact_id": "@CTC-202611-00017",
+      "discount_pct": 8,
+      "opportunity_id": "@OPP-202611-00025",
+      "tax_pct": 6,
+      "valid_until": "2027-01-23T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "3841.92",
+      "quote_state": "SENT",
+      "subtotal": "48024.00",
+      "tax_amount": "2650.92",
+      "total_amount": "46833.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00010",
+     "values": {
+      "account_id": "@CUS-202611-00010",
+      "assignee_id": "@USR-DEMO-05",
+      "contact_id": "@CTC-202611-00019",
+      "discount_pct": 8,
+      "opportunity_id": "@OPP-202611-00026",
+      "tax_pct": 13,
+      "valid_until": "2027-01-24T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "6432.00",
+      "quote_state": "SENT",
+      "subtotal": "80400.00",
+      "tax_amount": "9615.84",
+      "total_amount": "83583.84"
+     }
+    },
+    {
+     "ref": "QUO-202611-00011",
+     "values": {
+      "account_id": "@CUS-202611-00011",
+      "assignee_id": "@USR-DEMO-07",
+      "contact_id": "@CTC-202611-00021",
+      "discount_pct": 3,
+      "opportunity_id": "@OPP-202611-00027",
+      "tax_pct": 13,
+      "valid_until": "2027-01-25T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "1864.05",
+      "quote_state": "SENT",
+      "subtotal": "62135.00",
+      "tax_amount": "7835.22",
+      "total_amount": "68106.17"
+     }
+    },
+    {
+     "ref": "QUO-202611-00012",
+     "values": {
+      "account_id": "@CUS-202611-00012",
+      "assignee_id": "@USR-DEMO-09",
+      "contact_id": "@CTC-202611-00023",
+      "discount_pct": 8,
+      "opportunity_id": "@OPP-202611-00028",
+      "tax_pct": 6,
+      "valid_until": "2027-01-26T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "3984.00",
+      "quote_state": "SENT",
+      "subtotal": "49800.00",
+      "tax_amount": "2748.96",
+      "total_amount": "48564.96"
+     }
+    },
+    {
+     "ref": "QUO-202611-00013",
+     "values": {
+      "account_id": "@CUS-202611-00013",
+      "assignee_id": "@USR-DEMO-04",
+      "contact_id": "@CTC-202611-00025",
+      "discount_pct": 8,
+      "opportunity_id": "@OPP-202611-00029",
+      "tax_pct": 6,
+      "valid_until": "2027-01-27T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "5504.00",
+      "quote_state": "APPROVED",
+      "subtotal": "68800.00",
+      "tax_amount": "3797.76",
+      "total_amount": "67093.76"
+     }
+    },
+    {
+     "ref": "QUO-202611-00014",
+     "values": {
+      "account_id": "@CUS-202611-00014",
+      "assignee_id": "@USR-DEMO-06",
+      "contact_id": "@CTC-202611-00027",
+      "discount_pct": 8,
+      "opportunity_id": "@OPP-202611-00030",
+      "tax_pct": 6,
+      "valid_until": "2027-01-28T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "5193.60",
+      "quote_state": "APPROVED",
+      "subtotal": "64920.00",
+      "tax_amount": "3583.58",
+      "total_amount": "63309.98"
+     }
+    },
+    {
+     "ref": "QUO-202611-00015",
+     "values": {
+      "account_id": "@CUS-202611-00015",
+      "assignee_id": "@USR-DEMO-08",
+      "contact_id": "@CTC-202611-00029",
+      "discount_pct": 8,
+      "opportunity_id": "@OPP-202611-00031",
+      "tax_pct": 6,
+      "valid_until": "2027-01-29T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "6784.00",
+      "quote_state": "ACCEPTED",
+      "subtotal": "84800.00",
+      "tax_amount": "4680.96",
+      "total_amount": "82696.96"
+     }
+    },
+    {
+     "ref": "QUO-202611-00016",
+     "values": {
+      "account_id": "@CUS-202611-00016",
+      "assignee_id": "@USR-DEMO-05",
+      "contact_id": "@CTC-202611-00031",
+      "discount_pct": 8,
+      "opportunity_id": "@OPP-202611-00032",
+      "tax_pct": 6,
+      "valid_until": "2027-01-30T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "4718.40",
+      "quote_state": "ACCEPTED",
+      "subtotal": "58980.00",
+      "tax_amount": "3255.70",
+      "total_amount": "57517.30"
+     }
+    },
+    {
+     "ref": "QUO-202611-00017",
+     "values": {
+      "account_id": "@CUS-202611-00017",
+      "assignee_id": "@USR-DEMO-07",
+      "contact_id": "@CTC-202611-00033",
+      "discount_pct": 5,
+      "opportunity_id": "@OPP-202611-00033",
+      "tax_pct": 6,
+      "valid_until": "2027-01-31T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "4480.00",
+      "quote_state": "ACCEPTED",
+      "subtotal": "89600.00",
+      "tax_amount": "5107.20",
+      "total_amount": "90227.20"
+     }
+    },
+    {
+     "ref": "QUO-202611-00018",
+     "values": {
+      "account_id": "@CUS-202611-00018",
+      "assignee_id": "@USR-DEMO-09",
+      "contact_id": "@CTC-202611-00035",
+      "discount_pct": 3,
+      "opportunity_id": "@OPP-202611-00034",
+      "tax_pct": 6,
+      "valid_until": "2027-02-01T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "885.30",
+      "quote_state": "ACCEPTED",
+      "subtotal": "29510.00",
+      "tax_amount": "1717.48",
+      "total_amount": "30342.18"
+     }
+    },
+    {
+     "ref": "QUO-202611-00019",
+     "values": {
+      "account_id": "@CUS-202611-00019",
+      "assignee_id": "@USR-DEMO-04",
+      "contact_id": "@CTC-202611-00037",
+      "discount_pct": 5,
+      "opportunity_id": "@OPP-202611-00035",
+      "tax_pct": 6,
+      "valid_until": "2027-02-02T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "2668.75",
+      "quote_state": "ACCEPTED",
+      "subtotal": "53375.00",
+      "tax_amount": "3042.38",
+      "total_amount": "53748.63"
+     }
+    },
+    {
+     "ref": "QUO-202611-00020",
+     "values": {
+      "account_id": "@CUS-202611-00020",
+      "assignee_id": "@USR-DEMO-06",
+      "contact_id": "@CTC-202611-00039",
+      "discount_pct": 5,
+      "opportunity_id": "@OPP-202611-00036",
+      "tax_pct": 6,
+      "valid_until": "2027-02-03T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "4600.00",
+      "quote_state": "ACCEPTED",
+      "subtotal": "92000.00",
+      "tax_amount": "5244.00",
+      "total_amount": "92644.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00021",
+     "values": {
+      "account_id": "@CUS-202611-00003",
+      "assignee_id": "@USR-DEMO-08",
+      "contact_id": "@CTC-202611-00005",
+      "discount_pct": 8,
+      "opportunity_id": "@OPP-202611-00037",
+      "tax_pct": 6,
+      "valid_until": "2027-02-04T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "6693.60",
+      "quote_state": "ACCEPTED",
+      "subtotal": "83670.00",
+      "tax_amount": "4618.58",
+      "total_amount": "81594.98"
+     }
+    },
+    {
+     "ref": "QUO-202611-00022",
+     "values": {
+      "account_id": "@CUS-202611-00004",
+      "assignee_id": "@USR-DEMO-05",
+      "contact_id": "@CTC-202611-00007",
+      "discount_pct": 8,
+      "opportunity_id": "@OPP-202611-00038",
+      "tax_pct": 13,
+      "valid_until": "2027-02-05T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "3558.40",
+      "quote_state": "REJECTED",
+      "subtotal": "44480.00",
+      "tax_amount": "5319.81",
+      "total_amount": "46241.41"
+     }
+    },
+    {
+     "ref": "QUO-202611-00023",
+     "values": {
+      "account_id": "@CUS-202611-00005",
+      "assignee_id": "@USR-DEMO-07",
+      "contact_id": "@CTC-202611-00009",
+      "discount_pct": 8,
+      "opportunity_id": "@OPP-202611-00039",
+      "tax_pct": 13,
+      "valid_until": "2027-02-06T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "5256.00",
+      "quote_state": "REJECTED",
+      "subtotal": "65700.00",
+      "tax_amount": "7857.72",
+      "total_amount": "68301.72"
+     }
+    },
+    {
+     "ref": "QUO-202611-00024",
+     "values": {
+      "account_id": "@CUS-202611-00006",
+      "assignee_id": "@USR-DEMO-09",
+      "contact_id": "@CTC-202611-00011",
+      "discount_pct": 3,
+      "opportunity_id": "@OPP-202611-00040",
+      "tax_pct": 13,
+      "valid_until": "2027-02-07T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "2394.00",
+      "quote_state": "REJECTED",
+      "subtotal": "79800.00",
+      "tax_amount": "10062.78",
+      "total_amount": "87468.78"
+     }
+    },
+    {
+     "ref": "QUO-202611-00025",
+     "values": {
+      "account_id": "@CUS-202611-00007",
+      "assignee_id": "@USR-DEMO-04",
+      "contact_id": "@CTC-202611-00013",
+      "discount_pct": 0,
+      "opportunity_id": "@OPP-202611-00041",
+      "tax_pct": 13,
+      "valid_until": "2027-02-08T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "0.00",
+      "quote_state": "SENT",
+      "subtotal": "30600.00",
+      "tax_amount": "3978.00",
+      "total_amount": "34578.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00026",
+     "values": {
+      "account_id": "@CUS-202611-00008",
+      "assignee_id": "@USR-DEMO-06",
+      "contact_id": "@CTC-202611-00015",
+      "discount_pct": 0,
+      "opportunity_id": "@OPP-202611-00042",
+      "tax_pct": 6,
+      "valid_until": "2027-02-09T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "0.00",
+      "quote_state": "SENT",
+      "subtotal": "54860.00",
+      "tax_amount": "3291.60",
+      "total_amount": "58151.60"
+     }
+    },
+    {
+     "ref": "QUO-202611-00027",
+     "values": {
+      "account_id": "@CUS-202611-00005",
+      "assignee_id": "@USR-DEMO-07",
+      "contact_id": "@CTC-202611-00009",
+      "discount_pct": 0,
+      "opportunity_id": null,
+      "tax_pct": 13,
+      "valid_until": "2027-02-10T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "0.00",
+      "quote_state": "ACCEPTED",
+      "subtotal": "59100.00",
+      "tax_amount": "7683.00",
+      "total_amount": "66783.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00028",
+     "values": {
+      "account_id": "@CUS-202611-00012",
+      "assignee_id": "@USR-DEMO-09",
+      "contact_id": "@CTC-202611-00023",
+      "discount_pct": 3,
+      "opportunity_id": null,
+      "tax_pct": 13,
+      "valid_until": "2027-02-11T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "2095.50",
+      "quote_state": "ACCEPTED",
+      "subtotal": "69850.00",
+      "tax_amount": "8808.09",
+      "total_amount": "76562.59"
+     }
+    },
+    {
+     "ref": "QUO-202611-00029",
+     "values": {
+      "account_id": "@CUS-202611-00017",
+      "assignee_id": "@USR-DEMO-07",
+      "contact_id": "@CTC-202611-00033",
+      "discount_pct": 0,
+      "opportunity_id": null,
+      "tax_pct": 13,
+      "valid_until": "2027-02-12T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "0.00",
+      "quote_state": "DRAFT",
+      "subtotal": "118000.00",
+      "tax_amount": "15340.00",
+      "total_amount": "133340.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00030",
+     "values": {
+      "account_id": "@CUS-202611-00019",
+      "assignee_id": "@USR-DEMO-04",
+      "contact_id": "@CTC-202611-00037",
+      "discount_pct": 8,
+      "opportunity_id": null,
+      "tax_pct": 13,
+      "valid_until": "2027-02-13T23:59:59Z"
+     },
+     "expect": {
+      "discount_amount": "6396.96",
+      "quote_state": "DRAFT",
+      "subtotal": "79962.00",
+      "tax_amount": "9563.46",
+      "total_amount": "83128.50"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_quote_line",
+   "op": "create",
+   "records": [
+    {
+     "ref": "QUO-202611-00001-L10",
+     "values": {
+      "discount_pct": 10,
+      "line_no": 10,
+      "product_id": "@P-MOD-RPT",
+      "quantity": 2,
+      "quote_id": "@QUO-202611-00001"
+     },
+     "expect": {
+      "line_amount": "17640.00",
+      "unit_price": "9800.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00001-L20",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 20,
+      "product_id": "@P-SV-INST",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00001"
+     },
+     "expect": {
+      "line_amount": "1500.00",
+      "unit_price": "1500.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00001-L30",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 30,
+      "product_id": "@P-MOD-CRM",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00001"
+     },
+     "expect": {
+      "line_amount": "12000.00",
+      "unit_price": "12000.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00002-L10",
+     "values": {
+      "discount_pct": 10,
+      "line_no": 10,
+      "product_id": "@P-SV-TRN",
+      "quantity": 20,
+      "quote_id": "@QUO-202611-00002"
+     },
+     "expect": {
+      "line_amount": "10800.00",
+      "unit_price": "600.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00002-L20",
+     "values": {
+      "discount_pct": 5,
+      "line_no": 20,
+      "product_id": "@P-HW-SENS",
+      "quantity": 5,
+      "quote_id": "@QUO-202611-00002"
+     },
+     "expect": {
+      "line_amount": "9405.00",
+      "unit_price": "1980.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00002-L30",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 30,
+      "product_id": "@P-SV-IMPL",
+      "quantity": 60,
+      "quote_id": "@QUO-202611-00002"
+     },
+     "expect": {
+      "line_amount": "48000.00",
+      "unit_price": "800.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00003-L10",
+     "values": {
+      "discount_pct": 10,
+      "line_no": 10,
+      "product_id": "@P-SV-INST",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00003"
+     },
+     "expect": {
+      "line_amount": "1350.00",
+      "unit_price": "1500.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00003-L20",
+     "values": {
+      "discount_pct": 5,
+      "line_no": 20,
+      "product_id": "@P-HW-GATE",
+      "quantity": 5,
+      "quote_id": "@QUO-202611-00003"
+     },
+     "expect": {
+      "line_amount": "21375.00",
+      "unit_price": "4500.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00003-L30",
+     "values": {
+      "discount_pct": 5,
+      "line_no": 30,
+      "product_id": "@P-MOD-CRM",
+      "quantity": 5,
+      "quote_id": "@QUO-202611-00003"
+     },
+     "expect": {
+      "line_amount": "57000.00",
+      "unit_price": "12000.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00004-L10",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 10,
+      "product_id": "@P-HW-CABL",
+      "quantity": 5,
+      "quote_id": "@QUO-202611-00004"
+     },
+     "expect": {
+      "line_amount": "4300.00",
+      "unit_price": "860.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00004-L20",
+     "values": {
+      "discount_pct": 5,
+      "line_no": 20,
+      "product_id": "@P-SV-TRN",
+      "quantity": 20,
+      "quote_id": "@QUO-202611-00004"
+     },
+     "expect": {
+      "line_amount": "11400.00",
+      "unit_price": "600.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00004-L30",
+     "values": {
+      "discount_pct": 10,
+      "line_no": 30,
+      "product_id": "@P-HW-SENS",
+      "quantity": 5,
+      "quote_id": "@QUO-202611-00004"
+     },
+     "expect": {
+      "line_amount": "8910.00",
+      "unit_price": "1980.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00004-L40",
+     "values": {
+      "discount_pct": 10,
+      "line_no": 40,
+      "product_id": "@P-SV-CONS",
+      "quantity": 40,
+      "quote_id": "@QUO-202611-00004"
+     },
+     "expect": {
+      "line_amount": "43200.00",
+      "unit_price": "1200.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00005-L10",
+     "values": {
+      "discount_pct": 10,
+      "line_no": 10,
+      "product_id": "@P-HW-SENS",
+      "quantity": 2,
+      "quote_id": "@QUO-202611-00005"
+     },
+     "expect": {
+      "line_amount": "3564.00",
+      "unit_price": "1980.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00005-L20",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 20,
+      "product_id": "@P-SV-IMPL",
+      "quantity": 60,
+      "quote_id": "@QUO-202611-00005"
+     },
+     "expect": {
+      "line_amount": "48000.00",
+      "unit_price": "800.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00006-L10",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 10,
+      "product_id": "@P-MOD-RPT",
+      "quantity": 5,
+      "quote_id": "@QUO-202611-00006"
+     },
+     "expect": {
+      "line_amount": "49000.00",
+      "unit_price": "9800.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00006-L20",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 20,
+      "product_id": "@P-PLAT-STD",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00006"
+     },
+     "expect": {
+      "line_amount": "36000.00",
+      "unit_price": "36000.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00007-L10",
+     "values": {
+      "discount_pct": 10,
+      "line_no": 10,
+      "product_id": "@P-HW-GATE",
+      "quantity": 5,
+      "quote_id": "@QUO-202611-00007"
+     },
+     "expect": {
+      "line_amount": "20250.00",
+      "unit_price": "4500.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00007-L20",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 20,
+      "product_id": "@P-HW-CABL",
+      "quantity": 5,
+      "quote_id": "@QUO-202611-00007"
+     },
+     "expect": {
+      "line_amount": "4300.00",
+      "unit_price": "860.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00007-L30",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 30,
+      "product_id": "@P-HW-SENS",
+      "quantity": 5,
+      "quote_id": "@QUO-202611-00007"
+     },
+     "expect": {
+      "line_amount": "9900.00",
+      "unit_price": "1980.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00008-L10",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 10,
+      "product_id": "@P-APP-MFG",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00008"
+     },
+     "expect": {
+      "line_amount": "42000.00",
+      "unit_price": "42000.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00008-L20",
+     "values": {
+      "discount_pct": 10,
+      "line_no": 20,
+      "product_id": "@P-MOD-RPT",
+      "quantity": 2,
+      "quote_id": "@QUO-202611-00008"
+     },
+     "expect": {
+      "line_amount": "17640.00",
+      "unit_price": "9800.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00008-L30",
+     "values": {
+      "discount_pct": 10,
+      "line_no": 30,
+      "product_id": "@P-HW-TERM",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00008"
+     },
+     "expect": {
+      "line_amount": "2412.00",
+      "unit_price": "2680.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00008-L40",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 40,
+      "product_id": "@P-HW-CABL",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00008"
+     },
+     "expect": {
+      "line_amount": "860.00",
+      "unit_price": "860.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00009-L10",
+     "values": {
+      "discount_pct": 10,
+      "line_no": 10,
+      "product_id": "@P-SV-CONS",
+      "quantity": 40,
+      "quote_id": "@QUO-202611-00009"
+     },
+     "expect": {
+      "line_amount": "43200.00",
+      "unit_price": "1200.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00009-L20",
+     "values": {
+      "discount_pct": 10,
+      "line_no": 20,
+      "product_id": "@P-HW-TERM",
+      "quantity": 2,
+      "quote_id": "@QUO-202611-00009"
+     },
+     "expect": {
+      "line_amount": "4824.00",
+      "unit_price": "2680.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00010-L10",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 10,
+      "product_id": "@P-SV-IMPL",
+      "quantity": 60,
+      "quote_id": "@QUO-202611-00010"
+     },
+     "expect": {
+      "line_amount": "48000.00",
+      "unit_price": "800.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00010-L20",
+     "values": {
+      "discount_pct": 10,
+      "line_no": 20,
+      "product_id": "@P-SV-TRN",
+      "quantity": 60,
+      "quote_id": "@QUO-202611-00010"
+     },
+     "expect": {
+      "line_amount": "32400.00",
+      "unit_price": "600.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00011-L10",
+     "values": {
+      "discount_pct": 5,
+      "line_no": 10,
+      "product_id": "@P-HW-GATE",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00011"
+     },
+     "expect": {
+      "line_amount": "4275.00",
+      "unit_price": "4500.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00011-L20",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 20,
+      "product_id": "@P-HW-CABL",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00011"
+     },
+     "expect": {
+      "line_amount": "860.00",
+      "unit_price": "860.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00011-L30",
+     "values": {
+      "discount_pct": 5,
+      "line_no": 30,
+      "product_id": "@P-APP-MFG",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00011"
+     },
+     "expect": {
+      "line_amount": "39900.00",
+      "unit_price": "42000.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00011-L40",
+     "values": {
+      "discount_pct": 5,
+      "line_no": 40,
+      "product_id": "@P-SV-SUP",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00011"
+     },
+     "expect": {
+      "line_amount": "17100.00",
+      "unit_price": "18000.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00012-L10",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 10,
+      "product_id": "@P-SV-INST",
+      "quantity": 5,
+      "quote_id": "@QUO-202611-00012"
+     },
+     "expect": {
+      "line_amount": "7500.00",
+      "unit_price": "1500.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00012-L20",
+     "values": {
+      "discount_pct": 10,
+      "line_no": 20,
+      "product_id": "@P-HW-GATE",
+      "quantity": 2,
+      "quote_id": "@QUO-202611-00012"
+     },
+     "expect": {
+      "line_amount": "8100.00",
+      "unit_price": "4500.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00012-L30",
+     "values": {
+      "discount_pct": 5,
+      "line_no": 30,
+      "product_id": "@P-PLAT-STD",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00012"
+     },
+     "expect": {
+      "line_amount": "34200.00",
+      "unit_price": "36000.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00013-L10",
+     "values": {
+      "discount_pct": 10,
+      "line_no": 10,
+      "product_id": "@P-SV-INST",
+      "quantity": 5,
+      "quote_id": "@QUO-202611-00013"
+     },
+     "expect": {
+      "line_amount": "6750.00",
+      "unit_price": "1500.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00013-L20",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 20,
+      "product_id": "@P-PLAT-PRO",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00013"
+     },
+     "expect": {
+      "line_amount": "58000.00",
+      "unit_price": "58000.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00013-L30",
+     "values": {
+      "discount_pct": 10,
+      "line_no": 30,
+      "product_id": "@P-HW-GATE",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00013"
+     },
+     "expect": {
+      "line_amount": "4050.00",
+      "unit_price": "4500.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00014-L10",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 10,
+      "product_id": "@P-SV-SUP",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00014"
+     },
+     "expect": {
+      "line_amount": "18000.00",
+      "unit_price": "18000.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00014-L20",
+     "values": {
+      "discount_pct": 10,
+      "line_no": 20,
+      "product_id": "@P-HW-TERM",
+      "quantity": 10,
+      "quote_id": "@QUO-202611-00014"
+     },
+     "expect": {
+      "line_amount": "24120.00",
+      "unit_price": "2680.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00014-L30",
+     "values": {
+      "discount_pct": 5,
+      "line_no": 30,
+      "product_id": "@P-SV-CONS",
+      "quantity": 20,
+      "quote_id": "@QUO-202611-00014"
+     },
+     "expect": {
+      "line_amount": "22800.00",
+      "unit_price": "1200.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00015-L10",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 10,
+      "product_id": "@P-SV-INST",
+      "quantity": 10,
+      "quote_id": "@QUO-202611-00015"
+     },
+     "expect": {
+      "line_amount": "15000.00",
+      "unit_price": "1500.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00015-L20",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 20,
+      "product_id": "@P-MOD-RPT",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00015"
+     },
+     "expect": {
+      "line_amount": "9800.00",
+      "unit_price": "9800.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00015-L30",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 30,
+      "product_id": "@P-MOD-CRM",
+      "quantity": 2,
+      "quote_id": "@QUO-202611-00015"
+     },
+     "expect": {
+      "line_amount": "24000.00",
+      "unit_price": "12000.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00015-L40",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 40,
+      "product_id": "@P-SV-SUP",
+      "quantity": 2,
+      "quote_id": "@QUO-202611-00015"
+     },
+     "expect": {
+      "line_amount": "36000.00",
+      "unit_price": "18000.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00016-L10",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 10,
+      "product_id": "@P-HW-SENS",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00016"
+     },
+     "expect": {
+      "line_amount": "1980.00",
+      "unit_price": "1980.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00016-L20",
+     "values": {
+      "discount_pct": 5,
+      "line_no": 20,
+      "product_id": "@P-MOD-CRM",
+      "quantity": 5,
+      "quote_id": "@QUO-202611-00016"
+     },
+     "expect": {
+      "line_amount": "57000.00",
+      "unit_price": "12000.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00017-L10",
+     "values": {
+      "discount_pct": 5,
+      "line_no": 10,
+      "product_id": "@P-SV-SUP",
+      "quantity": 2,
+      "quote_id": "@QUO-202611-00017"
+     },
+     "expect": {
+      "line_amount": "34200.00",
+      "unit_price": "18000.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00017-L20",
+     "values": {
+      "discount_pct": 5,
+      "line_no": 20,
+      "product_id": "@P-SV-CONS",
+      "quantity": 40,
+      "quote_id": "@QUO-202611-00017"
+     },
+     "expect": {
+      "line_amount": "45600.00",
+      "unit_price": "1200.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00017-L30",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 30,
+      "product_id": "@P-MOD-RPT",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00017"
+     },
+     "expect": {
+      "line_amount": "9800.00",
+      "unit_price": "9800.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00018-L10",
+     "values": {
+      "discount_pct": 5,
+      "line_no": 10,
+      "product_id": "@P-HW-CABL",
+      "quantity": 5,
+      "quote_id": "@QUO-202611-00018"
+     },
+     "expect": {
+      "line_amount": "4085.00",
+      "unit_price": "860.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00018-L20",
+     "values": {
+      "discount_pct": 5,
+      "line_no": 20,
+      "product_id": "@P-SV-INST",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00018"
+     },
+     "expect": {
+      "line_amount": "1425.00",
+      "unit_price": "1500.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00018-L30",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 30,
+      "product_id": "@P-SV-TRN",
+      "quantity": 40,
+      "quote_id": "@QUO-202611-00018"
+     },
+     "expect": {
+      "line_amount": "24000.00",
+      "unit_price": "600.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00019-L10",
+     "values": {
+      "discount_pct": 5,
+      "line_no": 10,
+      "product_id": "@P-HW-GATE",
+      "quantity": 5,
+      "quote_id": "@QUO-202611-00019"
+     },
+     "expect": {
+      "line_amount": "21375.00",
+      "unit_price": "4500.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00019-L20",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 20,
+      "product_id": "@P-SV-IMPL",
+      "quantity": 40,
+      "quote_id": "@QUO-202611-00019"
+     },
+     "expect": {
+      "line_amount": "32000.00",
+      "unit_price": "800.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00020-L10",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 10,
+      "product_id": "@P-SV-IMPL",
+      "quantity": 20,
+      "quote_id": "@QUO-202611-00020"
+     },
+     "expect": {
+      "line_amount": "16000.00",
+      "unit_price": "800.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00020-L20",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 20,
+      "product_id": "@P-SV-SUP",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00020"
+     },
+     "expect": {
+      "line_amount": "18000.00",
+      "unit_price": "18000.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00020-L30",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 30,
+      "product_id": "@P-PLAT-PRO",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00020"
+     },
+     "expect": {
+      "line_amount": "58000.00",
+      "unit_price": "58000.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00021-L10",
+     "values": {
+      "discount_pct": 5,
+      "line_no": 10,
+      "product_id": "@P-SV-INST",
+      "quantity": 2,
+      "quote_id": "@QUO-202611-00021"
+     },
+     "expect": {
+      "line_amount": "2850.00",
+      "unit_price": "1500.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00021-L20",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 20,
+      "product_id": "@P-SV-CONS",
+      "quantity": 60,
+      "quote_id": "@QUO-202611-00021"
+     },
+     "expect": {
+      "line_amount": "72000.00",
+      "unit_price": "1200.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00021-L30",
+     "values": {
+      "discount_pct": 10,
+      "line_no": 30,
+      "product_id": "@P-MOD-RPT",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00021"
+     },
+     "expect": {
+      "line_amount": "8820.00",
+      "unit_price": "9800.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00022-L10",
+     "values": {
+      "discount_pct": 5,
+      "line_no": 10,
+      "product_id": "@P-SV-IMPL",
+      "quantity": 40,
+      "quote_id": "@QUO-202611-00022"
+     },
+     "expect": {
+      "line_amount": "30400.00",
+      "unit_price": "800.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00022-L20",
+     "values": {
+      "discount_pct": 5,
+      "line_no": 20,
+      "product_id": "@P-HW-TERM",
+      "quantity": 5,
+      "quote_id": "@QUO-202611-00022"
+     },
+     "expect": {
+      "line_amount": "12730.00",
+      "unit_price": "2680.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00022-L30",
+     "values": {
+      "discount_pct": 10,
+      "line_no": 30,
+      "product_id": "@P-SV-INST",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00022"
+     },
+     "expect": {
+      "line_amount": "1350.00",
+      "unit_price": "1500.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00023-L10",
+     "values": {
+      "discount_pct": 10,
+      "line_no": 10,
+      "product_id": "@P-PLAT-PRO",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00023"
+     },
+     "expect": {
+      "line_amount": "52200.00",
+      "unit_price": "58000.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00023-L20",
+     "values": {
+      "discount_pct": 10,
+      "line_no": 20,
+      "product_id": "@P-SV-INST",
+      "quantity": 10,
+      "quote_id": "@QUO-202611-00023"
+     },
+     "expect": {
+      "line_amount": "13500.00",
+      "unit_price": "1500.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00024-L10",
+     "values": {
+      "discount_pct": 5,
+      "line_no": 10,
+      "product_id": "@P-PLAT-STD",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00024"
+     },
+     "expect": {
+      "line_amount": "34200.00",
+      "unit_price": "36000.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00024-L20",
+     "values": {
+      "discount_pct": 5,
+      "line_no": 20,
+      "product_id": "@P-SV-IMPL",
+      "quantity": 60,
+      "quote_id": "@QUO-202611-00024"
+     },
+     "expect": {
+      "line_amount": "45600.00",
+      "unit_price": "800.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00025-L10",
+     "values": {
+      "discount_pct": 10,
+      "line_no": 10,
+      "product_id": "@P-SV-TRN",
+      "quantity": 20,
+      "quote_id": "@QUO-202611-00025"
+     },
+     "expect": {
+      "line_amount": "10800.00",
+      "unit_price": "600.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00025-L20",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 20,
+      "product_id": "@P-HW-SENS",
+      "quantity": 10,
+      "quote_id": "@QUO-202611-00025"
+     },
+     "expect": {
+      "line_amount": "19800.00",
+      "unit_price": "1980.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00026-L10",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 10,
+      "product_id": "@P-HW-CABL",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00026"
+     },
+     "expect": {
+      "line_amount": "860.00",
+      "unit_price": "860.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00026-L20",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 20,
+      "product_id": "@P-PLAT-STD",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00026"
+     },
+     "expect": {
+      "line_amount": "36000.00",
+      "unit_price": "36000.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00026-L30",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 30,
+      "product_id": "@P-SV-SUP",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00026"
+     },
+     "expect": {
+      "line_amount": "18000.00",
+      "unit_price": "18000.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00027-L10",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 10,
+      "product_id": "@P-APP-MFG",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00027"
+     },
+     "expect": {
+      "line_amount": "42000.00",
+      "unit_price": "42000.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00027-L20",
+     "values": {
+      "discount_pct": 5,
+      "line_no": 20,
+      "product_id": "@P-SV-SUP",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00027"
+     },
+     "expect": {
+      "line_amount": "17100.00",
+      "unit_price": "18000.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00028-L10",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 10,
+      "product_id": "@P-MOD-RPT",
+      "quantity": 2,
+      "quote_id": "@QUO-202611-00028"
+     },
+     "expect": {
+      "line_amount": "19600.00",
+      "unit_price": "9800.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00028-L20",
+     "values": {
+      "discount_pct": 5,
+      "line_no": 20,
+      "product_id": "@P-SV-INST",
+      "quantity": 10,
+      "quote_id": "@QUO-202611-00028"
+     },
+     "expect": {
+      "line_amount": "14250.00",
+      "unit_price": "1500.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00028-L30",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 30,
+      "product_id": "@P-SV-SUP",
+      "quantity": 2,
+      "quote_id": "@QUO-202611-00028"
+     },
+     "expect": {
+      "line_amount": "36000.00",
+      "unit_price": "18000.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00029-L10",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 10,
+      "product_id": "@P-SV-SUP",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00029"
+     },
+     "expect": {
+      "line_amount": "18000.00",
+      "unit_price": "18000.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00029-L20",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 20,
+      "product_id": "@P-APP-MFG",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00029"
+     },
+     "expect": {
+      "line_amount": "42000.00",
+      "unit_price": "42000.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00029-L30",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 30,
+      "product_id": "@P-PLAT-PRO",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00029"
+     },
+     "expect": {
+      "line_amount": "58000.00",
+      "unit_price": "58000.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00030-L10",
+     "values": {
+      "discount_pct": 5,
+      "line_no": 10,
+      "product_id": "@P-HW-SENS",
+      "quantity": 2,
+      "quote_id": "@QUO-202611-00030"
+     },
+     "expect": {
+      "line_amount": "3762.00",
+      "unit_price": "1980.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00030-L20",
+     "values": {
+      "discount_pct": 0,
+      "line_no": 20,
+      "product_id": "@P-APP-MFG",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00030"
+     },
+     "expect": {
+      "line_amount": "42000.00",
+      "unit_price": "42000.00"
+     }
+    },
+    {
+     "ref": "QUO-202611-00030-L30",
+     "values": {
+      "discount_pct": 5,
+      "line_no": 30,
+      "product_id": "@P-PLAT-STD",
+      "quantity": 1,
+      "quote_id": "@QUO-202611-00030"
+     },
+     "expect": {
+      "line_amount": "34200.00",
+      "unit_price": "36000.00"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_opportunity",
+   "op": "transition",
+   "records": [
+    {
+     "ref": "OPP-202611-00009",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00010",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00011",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00012",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00013",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00014",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00015",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00016",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00017",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00018",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00019",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00020",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00021",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00022",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00023",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00024",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00025",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00026",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00027",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00028",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00029",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00030",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00031",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00032",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00033",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00034",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00035",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00036",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00037",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00038",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00039",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00040",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00041",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00042",
+     "values": {
+      "code": "advance"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_opportunity",
+   "op": "transition",
+   "records": [
+    {
+     "ref": "OPP-202611-00017",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00018",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00019",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00020",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00021",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00022",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00023",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00024",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00025",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00026",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00027",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00028",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00029",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00030",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00031",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00032",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00033",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00034",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00035",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00036",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00037",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00039",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00040",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00041",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00042",
+     "values": {
+      "code": "advance"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_opportunity",
+   "op": "transition",
+   "records": [
+    {
+     "ref": "OPP-202611-00025",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00026",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00027",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00028",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00029",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00030",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00031",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00032",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00033",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00034",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00035",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00036",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00037",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00041",
+     "values": {
+      "code": "advance"
+     }
+    },
+    {
+     "ref": "OPP-202611-00042",
+     "values": {
+      "code": "advance"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_quote",
+   "op": "submit",
+   "records": [
+    {
+     "ref": "QUO-202611-00004",
+     "values": {}
+    },
+    {
+     "ref": "QUO-202611-00005",
+     "values": {}
+    },
+    {
+     "ref": "QUO-202611-00006",
+     "values": {}
+    },
+    {
+     "ref": "QUO-202611-00007",
+     "values": {}
+    },
+    {
+     "ref": "QUO-202611-00008",
+     "values": {}
+    },
+    {
+     "ref": "QUO-202611-00009",
+     "values": {}
+    },
+    {
+     "ref": "QUO-202611-00010",
+     "values": {}
+    },
+    {
+     "ref": "QUO-202611-00011",
+     "values": {}
+    },
+    {
+     "ref": "QUO-202611-00012",
+     "values": {}
+    },
+    {
+     "ref": "QUO-202611-00013",
+     "values": {}
+    },
+    {
+     "ref": "QUO-202611-00014",
+     "values": {}
+    },
+    {
+     "ref": "QUO-202611-00015",
+     "values": {}
+    },
+    {
+     "ref": "QUO-202611-00016",
+     "values": {}
+    },
+    {
+     "ref": "QUO-202611-00017",
+     "values": {}
+    },
+    {
+     "ref": "QUO-202611-00018",
+     "values": {}
+    },
+    {
+     "ref": "QUO-202611-00019",
+     "values": {}
+    },
+    {
+     "ref": "QUO-202611-00020",
+     "values": {}
+    },
+    {
+     "ref": "QUO-202611-00021",
+     "values": {}
+    },
+    {
+     "ref": "QUO-202611-00022",
+     "values": {}
+    },
+    {
+     "ref": "QUO-202611-00023",
+     "values": {}
+    },
+    {
+     "ref": "QUO-202611-00024",
+     "values": {}
+    },
+    {
+     "ref": "QUO-202611-00025",
+     "values": {}
+    },
+    {
+     "ref": "QUO-202611-00026",
+     "values": {}
+    },
+    {
+     "ref": "QUO-202611-00027",
+     "values": {}
+    },
+    {
+     "ref": "QUO-202611-00028",
+     "values": {}
+    }
+   ]
+  },
+  {
+   "table": "crm_quote",
+   "op": "transition",
+   "records": [
+    {
+     "ref": "QUO-202611-00006",
+     "values": {
+      "code": "send"
+     }
+    },
+    {
+     "ref": "QUO-202611-00007",
+     "values": {
+      "code": "send"
+     }
+    },
+    {
+     "ref": "QUO-202611-00008",
+     "values": {
+      "code": "send"
+     }
+    },
+    {
+     "ref": "QUO-202611-00009",
+     "values": {
+      "code": "send"
+     }
+    },
+    {
+     "ref": "QUO-202611-00010",
+     "values": {
+      "code": "send"
+     }
+    },
+    {
+     "ref": "QUO-202611-00011",
+     "values": {
+      "code": "send"
+     }
+    },
+    {
+     "ref": "QUO-202611-00012",
+     "values": {
+      "code": "send"
+     }
+    },
+    {
+     "ref": "QUO-202611-00015",
+     "values": {
+      "code": "send"
+     }
+    },
+    {
+     "ref": "QUO-202611-00016",
+     "values": {
+      "code": "send"
+     }
+    },
+    {
+     "ref": "QUO-202611-00017",
+     "values": {
+      "code": "send"
+     }
+    },
+    {
+     "ref": "QUO-202611-00018",
+     "values": {
+      "code": "send"
+     }
+    },
+    {
+     "ref": "QUO-202611-00019",
+     "values": {
+      "code": "send"
+     }
+    },
+    {
+     "ref": "QUO-202611-00020",
+     "values": {
+      "code": "send"
+     }
+    },
+    {
+     "ref": "QUO-202611-00021",
+     "values": {
+      "code": "send"
+     }
+    },
+    {
+     "ref": "QUO-202611-00022",
+     "values": {
+      "code": "send"
+     }
+    },
+    {
+     "ref": "QUO-202611-00023",
+     "values": {
+      "code": "send"
+     }
+    },
+    {
+     "ref": "QUO-202611-00024",
+     "values": {
+      "code": "send"
+     }
+    },
+    {
+     "ref": "QUO-202611-00025",
+     "values": {
+      "code": "send"
+     }
+    },
+    {
+     "ref": "QUO-202611-00026",
+     "values": {
+      "code": "send"
+     }
+    },
+    {
+     "ref": "QUO-202611-00027",
+     "values": {
+      "code": "send"
+     }
+    },
+    {
+     "ref": "QUO-202611-00028",
+     "values": {
+      "code": "send"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_quote",
+   "op": "transition",
+   "records": [
+    {
+     "ref": "QUO-202611-00015",
+     "values": {
+      "code": "accepted"
+     }
+    },
+    {
+     "ref": "QUO-202611-00016",
+     "values": {
+      "code": "accepted"
+     }
+    },
+    {
+     "ref": "QUO-202611-00017",
+     "values": {
+      "code": "accepted"
+     }
+    },
+    {
+     "ref": "QUO-202611-00018",
+     "values": {
+      "code": "accepted"
+     }
+    },
+    {
+     "ref": "QUO-202611-00019",
+     "values": {
+      "code": "accepted"
+     }
+    },
+    {
+     "ref": "QUO-202611-00020",
+     "values": {
+      "code": "accepted"
+     }
+    },
+    {
+     "ref": "QUO-202611-00021",
+     "values": {
+      "code": "accepted"
+     }
+    },
+    {
+     "ref": "QUO-202611-00027",
+     "values": {
+      "code": "accepted"
+     }
+    },
+    {
+     "ref": "QUO-202611-00028",
+     "values": {
+      "code": "accepted"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_quote",
+   "op": "transition",
+   "records": [
+    {
+     "ref": "QUO-202611-00022",
+     "values": {
+      "code": "rejected"
+     }
+    },
+    {
+     "ref": "QUO-202611-00023",
+     "values": {
+      "code": "rejected"
+     }
+    },
+    {
+     "ref": "QUO-202611-00024",
+     "values": {
+      "code": "rejected"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_opportunity",
+   "op": "transition",
+   "records": [
+    {
+     "ref": "OPP-202611-00031",
+     "values": {
+      "code": "won"
+     }
+    },
+    {
+     "ref": "OPP-202611-00032",
+     "values": {
+      "code": "won"
+     }
+    },
+    {
+     "ref": "OPP-202611-00033",
+     "values": {
+      "code": "won"
+     }
+    },
+    {
+     "ref": "OPP-202611-00034",
+     "values": {
+      "code": "won"
+     }
+    },
+    {
+     "ref": "OPP-202611-00035",
+     "values": {
+      "code": "won"
+     }
+    },
+    {
+     "ref": "OPP-202611-00036",
+     "values": {
+      "code": "won"
+     }
+    },
+    {
+     "ref": "OPP-202611-00037",
+     "values": {
+      "code": "won"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_opportunity",
+   "op": "patch",
+   "records": [
+    {
+     "ref": "OPP-202611-00038",
+     "values": {
+      "loss_note": "客户预算低于报价，未接受折让",
+      "loss_reason": "PRICE"
+     }
+    },
+    {
+     "ref": "OPP-202611-00039",
+     "values": {
+      "competitor": "虚构竞品B公司",
+      "loss_note": "对方以更低价格和现成方案中标",
+      "loss_reason": "COMPETITOR"
+     }
+    },
+    {
+     "ref": "OPP-202611-00040",
+     "values": {
+      "loss_note": "本年度预算已冻结",
+      "loss_reason": "NO_BUDGET"
+     }
+    },
+    {
+     "ref": "OPP-202611-00041",
+     "values": {
+      "loss_note": "项目整体搁置至下一年度",
+      "loss_reason": "DEFERRED"
+     }
+    },
+    {
+     "ref": "OPP-202611-00042",
+     "values": {
+      "competitor": "虚构竞品E公司",
+      "loss_note": "对方已有同类系统，客户选择续用",
+      "loss_reason": "COMPETITOR"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_opportunity",
+   "op": "transition",
+   "records": [
+    {
+     "ref": "OPP-202611-00038",
+     "values": {
+      "code": "lost"
+     }
+    },
+    {
+     "ref": "OPP-202611-00039",
+     "values": {
+      "code": "lost"
+     }
+    },
+    {
+     "ref": "OPP-202611-00040",
+     "values": {
+      "code": "lost"
+     }
+    },
+    {
+     "ref": "OPP-202611-00041",
+     "values": {
+      "code": "lost"
+     }
+    },
+    {
+     "ref": "OPP-202611-00042",
+     "values": {
+      "code": "lost"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_quote",
+   "op": "action",
+   "action": "CRM_MAKE_CONTRACT",
+   "records": [
+    {
+     "ref": "QUO-202611-00015",
+     "values": {
+      "end": "2027-06-16",
+      "name": "长风建材有限 软件与服务合同",
+      "signed": "2026-06-09",
+      "start": "2026-06-16"
+     },
+     "expect": {
+      "account_id": "@CUS-202611-00015",
+      "amount": "82696.96",
+      "name": "长风建材有限 软件与服务合同",
+      "quote_id": "@QUO-202611-00015"
+     },
+     "result": {
+      "column": "generated_contract_id",
+      "ref": "CON-202611-00001",
+      "table": "crm_contract"
+     }
+    },
+    {
+     "ref": "QUO-202611-00016",
+     "values": {
+      "end": "2027-06-29",
+      "name": "银杏连锁零售 软件与服务合同",
+      "signed": "2026-06-22",
+      "start": "2026-06-29"
+     },
+     "expect": {
+      "account_id": "@CUS-202611-00016",
+      "amount": "57517.30",
+      "name": "银杏连锁零售 软件与服务合同",
+      "quote_id": "@QUO-202611-00016"
+     },
+     "result": {
+      "column": "generated_contract_id",
+      "ref": "CON-202611-00002",
+      "table": "crm_contract"
+     }
+    },
+    {
+     "ref": "QUO-202611-00017",
+     "values": {
+      "end": "2027-07-12",
+      "name": "启航软件服务 软件与服务合同",
+      "signed": "2026-07-05",
+      "start": "2026-07-12"
+     },
+     "expect": {
+      "account_id": "@CUS-202611-00017",
+      "amount": "90227.20",
+      "name": "启航软件服务 软件与服务合同",
+      "quote_id": "@QUO-202611-00017"
+     },
+     "result": {
+      "column": "generated_contract_id",
+      "ref": "CON-202611-00003",
+      "table": "crm_contract"
+     }
+    },
+    {
+     "ref": "QUO-202611-00018",
+     "values": {
+      "end": "2027-07-25",
+      "name": "磐石重工有限 软件与服务合同",
+      "signed": "2026-07-18",
+      "start": "2026-07-25"
+     },
+     "expect": {
+      "account_id": "@CUS-202611-00018",
+      "amount": "30342.18",
+      "name": "磐石重工有限 软件与服务合同",
+      "quote_id": "@QUO-202611-00018"
+     },
+     "result": {
+      "column": "generated_contract_id",
+      "ref": "CON-202611-00004",
+      "table": "crm_contract"
+     }
+    },
+    {
+     "ref": "QUO-202611-00019",
+     "values": {
+      "end": "2027-08-07",
+      "name": "锦绣家居有限 软件与服务合同",
+      "signed": "2026-07-31",
+      "start": "2026-08-07"
+     },
+     "expect": {
+      "account_id": "@CUS-202611-00019",
+      "amount": "53748.63",
+      "name": "锦绣家居有限 软件与服务合同",
+      "quote_id": "@QUO-202611-00019"
+     },
+     "result": {
+      "column": "generated_contract_id",
+      "ref": "CON-202611-00005",
+      "table": "crm_contract"
+     }
+    },
+    {
+     "ref": "QUO-202611-00020",
+     "values": {
+      "end": "2027-08-20",
+      "name": "蓝港贸易有限 软件与服务合同",
+      "signed": "2026-08-13",
+      "start": "2026-08-20"
+     },
+     "expect": {
+      "account_id": "@CUS-202611-00020",
+      "amount": "92644.00",
+      "name": "蓝港贸易有限 软件与服务合同",
+      "quote_id": "@QUO-202611-00020"
+     },
+     "result": {
+      "column": "generated_contract_id",
+      "ref": "CON-202611-00006",
+      "table": "crm_contract"
+     }
+    },
+    {
+     "ref": "QUO-202611-00021",
+     "values": {
+      "end": "2027-09-02",
+      "name": "星河智造科技 软件与服务合同",
+      "signed": "2026-08-26",
+      "start": "2026-09-02"
+     },
+     "expect": {
+      "account_id": "@CUS-202611-00003",
+      "amount": "81594.98",
+      "name": "星河智造科技 软件与服务合同",
+      "quote_id": "@QUO-202611-00021"
+     },
+     "result": {
+      "column": "generated_contract_id",
+      "ref": "CON-202611-00007",
+      "table": "crm_contract"
+     }
+    },
+    {
+     "ref": "QUO-202611-00027",
+     "values": {
+      "end": "2027-09-15",
+      "name": "海辰食品加工 软件与服务合同",
+      "signed": "2026-09-08",
+      "start": "2026-09-15"
+     },
+     "expect": {
+      "account_id": "@CUS-202611-00005",
+      "amount": "66783.00",
+      "name": "海辰食品加工 软件与服务合同",
+      "quote_id": "@QUO-202611-00027"
+     },
+     "result": {
+      "column": "generated_contract_id",
+      "ref": "CON-202611-00008",
+      "table": "crm_contract"
+     }
+    },
+    {
+     "ref": "QUO-202611-00028",
+     "values": {
+      "end": "2027-09-28",
+      "name": "百川纺织有限 软件与服务合同",
+      "signed": "2026-09-21",
+      "start": "2026-09-28"
+     },
+     "expect": {
+      "account_id": "@CUS-202611-00012",
+      "amount": "76562.59",
+      "name": "百川纺织有限 软件与服务合同",
+      "quote_id": "@QUO-202611-00028"
+     },
+     "result": {
+      "column": "generated_contract_id",
+      "ref": "CON-202611-00009",
+      "table": "crm_contract"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_contract",
+   "op": "create",
+   "records": [
+    {
+     "ref": "CON-202611-00010",
+     "values": {
+      "account_id": "@CUS-202611-00013",
+      "amount": "66000.00",
+      "assignee_id": "@USR-DEMO-04",
+      "end_on": "2027-10-11",
+      "name": "晨曦教育科技 软件与服务合同",
+      "renew_days": 30,
+      "signed_on": "2026-10-04",
+      "start_on": "2026-10-11",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "CON-202611-00011",
+     "values": {
+      "account_id": "@CUS-202611-00016",
+      "amount": "85000.00",
+      "assignee_id": "@USR-DEMO-05",
+      "end_on": "2027-10-24",
+      "name": "银杏连锁零售 软件与服务合同",
+      "renew_days": 30,
+      "signed_on": "2026-10-17",
+      "start_on": "2026-10-24",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "CON-202611-00012",
+     "values": {
+      "account_id": "@CUS-202611-00019",
+      "amount": "120000.00",
+      "assignee_id": "@USR-DEMO-04",
+      "end_on": "2027-11-06",
+      "name": "锦绣家居有限 软件与服务合同",
+      "renew_days": 30,
+      "signed_on": "2026-10-30",
+      "start_on": "2026-11-06",
+      "team_id": "@TM-EAST"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_payment_plan",
+   "op": "create",
+   "records": [
+    {
+     "ref": "CON-202611-00001-P1",
+     "values": {
+      "contract_id": "@CON-202611-00001",
+      "due_on": "2026-07-09",
+      "installment_no": 1,
+      "notes": "第 1 期",
+      "planned_amount": "24809.09",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00001-P2",
+     "values": {
+      "contract_id": "@CON-202611-00001",
+      "due_on": "2026-09-07",
+      "installment_no": 2,
+      "notes": "第 2 期",
+      "planned_amount": "33078.78",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00001-P3",
+     "values": {
+      "contract_id": "@CON-202611-00001",
+      "due_on": "2026-11-06",
+      "installment_no": 3,
+      "notes": "第 3 期",
+      "planned_amount": "24809.09",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00002-P1",
+     "values": {
+      "contract_id": "@CON-202611-00002",
+      "due_on": "2026-07-22",
+      "installment_no": 1,
+      "notes": "第 1 期",
+      "planned_amount": "28758.65",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00002-P2",
+     "values": {
+      "contract_id": "@CON-202611-00002",
+      "due_on": "2026-09-20",
+      "installment_no": 2,
+      "notes": "第 2 期",
+      "planned_amount": "28758.65",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00003-P1",
+     "values": {
+      "contract_id": "@CON-202611-00003",
+      "due_on": "2026-08-04",
+      "installment_no": 1,
+      "notes": "第 1 期",
+      "planned_amount": "27068.16",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00003-P2",
+     "values": {
+      "contract_id": "@CON-202611-00003",
+      "due_on": "2026-10-03",
+      "installment_no": 2,
+      "notes": "第 2 期",
+      "planned_amount": "36090.88",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00003-P3",
+     "values": {
+      "contract_id": "@CON-202611-00003",
+      "due_on": "2026-12-02",
+      "installment_no": 3,
+      "notes": "第 3 期",
+      "planned_amount": "27068.16",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00004-P1",
+     "values": {
+      "contract_id": "@CON-202611-00004",
+      "due_on": "2026-08-17",
+      "installment_no": 1,
+      "notes": "第 1 期",
+      "planned_amount": "15171.09",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00004-P2",
+     "values": {
+      "contract_id": "@CON-202611-00004",
+      "due_on": "2026-10-16",
+      "installment_no": 2,
+      "notes": "第 2 期",
+      "planned_amount": "15171.09",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00005-P1",
+     "values": {
+      "contract_id": "@CON-202611-00005",
+      "due_on": "2026-08-30",
+      "installment_no": 1,
+      "notes": "第 1 期",
+      "planned_amount": "16124.59",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00005-P2",
+     "values": {
+      "contract_id": "@CON-202611-00005",
+      "due_on": "2026-10-29",
+      "installment_no": 2,
+      "notes": "第 2 期",
+      "planned_amount": "21499.45",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00005-P3",
+     "values": {
+      "contract_id": "@CON-202611-00005",
+      "due_on": "2026-12-28",
+      "installment_no": 3,
+      "notes": "第 3 期",
+      "planned_amount": "16124.59",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00006-P1",
+     "values": {
+      "contract_id": "@CON-202611-00006",
+      "due_on": "2026-09-12",
+      "installment_no": 1,
+      "notes": "第 1 期",
+      "planned_amount": "46322.00",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00006-P2",
+     "values": {
+      "contract_id": "@CON-202611-00006",
+      "due_on": "2026-11-11",
+      "installment_no": 2,
+      "notes": "第 2 期",
+      "planned_amount": "46322.00",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00007-P1",
+     "values": {
+      "contract_id": "@CON-202611-00007",
+      "due_on": "2026-09-25",
+      "installment_no": 1,
+      "notes": "第 1 期",
+      "planned_amount": "24478.49",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00007-P2",
+     "values": {
+      "contract_id": "@CON-202611-00007",
+      "due_on": "2026-11-24",
+      "installment_no": 2,
+      "notes": "第 2 期",
+      "planned_amount": "32637.99",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00007-P3",
+     "values": {
+      "contract_id": "@CON-202611-00007",
+      "due_on": "2027-01-23",
+      "installment_no": 3,
+      "notes": "第 3 期",
+      "planned_amount": "24478.50",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00008-P1",
+     "values": {
+      "contract_id": "@CON-202611-00008",
+      "due_on": "2026-10-08",
+      "installment_no": 1,
+      "notes": "第 1 期",
+      "planned_amount": "33391.50",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00008-P2",
+     "values": {
+      "contract_id": "@CON-202611-00008",
+      "due_on": "2026-12-07",
+      "installment_no": 2,
+      "notes": "第 2 期",
+      "planned_amount": "33391.50",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00009-P1",
+     "values": {
+      "contract_id": "@CON-202611-00009",
+      "due_on": "2026-10-21",
+      "installment_no": 1,
+      "notes": "第 1 期",
+      "planned_amount": "22968.78",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00009-P2",
+     "values": {
+      "contract_id": "@CON-202611-00009",
+      "due_on": "2026-12-20",
+      "installment_no": 2,
+      "notes": "第 2 期",
+      "planned_amount": "30625.04",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00009-P3",
+     "values": {
+      "contract_id": "@CON-202611-00009",
+      "due_on": "2027-02-18",
+      "installment_no": 3,
+      "notes": "第 3 期",
+      "planned_amount": "22968.77",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00010-P1",
+     "values": {
+      "contract_id": "@CON-202611-00010",
+      "due_on": "2026-11-03",
+      "installment_no": 1,
+      "notes": "第 1 期",
+      "planned_amount": "33000.00",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00010-P2",
+     "values": {
+      "contract_id": "@CON-202611-00010",
+      "due_on": "2027-01-02",
+      "installment_no": 2,
+      "notes": "第 2 期",
+      "planned_amount": "33000.00",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00011-P1",
+     "values": {
+      "contract_id": "@CON-202611-00011",
+      "due_on": "2026-11-16",
+      "installment_no": 1,
+      "notes": "第 1 期",
+      "planned_amount": "25500.00",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00011-P2",
+     "values": {
+      "contract_id": "@CON-202611-00011",
+      "due_on": "2027-01-15",
+      "installment_no": 2,
+      "notes": "第 2 期",
+      "planned_amount": "34000.00",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00011-P3",
+     "values": {
+      "contract_id": "@CON-202611-00011",
+      "due_on": "2027-03-16",
+      "installment_no": 3,
+      "notes": "第 3 期",
+      "planned_amount": "25500.00",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00012-P1",
+     "values": {
+      "contract_id": "@CON-202611-00012",
+      "due_on": "2026-11-29",
+      "installment_no": 1,
+      "notes": "第 1 期",
+      "planned_amount": "60000.00",
+      "remind_days": 7
+     }
+    },
+    {
+     "ref": "CON-202611-00012-P2",
+     "values": {
+      "contract_id": "@CON-202611-00012",
+      "due_on": "2027-01-28",
+      "installment_no": 2,
+      "notes": "第 2 期",
+      "planned_amount": "60000.00",
+      "remind_days": 7
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_payment",
+   "op": "create",
+   "records": [
+    {
+     "ref": "PAY-202611-00001",
+     "values": {
+      "amount": "24809.09",
+      "contract_id": "@CON-202611-00001",
+      "method": "BANK",
+      "notes": "第 1 期回款",
+      "plan_id": "@CON-202611-00001-P1",
+      "received_on": "2026-07-12"
+     }
+    },
+    {
+     "ref": "PAY-202611-00002",
+     "values": {
+      "amount": "33078.78",
+      "contract_id": "@CON-202611-00001",
+      "method": "CARD",
+      "notes": "第 2 期回款",
+      "plan_id": "@CON-202611-00001-P2",
+      "received_on": "2026-09-10"
+     }
+    },
+    {
+     "ref": "PAY-202611-00003",
+     "values": {
+      "amount": "24809.09",
+      "contract_id": "@CON-202611-00001",
+      "method": "OTHER",
+      "notes": "第 3 期回款",
+      "plan_id": "@CON-202611-00001-P3",
+      "received_on": "2026-11-09"
+     }
+    },
+    {
+     "ref": "PAY-202611-00004",
+     "values": {
+      "amount": "28758.65",
+      "contract_id": "@CON-202611-00002",
+      "method": "BANK",
+      "notes": "第 1 期回款",
+      "plan_id": "@CON-202611-00002-P1",
+      "received_on": "2026-07-25"
+     }
+    },
+    {
+     "ref": "PAY-202611-00005",
+     "values": {
+      "amount": "28758.65",
+      "contract_id": "@CON-202611-00002",
+      "method": "BANK",
+      "notes": "第 2 期回款",
+      "plan_id": "@CON-202611-00002-P2",
+      "received_on": "2026-09-23"
+     }
+    },
+    {
+     "ref": "PAY-202611-00006",
+     "values": {
+      "amount": "27068.16",
+      "contract_id": "@CON-202611-00003",
+      "method": "CARD",
+      "notes": "第 1 期回款",
+      "plan_id": "@CON-202611-00003-P1",
+      "received_on": "2026-08-07"
+     }
+    },
+    {
+     "ref": "PAY-202611-00007",
+     "values": {
+      "amount": "36090.88",
+      "contract_id": "@CON-202611-00003",
+      "method": "OTHER",
+      "notes": "第 2 期回款",
+      "plan_id": "@CON-202611-00003-P2",
+      "received_on": "2026-10-06"
+     }
+    },
+    {
+     "ref": "PAY-202611-00008",
+     "values": {
+      "amount": "15171.09",
+      "contract_id": "@CON-202611-00004",
+      "method": "BANK",
+      "notes": "第 1 期回款",
+      "plan_id": "@CON-202611-00004-P1",
+      "received_on": "2026-08-20"
+     }
+    },
+    {
+     "ref": "PAY-202611-00009",
+     "values": {
+      "amount": "9674.75",
+      "contract_id": "@CON-202611-00005",
+      "method": "BANK",
+      "notes": "第 1 期回款",
+      "plan_id": "@CON-202611-00005-P1",
+      "received_on": "2026-09-02"
+     }
+    },
+    {
+     "ref": "PAY-202611-00010",
+     "values": {
+      "amount": "21499.45",
+      "contract_id": "@CON-202611-00005",
+      "method": "CARD",
+      "notes": "第 2 期回款",
+      "plan_id": "@CON-202611-00005-P2",
+      "received_on": "2026-11-01"
+     }
+    },
+    {
+     "ref": "PAY-202611-00011",
+     "values": {
+      "amount": "46322.00",
+      "contract_id": "@CON-202611-00006",
+      "method": "OTHER",
+      "notes": "第 1 期回款",
+      "plan_id": "@CON-202611-00006-P1",
+      "received_on": "2026-09-15"
+     }
+    },
+    {
+     "ref": "PAY-202611-00012",
+     "values": {
+      "amount": "46322.00",
+      "contract_id": "@CON-202611-00006",
+      "method": "BANK",
+      "notes": "第 2 期回款",
+      "plan_id": "@CON-202611-00006-P2",
+      "received_on": "2026-11-14"
+     }
+    },
+    {
+     "ref": "PAY-202611-00013",
+     "values": {
+      "amount": "24478.49",
+      "contract_id": "@CON-202611-00007",
+      "method": "BANK",
+      "notes": "第 1 期回款",
+      "plan_id": "@CON-202611-00007-P1",
+      "received_on": "2026-09-28"
+     }
+    },
+    {
+     "ref": "PAY-202611-00014",
+     "values": {
+      "amount": "32637.99",
+      "contract_id": "@CON-202611-00007",
+      "method": "CARD",
+      "notes": "第 2 期回款",
+      "plan_id": "@CON-202611-00007-P2",
+      "received_on": "2026-11-25"
+     }
+    },
+    {
+     "ref": "PAY-202611-00015",
+     "values": {
+      "amount": "33391.50",
+      "contract_id": "@CON-202611-00008",
+      "method": "OTHER",
+      "notes": "第 1 期回款",
+      "plan_id": "@CON-202611-00008-P1",
+      "received_on": "2026-10-11"
+     }
+    },
+    {
+     "ref": "PAY-202611-00016",
+     "values": {
+      "amount": "22968.78",
+      "contract_id": "@CON-202611-00009",
+      "method": "BANK",
+      "notes": "第 1 期回款",
+      "plan_id": "@CON-202611-00009-P1",
+      "received_on": "2026-10-24"
+     }
+    },
+    {
+     "ref": "PAY-202611-00017",
+     "values": {
+      "amount": "19800.00",
+      "contract_id": "@CON-202611-00010",
+      "method": "BANK",
+      "notes": "第 1 期回款",
+      "plan_id": "@CON-202611-00010-P1",
+      "received_on": "2026-11-06"
+     }
+    },
+    {
+     "ref": "PAY-202611-00018",
+     "values": {
+      "amount": "25500.00",
+      "contract_id": "@CON-202611-00011",
+      "method": "CARD",
+      "notes": "第 1 期回款",
+      "plan_id": "@CON-202611-00011-P1",
+      "received_on": "2026-11-19"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_invoice",
+   "op": "create",
+   "records": [
+    {
+     "ref": "INV-202611-00001",
+     "values": {
+      "amount": "24809.09",
+      "contract_id": "@CON-202611-00001",
+      "tax_no": "91310000DEMO000001",
+      "title": "长风建材有限公司"
+     }
+    },
+    {
+     "ref": "INV-202611-00002",
+     "values": {
+      "amount": "28758.65",
+      "contract_id": "@CON-202611-00002",
+      "tax_no": "91310000DEMO000002",
+      "title": "银杏连锁零售有限公司"
+     }
+    },
+    {
+     "ref": "INV-202611-00003",
+     "values": {
+      "amount": "15171.09",
+      "contract_id": "@CON-202611-00004",
+      "tax_no": "91310000DEMO000003",
+      "title": "磐石重工有限公司"
+     }
+    },
+    {
+     "ref": "INV-202611-00004",
+     "values": {
+      "amount": "16124.59",
+      "contract_id": "@CON-202611-00005",
+      "tax_no": "91310000DEMO000004",
+      "title": "锦绣家居有限公司"
+     }
+    },
+    {
+     "ref": "INV-202611-00005",
+     "values": {
+      "amount": "24478.49",
+      "contract_id": "@CON-202611-00007",
+      "tax_no": "91310000DEMO000005",
+      "title": "星河智造科技有限公司"
+     }
+    },
+    {
+     "ref": "INV-202611-00006",
+     "values": {
+      "amount": "33391.50",
+      "contract_id": "@CON-202611-00008",
+      "tax_no": "91310000DEMO000006",
+      "title": "海辰食品加工有限公司"
+     }
+    },
+    {
+     "ref": "INV-202611-00007",
+     "values": {
+      "amount": "33000.00",
+      "contract_id": "@CON-202611-00010",
+      "tax_no": "91310000DEMO000007",
+      "title": "晨曦教育科技有限公司"
+     }
+    },
+    {
+     "ref": "INV-202611-00008",
+     "values": {
+      "amount": "25500.00",
+      "contract_id": "@CON-202611-00011",
+      "tax_no": "91310000DEMO000008",
+      "title": "银杏连锁零售有限公司"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_invoice",
+   "op": "patch",
+   "records": [
+    {
+     "ref": "INV-202611-00001",
+     "values": {
+      "invoice_no": "DEMO-00000001",
+      "issued_on": "2026-11-07"
+     }
+    },
+    {
+     "ref": "INV-202611-00002",
+     "values": {
+      "invoice_no": "DEMO-00000002",
+      "issued_on": "2026-11-08"
+     }
+    },
+    {
+     "ref": "INV-202611-00003",
+     "values": {
+      "invoice_no": "DEMO-00000003",
+      "issued_on": "2026-11-09"
+     }
+    },
+    {
+     "ref": "INV-202611-00005",
+     "values": {
+      "invoice_no": "DEMO-00000005",
+      "issued_on": "2026-11-11"
+     }
+    },
+    {
+     "ref": "INV-202611-00006",
+     "values": {
+      "invoice_no": "DEMO-00000006",
+      "issued_on": "2026-11-12"
+     }
+    },
+    {
+     "ref": "INV-202611-00007",
+     "values": {
+      "invoice_no": "DEMO-00000007",
+      "issued_on": "2026-11-13"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_invoice",
+   "op": "transition",
+   "records": [
+    {
+     "ref": "INV-202611-00001",
+     "values": {
+      "code": "issue"
+     }
+    },
+    {
+     "ref": "INV-202611-00002",
+     "values": {
+      "code": "issue"
+     }
+    },
+    {
+     "ref": "INV-202611-00003",
+     "values": {
+      "code": "issue"
+     }
+    },
+    {
+     "ref": "INV-202611-00005",
+     "values": {
+      "code": "issue"
+     }
+    },
+    {
+     "ref": "INV-202611-00006",
+     "values": {
+      "code": "issue"
+     }
+    },
+    {
+     "ref": "INV-202611-00007",
+     "values": {
+      "code": "issue"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_account",
+   "op": "action",
+   "action": "CRM_WON_ACCOUNT",
+   "records": [
+    {
+     "ref": "CUS-202611-00015",
+     "values": {}
+    },
+    {
+     "ref": "CUS-202611-00016",
+     "values": {}
+    },
+    {
+     "ref": "CUS-202611-00017",
+     "values": {}
+    },
+    {
+     "ref": "CUS-202611-00018",
+     "values": {}
+    },
+    {
+     "ref": "CUS-202611-00019",
+     "values": {}
+    },
+    {
+     "ref": "CUS-202611-00020",
+     "values": {}
+    },
+    {
+     "ref": "CUS-202611-00003",
+     "values": {}
+    },
+    {
+     "ref": "CUS-202611-00005",
+     "values": {}
+    },
+    {
+     "ref": "CUS-202611-00012",
+     "values": {}
+    },
+    {
+     "ref": "CUS-202611-00013",
+     "values": {}
+    }
+   ]
+  },
+  {
+   "table": "crm_account",
+   "op": "action",
+   "action": "CRM_LOSE_ACCOUNT",
+   "records": [
+    {
+     "ref": "CUS-202611-00021",
+     "values": {}
+    },
+    {
+     "ref": "CUS-202611-00022",
+     "values": {}
+    }
+   ]
+  },
+  {
+   "table": "crm_task",
+   "op": "create",
+   "records": [
+    {
+     "ref": "TSK-202611-00001",
+     "values": {
+      "account_id": "@CUS-202611-00003",
+      "assignee_id": "@USR-DEMO-08",
+      "due_at": "2026-11-16T18:00:00+08:00",
+      "kind": "CALL",
+      "planned_at": "2026-11-16T09:00:00+08:00",
+      "priority": "HIGH",
+      "remind_hours": 24,
+      "subject": "电话回访",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "TSK-202611-00002",
+     "values": {
+      "account_id": "@CUS-202611-00004",
+      "assignee_id": "@USR-DEMO-05",
+      "due_at": "2026-11-17T18:00:00+08:00",
+      "kind": "MEETING",
+      "planned_at": "2026-11-17T09:00:00+08:00",
+      "priority": "MEDIUM",
+      "remind_hours": 24,
+      "subject": "现场演示",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "TSK-202611-00003",
+     "values": {
+      "account_id": "@CUS-202611-00005",
+      "assignee_id": "@USR-DEMO-06",
+      "due_at": "2026-11-18T18:00:00+08:00",
+      "kind": "TASK",
+      "planned_at": "2026-11-18T09:00:00+08:00",
+      "priority": "LOW",
+      "remind_hours": 24,
+      "subject": "整理需求清单",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "TSK-202611-00004",
+     "values": {
+      "account_id": "@CUS-202611-00006",
+      "assignee_id": "@USR-DEMO-09",
+      "due_at": "2026-11-19T18:00:00+08:00",
+      "kind": "CALL",
+      "planned_at": "2026-11-19T09:00:00+08:00",
+      "priority": "HIGH",
+      "remind_hours": 24,
+      "subject": "发送方案",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "TSK-202611-00005",
+     "values": {
+      "account_id": "@CUS-202611-00007",
+      "assignee_id": "@USR-DEMO-04",
+      "due_at": "2026-11-20T18:00:00+08:00",
+      "kind": "MEETING",
+      "planned_at": "2026-11-20T09:00:00+08:00",
+      "priority": "MEDIUM",
+      "remind_hours": 24,
+      "subject": "合同条款沟通",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "TSK-202611-00006",
+     "values": {
+      "account_id": "@CUS-202611-00008",
+      "assignee_id": "@USR-DEMO-07",
+      "due_at": "2026-11-21T18:00:00+08:00",
+      "kind": "TASK",
+      "planned_at": "2026-11-21T09:00:00+08:00",
+      "priority": "LOW",
+      "remind_hours": 24,
+      "subject": "回款确认",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "TSK-202611-00007",
+     "values": {
+      "account_id": "@CUS-202611-00009",
+      "assignee_id": "@USR-DEMO-08",
+      "due_at": "2026-11-22T18:00:00+08:00",
+      "kind": "CALL",
+      "planned_at": "2026-11-22T09:00:00+08:00",
+      "priority": "HIGH",
+      "remind_hours": 24,
+      "subject": "电话回访",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "TSK-202611-00008",
+     "values": {
+      "account_id": "@CUS-202611-00010",
+      "assignee_id": "@USR-DEMO-05",
+      "due_at": "2026-11-23T18:00:00+08:00",
+      "kind": "MEETING",
+      "planned_at": "2026-11-23T09:00:00+08:00",
+      "priority": "MEDIUM",
+      "remind_hours": 24,
+      "subject": "现场演示",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "TSK-202611-00009",
+     "values": {
+      "account_id": "@CUS-202611-00011",
+      "assignee_id": "@USR-DEMO-06",
+      "due_at": "2026-11-24T18:00:00+08:00",
+      "kind": "TASK",
+      "planned_at": "2026-11-24T09:00:00+08:00",
+      "priority": "LOW",
+      "remind_hours": 24,
+      "subject": "整理需求清单",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "TSK-202611-00010",
+     "values": {
+      "account_id": "@CUS-202611-00012",
+      "assignee_id": "@USR-DEMO-09",
+      "due_at": "2026-11-25T18:00:00+08:00",
+      "kind": "CALL",
+      "planned_at": "2026-11-25T09:00:00+08:00",
+      "priority": "HIGH",
+      "remind_hours": 24,
+      "subject": "发送方案",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "TSK-202611-00011",
+     "values": {
+      "account_id": "@CUS-202611-00013",
+      "assignee_id": "@USR-DEMO-04",
+      "due_at": "2026-11-26T18:00:00+08:00",
+      "kind": "MEETING",
+      "planned_at": "2026-11-26T09:00:00+08:00",
+      "priority": "MEDIUM",
+      "remind_hours": 24,
+      "subject": "合同条款沟通",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "TSK-202611-00012",
+     "values": {
+      "account_id": "@CUS-202611-00014",
+      "assignee_id": "@USR-DEMO-07",
+      "due_at": "2026-11-27T18:00:00+08:00",
+      "kind": "TASK",
+      "planned_at": "2026-11-27T09:00:00+08:00",
+      "priority": "LOW",
+      "remind_hours": 24,
+      "subject": "回款确认",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "TSK-202611-00013",
+     "values": {
+      "account_id": "@CUS-202611-00015",
+      "assignee_id": "@USR-DEMO-08",
+      "due_at": "2026-11-28T18:00:00+08:00",
+      "kind": "CALL",
+      "planned_at": "2026-11-28T09:00:00+08:00",
+      "priority": "HIGH",
+      "remind_hours": 24,
+      "subject": "电话回访",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "TSK-202611-00014",
+     "values": {
+      "account_id": "@CUS-202611-00016",
+      "assignee_id": "@USR-DEMO-05",
+      "due_at": "2026-11-29T18:00:00+08:00",
+      "kind": "MEETING",
+      "planned_at": "2026-11-29T09:00:00+08:00",
+      "priority": "MEDIUM",
+      "remind_hours": 24,
+      "subject": "现场演示",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "TSK-202611-00015",
+     "values": {
+      "account_id": "@CUS-202611-00017",
+      "assignee_id": "@USR-DEMO-06",
+      "due_at": "2026-11-30T18:00:00+08:00",
+      "kind": "TASK",
+      "planned_at": "2026-11-30T09:00:00+08:00",
+      "priority": "LOW",
+      "remind_hours": 24,
+      "subject": "整理需求清单",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "TSK-202611-00016",
+     "values": {
+      "account_id": "@CUS-202611-00018",
+      "assignee_id": "@USR-DEMO-09",
+      "due_at": "2026-12-01T18:00:00+08:00",
+      "kind": "CALL",
+      "planned_at": "2026-12-01T09:00:00+08:00",
+      "priority": "HIGH",
+      "remind_hours": 24,
+      "subject": "发送方案",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "TSK-202611-00017",
+     "values": {
+      "account_id": "@CUS-202611-00019",
+      "assignee_id": "@USR-DEMO-04",
+      "due_at": "2026-12-02T18:00:00+08:00",
+      "kind": "MEETING",
+      "planned_at": "2026-12-02T09:00:00+08:00",
+      "priority": "MEDIUM",
+      "remind_hours": 24,
+      "subject": "合同条款沟通",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "TSK-202611-00018",
+     "values": {
+      "account_id": "@CUS-202611-00020",
+      "assignee_id": "@USR-DEMO-07",
+      "due_at": "2026-12-03T18:00:00+08:00",
+      "kind": "TASK",
+      "planned_at": "2026-12-03T09:00:00+08:00",
+      "priority": "LOW",
+      "remind_hours": 24,
+      "subject": "回款确认",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "TSK-202611-00019",
+     "values": {
+      "assignee_id": "@USR-DEMO-08",
+      "due_at": "2026-12-04T18:00:00+08:00",
+      "kind": "CALL",
+      "opportunity_id": "@OPP-202611-00001",
+      "planned_at": "2026-12-04T09:00:00+08:00",
+      "priority": "HIGH",
+      "remind_hours": 24,
+      "subject": "电话回访",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "TSK-202611-00020",
+     "values": {
+      "assignee_id": "@USR-DEMO-05",
+      "due_at": "2026-12-05T18:00:00+08:00",
+      "kind": "MEETING",
+      "opportunity_id": "@OPP-202611-00002",
+      "planned_at": "2026-12-05T09:00:00+08:00",
+      "priority": "MEDIUM",
+      "remind_hours": 24,
+      "subject": "现场演示",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "TSK-202611-00021",
+     "values": {
+      "assignee_id": "@USR-DEMO-06",
+      "due_at": "2026-12-06T18:00:00+08:00",
+      "kind": "TASK",
+      "opportunity_id": "@OPP-202611-00003",
+      "planned_at": "2026-12-06T09:00:00+08:00",
+      "priority": "LOW",
+      "remind_hours": 24,
+      "subject": "整理需求清单",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "TSK-202611-00022",
+     "values": {
+      "assignee_id": "@USR-DEMO-09",
+      "due_at": "2026-12-07T18:00:00+08:00",
+      "kind": "CALL",
+      "opportunity_id": "@OPP-202611-00004",
+      "planned_at": "2026-12-07T09:00:00+08:00",
+      "priority": "HIGH",
+      "remind_hours": 24,
+      "subject": "发送方案",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "TSK-202611-00023",
+     "values": {
+      "assignee_id": "@USR-DEMO-04",
+      "due_at": "2026-12-08T18:00:00+08:00",
+      "kind": "MEETING",
+      "opportunity_id": "@OPP-202611-00005",
+      "planned_at": "2026-12-08T09:00:00+08:00",
+      "priority": "MEDIUM",
+      "remind_hours": 24,
+      "subject": "合同条款沟通",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "TSK-202611-00024",
+     "values": {
+      "assignee_id": "@USR-DEMO-07",
+      "due_at": "2026-12-09T18:00:00+08:00",
+      "kind": "TASK",
+      "opportunity_id": "@OPP-202611-00006",
+      "planned_at": "2026-12-09T09:00:00+08:00",
+      "priority": "LOW",
+      "remind_hours": 24,
+      "subject": "回款确认",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "TSK-202611-00025",
+     "values": {
+      "assignee_id": "@USR-DEMO-08",
+      "due_at": "2026-12-10T18:00:00+08:00",
+      "kind": "CALL",
+      "opportunity_id": "@OPP-202611-00007",
+      "planned_at": "2026-12-10T09:00:00+08:00",
+      "priority": "HIGH",
+      "remind_hours": 24,
+      "subject": "电话回访",
+      "team_id": "@TM-NORTH"
+     }
+    },
+    {
+     "ref": "TSK-202611-00026",
+     "values": {
+      "assignee_id": "@USR-DEMO-05",
+      "due_at": "2026-12-11T18:00:00+08:00",
+      "kind": "MEETING",
+      "opportunity_id": "@OPP-202611-00008",
+      "planned_at": "2026-12-11T09:00:00+08:00",
+      "priority": "MEDIUM",
+      "remind_hours": 24,
+      "subject": "现场演示",
+      "team_id": "@TM-EAST"
+     }
+    },
+    {
+     "ref": "TSK-202611-00027",
+     "values": {
+      "assignee_id": "@USR-DEMO-06",
+      "due_at": "2026-12-12T18:00:00+08:00",
+      "kind": "TASK",
+      "opportunity_id": "@OPP-202611-00009",
+      "planned_at": "2026-12-12T09:00:00+08:00",
+      "priority": "LOW",
+      "remind_hours": 24,
+      "subject": "整理需求清单",
+      "team_id": "@TM-SOUTH"
+     }
+    },
+    {
+     "ref": "TSK-202611-00028",
+     "values": {
+      "assignee_id": "@USR-DEMO-09",
+      "due_at": "2026-12-13T18:00:00+08:00",
+      "kind": "CALL",
+      "opportunity_id": "@OPP-202611-00010",
+      "planned_at": "2026-12-13T09:00:00+08:00",
+      "priority": "HIGH",
+      "remind_hours": 24,
+      "subject": "发送方案",
+      "team_id": "@TM-NORTH"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_task",
+   "op": "transition",
+   "records": [
+    {
+     "ref": "TSK-202611-00013",
+     "values": {
+      "code": "begin"
+     }
+    },
+    {
+     "ref": "TSK-202611-00014",
+     "values": {
+      "code": "begin"
+     }
+    },
+    {
+     "ref": "TSK-202611-00015",
+     "values": {
+      "code": "begin"
+     }
+    },
+    {
+     "ref": "TSK-202611-00016",
+     "values": {
+      "code": "begin"
+     }
+    },
+    {
+     "ref": "TSK-202611-00017",
+     "values": {
+      "code": "begin"
+     }
+    },
+    {
+     "ref": "TSK-202611-00018",
+     "values": {
+      "code": "begin"
+     }
+    },
+    {
+     "ref": "TSK-202611-00019",
+     "values": {
+      "code": "begin"
+     }
+    },
+    {
+     "ref": "TSK-202611-00020",
+     "values": {
+      "code": "begin"
+     }
+    },
+    {
+     "ref": "TSK-202611-00021",
+     "values": {
+      "code": "begin"
+     }
+    },
+    {
+     "ref": "TSK-202611-00022",
+     "values": {
+      "code": "begin"
+     }
+    },
+    {
+     "ref": "TSK-202611-00023",
+     "values": {
+      "code": "begin"
+     }
+    },
+    {
+     "ref": "TSK-202611-00024",
+     "values": {
+      "code": "begin"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_task",
+   "op": "patch",
+   "records": [
+    {
+     "ref": "TSK-202611-00019",
+     "values": {
+      "result_note": "已完成，客户反馈良好（演示）"
+     }
+    },
+    {
+     "ref": "TSK-202611-00020",
+     "values": {
+      "result_note": "已完成，客户反馈良好（演示）"
+     }
+    },
+    {
+     "ref": "TSK-202611-00021",
+     "values": {
+      "result_note": "已完成，客户反馈良好（演示）"
+     }
+    },
+    {
+     "ref": "TSK-202611-00022",
+     "values": {
+      "result_note": "已完成，客户反馈良好（演示）"
+     }
+    },
+    {
+     "ref": "TSK-202611-00023",
+     "values": {
+      "result_note": "已完成，客户反馈良好（演示）"
+     }
+    },
+    {
+     "ref": "TSK-202611-00024",
+     "values": {
+      "result_note": "已完成，客户反馈良好（演示）"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_task",
+   "op": "transition",
+   "records": [
+    {
+     "ref": "TSK-202611-00019",
+     "values": {
+      "code": "finish"
+     }
+    },
+    {
+     "ref": "TSK-202611-00020",
+     "values": {
+      "code": "finish"
+     }
+    },
+    {
+     "ref": "TSK-202611-00021",
+     "values": {
+      "code": "finish"
+     }
+    },
+    {
+     "ref": "TSK-202611-00022",
+     "values": {
+      "code": "finish"
+     }
+    },
+    {
+     "ref": "TSK-202611-00023",
+     "values": {
+      "code": "finish"
+     }
+    },
+    {
+     "ref": "TSK-202611-00024",
+     "values": {
+      "code": "finish"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_task",
+   "op": "transition",
+   "records": [
+    {
+     "ref": "TSK-202611-00025",
+     "values": {
+      "code": "cancel_todo"
+     }
+    },
+    {
+     "ref": "TSK-202611-00026",
+     "values": {
+      "code": "cancel_todo"
+     }
+    },
+    {
+     "ref": "TSK-202611-00027",
+     "values": {
+      "code": "cancel_todo"
+     }
+    },
+    {
+     "ref": "TSK-202611-00028",
+     "values": {
+      "code": "cancel_todo"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_activity",
+   "op": "create",
+   "records": [
+    {
+     "ref": "ACT-202611-00001",
+     "values": {
+      "account_id": "@CUS-202611-00003",
+      "assignee_id": "@USR-DEMO-08",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 1）。",
+      "channel": "CALL",
+      "next_follow_at": null,
+      "occurred_at": "2026-10-12T10:00:00+08:00",
+      "subject": "电话沟通需求"
+     }
+    },
+    {
+     "ref": "ACT-202611-00002",
+     "values": {
+      "account_id": "@CUS-202611-00008",
+      "assignee_id": "@USR-DEMO-07",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 2）。",
+      "channel": "VISIT",
+      "next_follow_at": "2026-11-30T10:00:00+08:00",
+      "occurred_at": "2026-10-13T11:00:00+08:00",
+      "subject": "现场拜访"
+     }
+    },
+    {
+     "ref": "ACT-202611-00003",
+     "values": {
+      "account_id": "@CUS-202611-00013",
+      "assignee_id": "@USR-DEMO-04",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 3）。",
+      "channel": "EMAIL",
+      "next_follow_at": "2026-12-01T10:00:00+08:00",
+      "occurred_at": "2026-10-14T12:00:00+08:00",
+      "subject": "邮件发送资料"
+     }
+    },
+    {
+     "ref": "ACT-202611-00004",
+     "values": {
+      "account_id": "@CUS-202611-00018",
+      "assignee_id": "@USR-DEMO-09",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 4）。",
+      "channel": "WECHAT",
+      "next_follow_at": "2026-12-02T10:00:00+08:00",
+      "occurred_at": "2026-10-15T13:00:00+08:00",
+      "subject": "微信答疑"
+     }
+    },
+    {
+     "ref": "ACT-202611-00005",
+     "values": {
+      "assignee_id": "@USR-DEMO-06",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 5）。",
+      "channel": "MEETING",
+      "next_follow_at": null,
+      "occurred_at": "2026-10-16T14:00:00+08:00",
+      "opportunity_id": "@OPP-202611-00003",
+      "subject": "会议纪要"
+     }
+    },
+    {
+     "ref": "ACT-202611-00006",
+     "values": {
+      "assignee_id": "@USR-DEMO-05",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 6）。",
+      "channel": "OTHER",
+      "next_follow_at": "2026-12-04T10:00:00+08:00",
+      "occurred_at": "2026-10-17T15:00:00+08:00",
+      "opportunity_id": "@OPP-202611-00008",
+      "subject": "方案讲解"
+     }
+    },
+    {
+     "ref": "ACT-202611-00007",
+     "values": {
+      "assignee_id": "@USR-DEMO-04",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 7）。",
+      "channel": "CALL",
+      "lead_id": "@LEAD-202611-00003",
+      "next_follow_at": "2026-12-05T10:00:00+08:00",
+      "occurred_at": "2026-10-18T10:00:00+08:00",
+      "subject": "电话沟通需求"
+     }
+    },
+    {
+     "ref": "ACT-202611-00008",
+     "values": {
+      "assignee_id": "@USR-DEMO-07",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 8）。",
+      "channel": "VISIT",
+      "contact_id": "@CTC-202611-00008",
+      "next_follow_at": "2026-12-06T10:00:00+08:00",
+      "occurred_at": "2026-10-19T11:00:00+08:00",
+      "subject": "现场拜访"
+     }
+    },
+    {
+     "ref": "ACT-202611-00009",
+     "values": {
+      "account_id": "@CUS-202611-00005",
+      "assignee_id": "@USR-DEMO-06",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 9）。",
+      "channel": "EMAIL",
+      "next_follow_at": null,
+      "occurred_at": "2026-10-20T12:00:00+08:00",
+      "subject": "邮件发送资料"
+     }
+    },
+    {
+     "ref": "ACT-202611-00010",
+     "values": {
+      "account_id": "@CUS-202611-00010",
+      "assignee_id": "@USR-DEMO-05",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 10）。",
+      "channel": "WECHAT",
+      "next_follow_at": "2026-12-08T10:00:00+08:00",
+      "occurred_at": "2026-10-21T13:00:00+08:00",
+      "subject": "微信答疑"
+     }
+    },
+    {
+     "ref": "ACT-202611-00011",
+     "values": {
+      "account_id": "@CUS-202611-00015",
+      "assignee_id": "@USR-DEMO-08",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 11）。",
+      "channel": "MEETING",
+      "next_follow_at": "2026-11-29T10:00:00+08:00",
+      "occurred_at": "2026-10-22T14:00:00+08:00",
+      "subject": "会议纪要"
+     }
+    },
+    {
+     "ref": "ACT-202611-00012",
+     "values": {
+      "account_id": "@CUS-202611-00020",
+      "assignee_id": "@USR-DEMO-07",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 12）。",
+      "channel": "OTHER",
+      "next_follow_at": "2026-11-30T10:00:00+08:00",
+      "occurred_at": "2026-10-23T15:00:00+08:00",
+      "subject": "方案讲解"
+     }
+    },
+    {
+     "ref": "ACT-202611-00013",
+     "values": {
+      "assignee_id": "@USR-DEMO-04",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 13）。",
+      "channel": "CALL",
+      "next_follow_at": null,
+      "occurred_at": "2026-10-24T10:00:00+08:00",
+      "opportunity_id": "@OPP-202611-00005",
+      "subject": "电话沟通需求"
+     }
+    },
+    {
+     "ref": "ACT-202611-00014",
+     "values": {
+      "assignee_id": "@USR-DEMO-09",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 14）。",
+      "channel": "VISIT",
+      "next_follow_at": "2026-12-02T10:00:00+08:00",
+      "occurred_at": "2026-10-25T11:00:00+08:00",
+      "opportunity_id": "@OPP-202611-00010",
+      "subject": "现场拜访"
+     }
+    },
+    {
+     "ref": "ACT-202611-00015",
+     "values": {
+      "assignee_id": "@USR-DEMO-08",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 15）。",
+      "channel": "EMAIL",
+      "lead_id": "@LEAD-202611-00005",
+      "next_follow_at": "2026-12-03T10:00:00+08:00",
+      "occurred_at": "2026-10-26T12:00:00+08:00",
+      "subject": "邮件发送资料"
+     }
+    },
+    {
+     "ref": "ACT-202611-00016",
+     "values": {
+      "assignee_id": "@USR-DEMO-05",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 16）。",
+      "channel": "WECHAT",
+      "contact_id": "@CTC-202611-00012",
+      "next_follow_at": "2026-12-04T10:00:00+08:00",
+      "occurred_at": "2026-10-27T13:00:00+08:00",
+      "subject": "微信答疑"
+     }
+    },
+    {
+     "ref": "ACT-202611-00017",
+     "values": {
+      "account_id": "@CUS-202611-00007",
+      "assignee_id": "@USR-DEMO-04",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 17）。",
+      "channel": "MEETING",
+      "next_follow_at": null,
+      "occurred_at": "2026-10-28T14:00:00+08:00",
+      "subject": "会议纪要"
+     }
+    },
+    {
+     "ref": "ACT-202611-00018",
+     "values": {
+      "account_id": "@CUS-202611-00012",
+      "assignee_id": "@USR-DEMO-09",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 18）。",
+      "channel": "OTHER",
+      "next_follow_at": "2026-12-06T10:00:00+08:00",
+      "occurred_at": "2026-10-29T15:00:00+08:00",
+      "subject": "方案讲解"
+     }
+    },
+    {
+     "ref": "ACT-202611-00019",
+     "values": {
+      "account_id": "@CUS-202611-00017",
+      "assignee_id": "@USR-DEMO-06",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 19）。",
+      "channel": "CALL",
+      "next_follow_at": "2026-12-07T10:00:00+08:00",
+      "occurred_at": "2026-10-30T10:00:00+08:00",
+      "subject": "电话沟通需求"
+     }
+    },
+    {
+     "ref": "ACT-202611-00020",
+     "values": {
+      "assignee_id": "@USR-DEMO-05",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 20）。",
+      "channel": "VISIT",
+      "next_follow_at": "2026-12-08T10:00:00+08:00",
+      "occurred_at": "2026-10-31T11:00:00+08:00",
+      "opportunity_id": "@OPP-202611-00002",
+      "subject": "现场拜访"
+     }
+    },
+    {
+     "ref": "ACT-202611-00021",
+     "values": {
+      "assignee_id": "@USR-DEMO-08",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 21）。",
+      "channel": "EMAIL",
+      "next_follow_at": null,
+      "occurred_at": "2026-11-01T12:00:00+08:00",
+      "opportunity_id": "@OPP-202611-00007",
+      "subject": "邮件发送资料"
+     }
+    },
+    {
+     "ref": "ACT-202611-00022",
+     "values": {
+      "assignee_id": "@USR-DEMO-05",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 22）。",
+      "channel": "WECHAT",
+      "lead_id": "@LEAD-202611-00002",
+      "next_follow_at": "2026-11-30T10:00:00+08:00",
+      "occurred_at": "2026-11-02T13:00:00+08:00",
+      "subject": "微信答疑"
+     }
+    },
+    {
+     "ref": "ACT-202611-00023",
+     "values": {
+      "assignee_id": "@USR-DEMO-06",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 23）。",
+      "channel": "MEETING",
+      "contact_id": "@CTC-202611-00006",
+      "next_follow_at": "2026-12-01T10:00:00+08:00",
+      "occurred_at": "2026-11-03T14:00:00+08:00",
+      "subject": "会议纪要"
+     }
+    },
+    {
+     "ref": "ACT-202611-00024",
+     "values": {
+      "account_id": "@CUS-202611-00004",
+      "assignee_id": "@USR-DEMO-05",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 24）。",
+      "channel": "OTHER",
+      "next_follow_at": "2026-12-02T10:00:00+08:00",
+      "occurred_at": "2026-11-04T15:00:00+08:00",
+      "subject": "方案讲解"
+     }
+    },
+    {
+     "ref": "ACT-202611-00025",
+     "values": {
+      "account_id": "@CUS-202611-00009",
+      "assignee_id": "@USR-DEMO-08",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 25）。",
+      "channel": "CALL",
+      "next_follow_at": null,
+      "occurred_at": "2026-11-05T10:00:00+08:00",
+      "subject": "电话沟通需求"
+     }
+    },
+    {
+     "ref": "ACT-202611-00026",
+     "values": {
+      "account_id": "@CUS-202611-00014",
+      "assignee_id": "@USR-DEMO-07",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 26）。",
+      "channel": "VISIT",
+      "next_follow_at": "2026-12-04T10:00:00+08:00",
+      "occurred_at": "2026-11-06T11:00:00+08:00",
+      "subject": "现场拜访"
+     }
+    },
+    {
+     "ref": "ACT-202611-00027",
+     "values": {
+      "account_id": "@CUS-202611-00019",
+      "assignee_id": "@USR-DEMO-04",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 27）。",
+      "channel": "EMAIL",
+      "next_follow_at": "2026-12-05T10:00:00+08:00",
+      "occurred_at": "2026-11-07T12:00:00+08:00",
+      "subject": "邮件发送资料"
+     }
+    },
+    {
+     "ref": "ACT-202611-00028",
+     "values": {
+      "assignee_id": "@USR-DEMO-09",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 28）。",
+      "channel": "WECHAT",
+      "next_follow_at": "2026-12-06T10:00:00+08:00",
+      "occurred_at": "2026-11-08T13:00:00+08:00",
+      "opportunity_id": "@OPP-202611-00004",
+      "subject": "微信答疑"
+     }
+    },
+    {
+     "ref": "ACT-202611-00029",
+     "values": {
+      "assignee_id": "@USR-DEMO-06",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 29）。",
+      "channel": "MEETING",
+      "next_follow_at": null,
+      "occurred_at": "2026-11-09T14:00:00+08:00",
+      "opportunity_id": "@OPP-202611-00009",
+      "subject": "会议纪要"
+     }
+    },
+    {
+     "ref": "ACT-202611-00030",
+     "values": {
+      "assignee_id": "@USR-DEMO-09",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 30）。",
+      "channel": "OTHER",
+      "lead_id": "@LEAD-202611-00004",
+      "next_follow_at": "2026-12-08T10:00:00+08:00",
+      "occurred_at": "2026-11-10T15:00:00+08:00",
+      "subject": "方案讲解"
+     }
+    },
+    {
+     "ref": "ACT-202611-00031",
+     "values": {
+      "assignee_id": "@USR-DEMO-04",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 31）。",
+      "channel": "CALL",
+      "contact_id": "@CTC-202611-00010",
+      "next_follow_at": "2026-11-29T10:00:00+08:00",
+      "occurred_at": "2026-11-11T10:00:00+08:00",
+      "subject": "电话沟通需求"
+     }
+    },
+    {
+     "ref": "ACT-202611-00032",
+     "values": {
+      "account_id": "@CUS-202611-00006",
+      "assignee_id": "@USR-DEMO-09",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 32）。",
+      "channel": "VISIT",
+      "next_follow_at": "2026-11-30T10:00:00+08:00",
+      "occurred_at": "2026-11-12T11:00:00+08:00",
+      "subject": "现场拜访"
+     }
+    },
+    {
+     "ref": "ACT-202611-00033",
+     "values": {
+      "account_id": "@CUS-202611-00011",
+      "assignee_id": "@USR-DEMO-06",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 33）。",
+      "channel": "EMAIL",
+      "next_follow_at": null,
+      "occurred_at": "2026-11-13T12:00:00+08:00",
+      "subject": "邮件发送资料"
+     }
+    },
+    {
+     "ref": "ACT-202611-00034",
+     "values": {
+      "account_id": "@CUS-202611-00016",
+      "assignee_id": "@USR-DEMO-05",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 34）。",
+      "channel": "WECHAT",
+      "next_follow_at": "2026-12-02T10:00:00+08:00",
+      "occurred_at": "2026-11-14T13:00:00+08:00",
+      "subject": "微信答疑"
+     }
+    },
+    {
+     "ref": "ACT-202611-00035",
+     "values": {
+      "assignee_id": "@USR-DEMO-08",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 35）。",
+      "channel": "MEETING",
+      "next_follow_at": "2026-12-03T10:00:00+08:00",
+      "occurred_at": "2026-11-15T14:00:00+08:00",
+      "opportunity_id": "@OPP-202611-00001",
+      "subject": "会议纪要"
+     }
+    },
+    {
+     "ref": "ACT-202611-00036",
+     "values": {
+      "assignee_id": "@USR-DEMO-07",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 36）。",
+      "channel": "OTHER",
+      "next_follow_at": "2026-12-04T10:00:00+08:00",
+      "occurred_at": "2026-11-16T15:00:00+08:00",
+      "opportunity_id": "@OPP-202611-00006",
+      "subject": "方案讲解"
+     }
+    },
+    {
+     "ref": "ACT-202611-00037",
+     "values": {
+      "assignee_id": "@USR-DEMO-04",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 37）。",
+      "channel": "CALL",
+      "lead_id": "@LEAD-202611-00001",
+      "next_follow_at": null,
+      "occurred_at": "2026-11-17T10:00:00+08:00",
+      "subject": "电话沟通需求"
+     }
+    },
+    {
+     "ref": "ACT-202611-00038",
+     "values": {
+      "assignee_id": "@USR-DEMO-07",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 38）。",
+      "channel": "VISIT",
+      "lead_id": "@LEAD-202611-00006",
+      "next_follow_at": "2026-12-06T10:00:00+08:00",
+      "occurred_at": "2026-11-18T11:00:00+08:00",
+      "subject": "现场拜访"
+     }
+    },
+    {
+     "ref": "ACT-202611-00039",
+     "values": {
+      "account_id": "@CUS-202611-00003",
+      "assignee_id": "@USR-DEMO-08",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 39）。",
+      "channel": "EMAIL",
+      "next_follow_at": "2026-12-07T10:00:00+08:00",
+      "occurred_at": "2026-11-19T12:00:00+08:00",
+      "subject": "邮件发送资料"
+     }
+    },
+    {
+     "ref": "ACT-202611-00040",
+     "values": {
+      "account_id": "@CUS-202611-00008",
+      "assignee_id": "@USR-DEMO-07",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 40）。",
+      "channel": "WECHAT",
+      "next_follow_at": "2026-12-08T10:00:00+08:00",
+      "occurred_at": "2026-11-20T13:00:00+08:00",
+      "subject": "微信答疑"
+     }
+    },
+    {
+     "ref": "ACT-202611-00041",
+     "values": {
+      "account_id": "@CUS-202611-00013",
+      "assignee_id": "@USR-DEMO-04",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 41）。",
+      "channel": "MEETING",
+      "next_follow_at": null,
+      "occurred_at": "2026-11-21T14:00:00+08:00",
+      "subject": "会议纪要"
+     }
+    },
+    {
+     "ref": "ACT-202611-00042",
+     "values": {
+      "account_id": "@CUS-202611-00018",
+      "assignee_id": "@USR-DEMO-09",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 42）。",
+      "channel": "OTHER",
+      "next_follow_at": "2026-11-30T10:00:00+08:00",
+      "occurred_at": "2026-11-22T15:00:00+08:00",
+      "subject": "方案讲解"
+     }
+    },
+    {
+     "ref": "ACT-202611-00043",
+     "values": {
+      "assignee_id": "@USR-DEMO-06",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 43）。",
+      "channel": "CALL",
+      "next_follow_at": "2026-12-01T10:00:00+08:00",
+      "occurred_at": "2026-11-23T10:00:00+08:00",
+      "opportunity_id": "@OPP-202611-00003",
+      "subject": "电话沟通需求"
+     }
+    },
+    {
+     "ref": "ACT-202611-00044",
+     "values": {
+      "assignee_id": "@USR-DEMO-05",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 44）。",
+      "channel": "VISIT",
+      "next_follow_at": "2026-12-02T10:00:00+08:00",
+      "occurred_at": "2026-11-24T11:00:00+08:00",
+      "opportunity_id": "@OPP-202611-00008",
+      "subject": "现场拜访"
+     }
+    },
+    {
+     "ref": "ACT-202611-00045",
+     "values": {
+      "assignee_id": "@USR-DEMO-08",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 45）。",
+      "channel": "EMAIL",
+      "lead_id": "@LEAD-202611-00003",
+      "next_follow_at": null,
+      "occurred_at": "2026-11-25T12:00:00+08:00",
+      "subject": "邮件发送资料"
+     }
+    },
+    {
+     "ref": "ACT-202611-00046",
+     "values": {
+      "assignee_id": "@USR-DEMO-05",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 46）。",
+      "channel": "WECHAT",
+      "contact_id": "@CTC-202611-00008",
+      "next_follow_at": "2026-12-04T10:00:00+08:00",
+      "occurred_at": "2026-11-26T13:00:00+08:00",
+      "subject": "微信答疑"
+     }
+    },
+    {
+     "ref": "ACT-202611-00047",
+     "values": {
+      "account_id": "@CUS-202611-00005",
+      "assignee_id": "@USR-DEMO-06",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 47）。",
+      "channel": "MEETING",
+      "next_follow_at": "2026-12-05T10:00:00+08:00",
+      "occurred_at": "2026-11-27T14:00:00+08:00",
+      "subject": "会议纪要"
+     }
+    },
+    {
+     "ref": "ACT-202611-00048",
+     "values": {
+      "account_id": "@CUS-202611-00010",
+      "assignee_id": "@USR-DEMO-05",
+      "body": "与客户沟通了当前进展和下一步安排（虚构演示记录 48）。",
+      "channel": "OTHER",
+      "next_follow_at": "2026-12-06T10:00:00+08:00",
+      "occurred_at": "2026-11-28T15:00:00+08:00",
+      "subject": "方案讲解"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_collaborator",
+   "op": "create",
+   "records": [
+    {
+     "ref": "COL-01",
+     "values": {
+      "access_level": "WRITE",
+      "account_id": "@CUS-202611-00003",
+      "member_id": "@USR-DEMO-04"
+     }
+    },
+    {
+     "ref": "COL-02",
+     "values": {
+      "access_level": "READ",
+      "account_id": "@CUS-202611-00008",
+      "member_id": "@USR-DEMO-08"
+     }
+    },
+    {
+     "ref": "COL-03",
+     "values": {
+      "access_level": "WRITE",
+      "account_id": "@CUS-202611-00012",
+      "member_id": "@USR-DEMO-04"
+     }
+    },
+    {
+     "ref": "COL-04",
+     "values": {
+      "access_level": "READ",
+      "member_id": "@USR-DEMO-08",
+      "opportunity_id": "@OPP-202611-00021"
+     }
+    },
+    {
+     "ref": "COL-05",
+     "values": {
+      "access_level": "WRITE",
+      "member_id": "@USR-DEMO-06",
+      "opportunity_id": "@OPP-202611-00026"
+     }
+    },
+    {
+     "ref": "COL-06",
+     "values": {
+      "access_level": "READ",
+      "member_id": "@USR-DEMO-04",
+      "opportunity_id": "@OPP-202611-00031"
+     }
+    },
+    {
+     "ref": "COL-07",
+     "values": {
+      "access_level": "WRITE",
+      "contract_id": "@CON-202611-00001",
+      "member_id": "@USR-DEMO-04"
+     }
+    },
+    {
+     "ref": "COL-08",
+     "values": {
+      "access_level": "READ",
+      "contract_id": "@CON-202611-00005",
+      "member_id": "@USR-DEMO-06"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_service_case",
+   "op": "create",
+   "records": [
+    {
+     "ref": "CASE-202611-00001",
+     "values": {
+      "account_id": "@CUS-202611-00003",
+      "assignee_id": "@USR-DEMO-08",
+      "body": "客户反馈的问题描述（虚构演示 1）。",
+      "contact_id": "@CTC-202611-00005",
+      "priority": "HIGH",
+      "subject": "终端无法联网"
+     }
+    },
+    {
+     "ref": "CASE-202611-00002",
+     "values": {
+      "account_id": "@CUS-202611-00005",
+      "assignee_id": "@USR-DEMO-07",
+      "body": "客户反馈的问题描述（虚构演示 2）。",
+      "contact_id": "@CTC-202611-00009",
+      "priority": "MEDIUM",
+      "subject": "报表导出缓慢"
+     }
+    },
+    {
+     "ref": "CASE-202611-00003",
+     "values": {
+      "account_id": "@CUS-202611-00007",
+      "assignee_id": "@USR-DEMO-04",
+      "body": "客户反馈的问题描述（虚构演示 3）。",
+      "contact_id": "@CTC-202611-00013",
+      "priority": "LOW",
+      "subject": "账号权限申请"
+     }
+    },
+    {
+     "ref": "CASE-202611-00004",
+     "values": {
+      "account_id": "@CUS-202611-00009",
+      "assignee_id": "@USR-DEMO-09",
+      "body": "客户反馈的问题描述（虚构演示 4）。",
+      "contact_id": "@CTC-202611-00017",
+      "priority": "HIGH",
+      "subject": "接口对接咨询"
+     }
+    },
+    {
+     "ref": "CASE-202611-00005",
+     "values": {
+      "account_id": "@CUS-202611-00011",
+      "assignee_id": "@USR-DEMO-06",
+      "body": "客户反馈的问题描述（虚构演示 5）。",
+      "contact_id": "@CTC-202611-00021",
+      "priority": "MEDIUM",
+      "subject": "打印模板调整"
+     }
+    },
+    {
+     "ref": "CASE-202611-00006",
+     "values": {
+      "account_id": "@CUS-202611-00013",
+      "assignee_id": "@USR-DEMO-05",
+      "body": "客户反馈的问题描述（虚构演示 6）。",
+      "contact_id": "@CTC-202611-00025",
+      "priority": "LOW",
+      "subject": "升级前备份咨询"
+     }
+    },
+    {
+     "ref": "CASE-202611-00007",
+     "values": {
+      "account_id": "@CUS-202611-00015",
+      "assignee_id": "@USR-DEMO-08",
+      "body": "客户反馈的问题描述（虚构演示 7）。",
+      "contact_id": "@CTC-202611-00029",
+      "priority": "HIGH",
+      "subject": "设备更换"
+     }
+    },
+    {
+     "ref": "CASE-202611-00008",
+     "values": {
+      "account_id": "@CUS-202611-00017",
+      "assignee_id": "@USR-DEMO-07",
+      "body": "客户反馈的问题描述（虚构演示 8）。",
+      "contact_id": "@CTC-202611-00033",
+      "priority": "MEDIUM",
+      "subject": "数据导入失败"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_service_case",
+   "op": "transition",
+   "records": [
+    {
+     "ref": "CASE-202611-00003",
+     "values": {
+      "code": "accept"
+     }
+    },
+    {
+     "ref": "CASE-202611-00004",
+     "values": {
+      "code": "accept"
+     }
+    },
+    {
+     "ref": "CASE-202611-00005",
+     "values": {
+      "code": "accept"
+     }
+    },
+    {
+     "ref": "CASE-202611-00006",
+     "values": {
+      "code": "accept"
+     }
+    },
+    {
+     "ref": "CASE-202611-00007",
+     "values": {
+      "code": "accept"
+     }
+    },
+    {
+     "ref": "CASE-202611-00008",
+     "values": {
+      "code": "accept"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_service_case",
+   "op": "patch",
+   "records": [
+    {
+     "ref": "CASE-202611-00005",
+     "values": {
+      "solution": "已按方案处理并经客户确认（演示）"
+     }
+    },
+    {
+     "ref": "CASE-202611-00006",
+     "values": {
+      "solution": "已按方案处理并经客户确认（演示）"
+     }
+    },
+    {
+     "ref": "CASE-202611-00007",
+     "values": {
+      "solution": "已按方案处理并经客户确认（演示）"
+     }
+    },
+    {
+     "ref": "CASE-202611-00008",
+     "values": {
+      "solution": "已按方案处理并经客户确认（演示）"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_service_case",
+   "op": "transition",
+   "records": [
+    {
+     "ref": "CASE-202611-00005",
+     "values": {
+      "code": "resolve"
+     }
+    },
+    {
+     "ref": "CASE-202611-00006",
+     "values": {
+      "code": "resolve"
+     }
+    },
+    {
+     "ref": "CASE-202611-00007",
+     "values": {
+      "code": "resolve"
+     }
+    },
+    {
+     "ref": "CASE-202611-00008",
+     "values": {
+      "code": "resolve"
+     }
+    }
+   ]
+  },
+  {
+   "table": "crm_service_case",
+   "op": "transition",
+   "records": [
+    {
+     "ref": "CASE-202611-00007",
+     "values": {
+      "code": "close"
+     }
+    },
+    {
+     "ref": "CASE-202611-00008",
+     "values": {
+      "code": "close"
+     }
+    }
+   ]
+  }
+ ]
+}

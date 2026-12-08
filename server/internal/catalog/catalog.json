@@ -1,0 +1,642 @@
+{
+  "entries": [
+    {
+      "id": 10009,
+      "table": "sys_syscommand",
+      "label": "系统命令",
+      "sourceMask": "Q",
+      "effectiveMask": "Q",
+      "directoryId": 1175,
+      "storage": "sys_directory",
+      "logicalFilter": "sys_syscommand.SYS_TABLE_ID is null",
+      "status": "catalog-read-only",
+      "fieldCount": 5,
+      "conditions": [],
+      "callbacks": [
+        {
+          "event": "AC",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        },
+        {
+          "event": "BM",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        },
+        {
+          "event": "AM",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        },
+        {
+          "event": "BD",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        }
+      ],
+      "sourceTable": {
+        "PROPS": "",
+        "CUSTOMIZENO": "BURGEON",
+        "SYS_OBJUICONF_ID": "8"
+      },
+      "logicalSHA256": "70e8469f74f2e066628653db2b3e8f14967f3d169de47bb189242684cf7fa450",
+      "drivenSHA256": "46deb152198e0b7b55fee163208d9932716b7e9f3055dbc17775abd315f250e2"
+    },
+    {
+      "id": 10054,
+      "table": "sys_directory",
+      "label": "目录",
+      "sourceMask": "AMDQ",
+      "effectiveMask": "Q",
+      "directoryId": 1175,
+      "storage": "sys_directory",
+      "logicalFilter": "",
+      "status": "catalog-read-only",
+      "fieldCount": 12,
+      "conditions": [
+        "名称",
+        "描述",
+        "类别",
+        "位置",
+        "对应表",
+        "可用"
+      ],
+      "callbacks": [
+        {
+          "event": "AC",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        },
+        {
+          "event": "BM",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        },
+        {
+          "event": "AM",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        },
+        {
+          "event": "BD",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        }
+      ],
+      "sourceTable": {
+        "PROPS": "",
+        "CUSTOMIZENO": "BURGEON",
+        "SYS_OBJUICONF_ID": ""
+      },
+      "logicalSHA256": "c003acfd34dd13d42a83edd10342eaedc4c59c0c512cde323b8ec0f6b92e3db7",
+      "drivenSHA256": "1133e7a0ba7dc2d49fd174ccc3985786cf1b830099a4d0cf1fc2e553309dc761"
+    },
+    {
+      "id": 15310,
+      "table": "sys_action",
+      "label": "动作定义",
+      "sourceMask": "AMDQ",
+      "effectiveMask": "Q",
+      "directoryId": 4411,
+      "storage": "sys_action",
+      "logicalFilter": "",
+      "status": "catalog-read-only",
+      "fieldCount": 26,
+      "conditions": [
+        "名称",
+        "描述",
+        "显示样式",
+        "表",
+        "子系统(树)",
+        "表类别(树)",
+        "显示条件",
+        "动作类型",
+        "可用"
+      ],
+      "callbacks": [
+        {
+          "event": "AC",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        },
+        {
+          "event": "BM",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        },
+        {
+          "event": "AM",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        },
+        {
+          "event": "BD",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        }
+      ],
+      "sourceTable": {
+        "PROPS": "",
+        "CUSTOMIZENO": "BURGEON",
+        "SYS_OBJUICONF_ID": ""
+      },
+      "logicalSHA256": "2f46e253426038bd0f5216fc36f00e986a5e88419bef5f14fa6fc5f9ed2a08f1",
+      "drivenSHA256": "3b4ab07cf3823eb9f1779ce9b8c7cf84060eb9dba786331e92c426d91b0b90e7"
+    },
+    {
+      "id": 10014,
+      "table": "sys_user_attr",
+      "label": "用户环境变量",
+      "sourceMask": "AMDQ",
+      "effectiveMask": "Q",
+      "directoryId": 1180,
+      "storage": "sys_user_attr",
+      "logicalFilter": "",
+      "status": "catalog-read-only",
+      "fieldCount": 11,
+      "conditions": [
+        "变量名称",
+        "变量值来源",
+        "描述",
+        "可用"
+      ],
+      "callbacks": [
+        {
+          "event": "AC",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        },
+        {
+          "event": "BM",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        },
+        {
+          "event": "AM",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        },
+        {
+          "event": "BD",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        }
+      ],
+      "sourceTable": {
+        "PROPS": "",
+        "CUSTOMIZENO": "BURGEON",
+        "SYS_OBJUICONF_ID": "8"
+      },
+      "logicalSHA256": "01841e06d30b57f6c364680edde5a9ec86cef0b5e1b4baf205a8a3b357996ec4",
+      "drivenSHA256": "8a1b607800b1891f55f0ebfea5ae77f782b84fb578c39c713b571d3057afc173"
+    },
+    {
+      "id": 12729,
+      "table": "sys_param",
+      "label": "系统参数",
+      "sourceMask": "AMQ",
+      "effectiveMask": "Q",
+      "directoryId": 2072,
+      "storage": "sys_param",
+      "logicalFilter": "",
+      "status": "catalog-read-only",
+      "fieldCount": 22,
+      "conditions": [
+        "名称",
+        "描述",
+        "值类型",
+        "参数类别",
+        "值列表",
+        "默认值",
+        "当前值",
+        "是否显示",
+        "是否检查",
+        "可用"
+      ],
+      "callbacks": [
+        {
+          "event": "AC",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        },
+        {
+          "event": "BM",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        },
+        {
+          "event": "AM",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        },
+        {
+          "event": "BD",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        }
+      ],
+      "sourceTable": {
+        "PROPS": "{\"orderby\":[{\"column\":\"ORDER_NO\", \"asc\":true}]}",
+        "CUSTOMIZENO": "BURGEON",
+        "SYS_OBJUICONF_ID": "8"
+      },
+      "logicalSHA256": "cb24572d2c9b880bf1f3c7d869cc71d5201339c4ee09180641c7798ac6416ef5",
+      "drivenSHA256": "952b60b5f81892cebbaedc608b02ef8230ae81defb50317d36c47c6eb414e5fc"
+    },
+    {
+      "id": 10008,
+      "table": "sys_sequence",
+      "label": "序号生成器",
+      "sourceMask": "AMDQ",
+      "effectiveMask": "Q",
+      "directoryId": 1174,
+      "storage": "sys_sequence",
+      "logicalFilter": "",
+      "status": "catalog-read-only",
+      "fieldCount": 19,
+      "conditions": [
+        "名称",
+        "描述",
+        "格式",
+        "循环方式",
+        "可用"
+      ],
+      "callbacks": [
+        {
+          "event": "AC",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        },
+        {
+          "event": "BM",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        },
+        {
+          "event": "AM",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        },
+        {
+          "event": "BD",
+          "enabled": "Y",
+          "configured": "AD_SEQUENCE_BD",
+          "source": "本逻辑表",
+          "effective": "AD_SEQUENCE_BD / 1",
+          "status": "VALID"
+        }
+      ],
+      "sourceTable": {
+        "PROPS": "",
+        "CUSTOMIZENO": "BURGEON",
+        "SYS_OBJUICONF_ID": "8"
+      },
+      "logicalSHA256": "ac886828ca3e68f0914de1049bc524d68c2625b9e466e162abc46e765a51ad21",
+      "drivenSHA256": "6164dc6407cb00faaee850bb7ba961aa33317f7093ea263eeda396881abf9f31"
+    },
+    {
+      "id": 20569,
+      "table": "sys_accordion",
+      "label": "折叠菜单分类",
+      "sourceMask": "AMDQ",
+      "effectiveMask": "Q",
+      "directoryId": 7267,
+      "storage": "sys_accordion",
+      "logicalFilter": "",
+      "status": "catalog-read-only",
+      "fieldCount": 12,
+      "conditions": [
+        "所属表类别",
+        "序号",
+        "菜单名称",
+        "可用"
+      ],
+      "callbacks": [
+        {
+          "event": "AC",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        },
+        {
+          "event": "BM",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        },
+        {
+          "event": "AM",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        },
+        {
+          "event": "BD",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        }
+      ],
+      "sourceTable": {
+        "PROPS": "",
+        "CUSTOMIZENO": "BURGEON",
+        "SYS_OBJUICONF_ID": ""
+      },
+      "logicalSHA256": "a5926ba68868efc21c5ba4f00c6ca928de2ed015fdbb9ec7d8e33cdfe6ed8d87",
+      "drivenSHA256": "2838565c106ba09540d7a522037b8511b233001249a0f3247b88b484cd73eff8"
+    },
+    {
+      "id": 10085,
+      "table": "sys_users",
+      "label": "用户",
+      "sourceMask": "AMQV",
+      "effectiveMask": "Q",
+      "directoryId": 1240,
+      "storage": "xhsky_user",
+      "logicalFilter": "",
+      "status": "catalog-read-only",
+      "fieldCount": 67,
+      "conditions": [
+        "名称",
+        "邮件",
+        "所属店仓",
+        "可用"
+      ],
+      "callbacks": [
+        {
+          "event": "AC",
+          "enabled": "Y",
+          "configured": "USERS_AC",
+          "source": "本逻辑表",
+          "effective": "USERS_AC / 1",
+          "status": "INVALID"
+        },
+        {
+          "event": "BM",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        },
+        {
+          "event": "AM",
+          "enabled": "Y",
+          "configured": "USERS_AM",
+          "source": "本逻辑表",
+          "effective": "USERS_AM / 1",
+          "status": "INVALID"
+        },
+        {
+          "event": "BD",
+          "enabled": "Y",
+          "configured": "USERS_BD",
+          "source": "本逻辑表",
+          "effective": "USERS_BD / 1",
+          "status": "VALID"
+        }
+      ],
+      "sourceTable": {
+        "PROPS": "{\"isFold\":\"Y\"}",
+        "CUSTOMIZENO": "BURGEON",
+        "SYS_OBJUICONF_ID": "6"
+      },
+      "logicalSHA256": "ab0e550c7f735949a6943e55498d43b2849d8cb7aa2d59d6213d7e43f4735d78",
+      "drivenSHA256": "858c57091ffacd393f2a5fc1ede9c33e06c1a32fbf686417de78b730641aea98"
+    },
+    {
+      "id": 10057,
+      "table": "sys_groups",
+      "label": "用户权限",
+      "sourceMask": "AMDQ",
+      "effectiveMask": "Q",
+      "directoryId": 1213,
+      "storage": "xhsky_group",
+      "logicalFilter": "",
+      "status": "catalog-read-only",
+      "fieldCount": 7,
+      "conditions": [
+        "名称",
+        "描述"
+      ],
+      "callbacks": [
+        {
+          "event": "AC",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        },
+        {
+          "event": "BM",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        },
+        {
+          "event": "AM",
+          "enabled": "Y",
+          "configured": "GROUPS_AM",
+          "source": "本逻辑表",
+          "effective": "GROUPS_AM / 1",
+          "status": "VALID"
+        },
+        {
+          "event": "BD",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        }
+      ],
+      "sourceTable": {
+        "PROPS": "",
+        "CUSTOMIZENO": "BURGEON",
+        "SYS_OBJUICONF_ID": ""
+      },
+      "logicalSHA256": "5704aa4b3f51af2a2566fbabd3204b37577413c508ba4277c0abf550b170f88f",
+      "drivenSHA256": "78ca080462b73b6a81056e2221a229a0277483135cb911f39b99792ed18d9683"
+    },
+    {
+      "id": 18002,
+      "table": "sys_columnsgrade",
+      "label": "字段访问级别设置",
+      "sourceMask": "AMQ",
+      "effectiveMask": "Q",
+      "directoryId": 6250,
+      "storage": "sys_columnsgrade",
+      "logicalFilter": "",
+      "status": "catalog-read-only",
+      "fieldCount": 12,
+      "conditions": [
+        "表",
+        "字段",
+        "字段访问级别"
+      ],
+      "callbacks": [
+        {
+          "event": "AC",
+          "enabled": "Y",
+          "configured": "AD_COLUMNSGRADE_AC",
+          "source": "本逻辑表",
+          "effective": "AD_COLUMNSGRADE_AC / 1",
+          "status": "VALID"
+        },
+        {
+          "event": "BM",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        },
+        {
+          "event": "AM",
+          "enabled": "Y",
+          "configured": "AD_COLUMNSGRADE_AC",
+          "source": "本逻辑表",
+          "effective": "AD_COLUMNSGRADE_AC / 1",
+          "status": "VALID"
+        },
+        {
+          "event": "BD",
+          "enabled": "N",
+          "configured": "",
+          "source": "无配置回调",
+          "effective": "",
+          "status": "不适用"
+        }
+      ],
+      "sourceTable": {
+        "PROPS": "",
+        "CUSTOMIZENO": "BURGEON",
+        "SYS_OBJUICONF_ID": ""
+      },
+      "logicalSHA256": "0378e045beb09ad823b380777b673224b267d7ab59f04ced34c2b3c4dafd95d0",
+      "drivenSHA256": "ae6c60a214866132403ff1df021e17f677df89e2ddbec084a9fa181009eb3008"
+    }
+  ],
+  "commands": [
+    {
+      "id": 85,
+      "name": "RELOAD_SCHEMA",
+      "label": "重新装载系统结构",
+      "legacyURL": "/control/command?command=ReloadSchema",
+      "status": "not-adapted"
+    },
+    {
+      "id": 87,
+      "name": "LOGINUSER_LIST",
+      "label": "登录用户信息",
+      "legacyURL": "/html/nds/security/loginusers.jsp",
+      "status": "not-adapted"
+    },
+    {
+      "id": 1600,
+      "name": "WIKI",
+      "label": "可修改的帮助系统",
+      "legacyURL": "/help",
+      "status": "not-adapted"
+    },
+    {
+      "id": 2118,
+      "name": "EXPORT_SCHEMA",
+      "label": "导出数据结构",
+      "legacyURL": "/html/nds/schema/export.jsp",
+      "status": "not-adapted"
+    }
+  ],
+  "optionMap": {
+    "692": 110100,
+    "693": 110101,
+    "694": 110102,
+    "469": 110103,
+    "177": 110104,
+    "285": 110105,
+    "203": 110106,
+    "204": 110107,
+    "321": 110108
+  },
+  "evidence": "B01/RB1; O=query labels; S=field rules/callbacks; N=read-only release gate"
+}

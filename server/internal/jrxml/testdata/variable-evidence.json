@@ -1,0 +1,15 @@
+{
+  "attributes": {
+    "name": "sum1",
+    "class": "java.math.BigDecimal",
+    "resetType": "Report",
+    "calculation": "Sum"
+  },
+  "expressions": [
+    {
+      "type": "variableExpression",
+      "text": "$F{QTY}"
+    }
+  ],
+  "source": "Bos_Portal_Web_V2.0/trunk/act.nea/jreport/B_V_CUSPO_item.jrxml"
+}

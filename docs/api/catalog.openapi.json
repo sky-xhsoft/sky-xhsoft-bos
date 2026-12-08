@@ -1,0 +1,1630 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "B 第三批权限、引用、布局与系统命令契约",
+    "version": "B-round3-2026-11-07"
+  },
+  "paths": {
+    "/api/b/catalog/{table}": {
+      "get": {
+        "summary": "元数据来源与运行描述器",
+        "security": [
+          {
+            "xhskySession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；已提交事务"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "无权"
+          },
+          "404": {
+            "description": "资源不存在"
+          },
+          "409": {
+            "description": "版本或请求键冲突"
+          },
+          "422": {
+            "description": "校验失败或未适配"
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/b/versions": {
+      "get": {
+        "summary": "读取versions",
+        "security": [
+          {
+            "xhskySession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；已提交事务"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "无权"
+          },
+          "404": {
+            "description": "资源不存在"
+          },
+          "409": {
+            "description": "版本或请求键冲突"
+          },
+          "422": {
+            "description": "校验失败或未适配"
+          }
+        }
+      }
+    },
+    "/api/b/capabilities": {
+      "get": {
+        "summary": "读取capabilities",
+        "security": [
+          {
+            "xhskySession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；已提交事务"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "无权"
+          },
+          "404": {
+            "description": "资源不存在"
+          },
+          "409": {
+            "description": "版本或请求键冲突"
+          },
+          "422": {
+            "description": "校验失败或未适配"
+          }
+        }
+      }
+    },
+    "/api/b/context": {
+      "get": {
+        "summary": "读取context",
+        "security": [
+          {
+            "xhskySession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；已提交事务"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "无权"
+          },
+          "404": {
+            "description": "资源不存在"
+          },
+          "409": {
+            "description": "版本或请求键冲突"
+          },
+          "422": {
+            "description": "校验失败或未适配"
+          }
+        }
+      }
+    },
+    "/api/b/permissions/{table}": {
+      "get": {
+        "summary": "当前主体操作与对象能力；query: operation, id",
+        "security": [
+          {
+            "xhskySession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；已提交事务"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "无权"
+          },
+          "404": {
+            "description": "资源不存在"
+          },
+          "409": {
+            "description": "版本或请求键冲突"
+          },
+          "422": {
+            "description": "校验失败或未适配"
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "operation",
+            "in": "query",
+            "schema": { "enum": ["query", "modify", "assign", "claim", "delegate", "create", "delete", "void", "submit", "unsubmit", "batchSubmit", "export"], "default": "query" }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "description": "按当前关系检查指定对象；省略时仅表示该操作有目录授权。",
+            "schema": { "type": "integer", "format": "int64" }
+          }
+        ]
+      }
+    },
+    "/api/b/groups/{id}/permissions": {
+      "get": {
+        "summary": "读取子系统目录权限矩阵",
+        "security": [
+          {
+            "xhskySession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；已提交事务"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "无权"
+          },
+          "404": {
+            "description": "资源不存在"
+          },
+          "409": {
+            "description": "版本或请求键冲突"
+          },
+          "422": {
+            "description": "校验失败或未适配"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "put": {
+        "summary": "版本化提交明确目录；省略范围时保留原范围",
+        "security": [
+          {
+            "xhskySession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；已提交事务"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "无权"
+          },
+          "404": {
+            "description": "资源不存在"
+          },
+          "409": {
+            "description": "版本或请求键冲突"
+          },
+          "422": {
+            "description": "校验失败或未适配"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-XHSKY-CSRF",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "changes": {
+                    "type": "array",
+                    "maxItems": 500,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "directory_id": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "permission": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 31
+                        },
+                        "scope": {
+                          "$ref": "#/components/schemas/Scope"
+                        },
+                        "fkfilters": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Scope"
+                          }
+                        },
+                        "relation_policy": {
+                          "$ref": "#/components/schemas/RelationPolicy"
+                        },
+                        "filterdesc": {
+                          "type": "string"
+                        }
+                      },
+                      "required": ["directory_id", "permission"],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": ["version", "changes"],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/b/{table}/{id}/memberships": {
+      "get": {
+        "summary": "用户所属组 / 组成员；table=users|groups",
+        "security": [
+          {
+            "xhskySession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；已提交事务"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "无权"
+          },
+          "404": {
+            "description": "资源不存在"
+          },
+          "409": {
+            "description": "版本或请求键冲突"
+          },
+          "422": {
+            "description": "校验失败或未适配"
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/b/memberships": {
+      "put": {
+        "summary": "增删同一成员关系并同步用户等级",
+        "security": [
+          {
+            "xhskySession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；已提交事务"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "无权"
+          },
+          "404": {
+            "description": "资源不存在"
+          },
+          "409": {
+            "description": "版本或请求键冲突"
+          },
+          "422": {
+            "description": "校验失败或未适配"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-XHSKY-CSRF",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "user_id": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "group_id": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "add": {
+                    "type": "boolean"
+                  }
+                },
+                "required": ["user_id", "group_id", "add"],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/b/groups/{id}/grade": {
+      "put": {
+        "summary": "管理员维护组等级",
+        "security": [
+          {
+            "xhskySession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；已提交事务"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "无权"
+          },
+          "404": {
+            "description": "资源不存在"
+          },
+          "409": {
+            "description": "版本或请求键冲突"
+          },
+          "422": {
+            "description": "校验失败或未适配"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-XHSKY-CSRF",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "grade": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 999
+                  }
+                },
+                "required": ["grade"],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/b/users/{id}/password": {
+      "post": {
+        "summary": "本人改密或管理员重置；撤销旧会话",
+        "security": [
+          {
+            "xhskySession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；已提交事务"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "无权"
+          },
+          "404": {
+            "description": "资源不存在"
+          },
+          "409": {
+            "description": "版本或请求键冲突"
+          },
+          "422": {
+            "description": "校验失败或未适配"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-XHSKY-CSRF",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "current_password": {
+                    "type": "string",
+                    "writeOnly": true
+                  },
+                  "password": {
+                    "type": "string",
+                    "writeOnly": true,
+                    "minLength": 12,
+                    "maxLength": 72
+                  },
+                  "confirm": {
+                    "type": "string",
+                    "writeOnly": true
+                  }
+                },
+                "required": ["password", "confirm"],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/b/{table}/{id}/active": {
+      "put": {
+        "summary": "作废或恢复用户/组；table=users|groups",
+        "security": [
+          {
+            "xhskySession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；已提交事务"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "无权"
+          },
+          "404": {
+            "description": "资源不存在"
+          },
+          "409": {
+            "description": "版本或请求键冲突"
+          },
+          "422": {
+            "description": "校验失败或未适配"
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-XHSKY-CSRF",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "active": {
+                    "type": "boolean"
+                  }
+                },
+                "required": ["active"],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/b/ui-worker.js": {
+      "get": {
+        "summary": "受管界面脚本沙箱",
+        "description": "I3：受管界面（actiontype=ui）脚本运行所用的专用 Web Worker 源码。响应带独立 Content-Security-Policy（connect-src/worker-src 'none'），Worker 载入脚本后移除网络、消息与字符串编译能力，脚本只能通过 postMessage 调用 ui 接口。",
+        "security": [
+          {
+            "xhskySession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "text/javascript",
+            "content": {
+              "text/javascript": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "会话失效"
+          }
+        }
+      }
+    },
+    "/api/b/actions/{table}": {
+      "get": {
+        "summary": "返回已授权动作，包括绑定到按钮字段的动作",
+        "security": [
+          {
+            "xhskySession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；已提交事务",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["icon", "read_only"],
+                    "properties": {
+                      "read_only": {
+                        "type": "boolean",
+                        "description": "当前记录处于只读状态时是否允许启动该动作，执行时仍复核授权"
+                      },
+                      "icon": {
+                        "type": "string",
+                        "description": "AD_ACTION.ICONURL；仅 http/https 或单斜线开头的相对路径；未配置或非法值为空串"
+                      },
+                      "script": {
+                        "type": "string",
+                        "description": "仅 type=ui：受管界面的 JS 脚本（SYS_ACTION.SCRIPTS），在浏览器 Worker 沙箱中执行"
+                      },
+                      "ui_effect": {
+                        "type": "string",
+                        "description": "派生：ui 脚本中 ui.effect 引用的已登记效果键；或配置处理器结果所用的效果（如 go:f.certificate 的 certificate.view）"
+                      },
+                      "draft_preview": {
+                        "type": "boolean",
+                        "description": "ui 对象按钮引用的效果可在未保存的草稿上打开"
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "无权"
+          },
+          "404": {
+            "description": "资源不存在"
+          },
+          "409": {
+            "description": "版本或请求键冲突"
+          },
+          "422": {
+            "description": "校验失败或未适配"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "description": "已保存记录 ID，用于对象过滤和按钮可用性检查",
+            "schema": { "type": "integer", "minimum": 1 }
+          },
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/b/actions/{table}/{id}/execute": {
+      "post": {
+        "summary": "整批对象鉴权、处理器与幂等执行",
+        "security": [
+          {
+            "xhskySession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。受管界面动作（type=ui）返回 code=10、script（当前已发布的 JS 脚本，浏览器在 /api/b/ui-worker.js 沙箱中执行）、ui_effects（脚本可打开、已鉴权的效果键）、ui（仅一个效果时为其键）与 target（已授权的单条记录 ID 字符串；草稿预览为空）。界面中的实际操作沿用各服务提交接口。"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "无权"
+          },
+          "404": {
+            "description": "资源不存在"
+          },
+          "409": {
+            "description": "版本或请求键冲突"
+          },
+          "422": {
+            "description": "校验失败或未适配"
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-XHSKY-CSRF",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ids": {
+                    "type": "array",
+                    "maxItems": 100,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "integer",
+                      "format": "int64"
+                    }
+                  },
+                  "request_key": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 128
+                  },
+                  "confirmed": {
+                    "type": "boolean"
+                  },
+                  "parameters": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": ["request_key"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "description": "managed 执行已发布的 scripts（JS），在同一事务逐行复核、执行、写审计及回执。单对象结果导航返回 code=7 和 table/id，其余成功返回 code=1。其他类型执行 AD_ACTION。已注册 Go 处理器（go:名称）优先；否则按 ACTIONTYPE 执行（R1，原 nds.web.action）：url 返回 code=5、target=替换 $OBJECTID$/$MAINTABLE$ 后的 http/https 链接、ui=URLTARGET；adproc 按名称找到 AD_PROCESS，返回 code=6、target=任务程序 id（前端打开创建任务实例）；sp 调用数据库函数 名称(用户ID bigint, 查询 jsonb{table,ids,id}) → (code int, message text)，code=0 返回 code=1 与消息并刷新，否则 422；js/bsh/py/shell 不执行（列表中 enabled=false，reason 说明安全原因）。其他效果码：0 无、1 刷新、2 权限变化、3 导航到表、4 提示、99 关闭。"
+      }
+    },
+    "/api/b/parameters/{name}": {
+      "get": {
+        "summary": "读取有权的系统参数；query: fallback",
+        "security": [
+          {
+            "xhskySession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；已提交事务"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "无权"
+          },
+          "404": {
+            "description": "资源不存在"
+          },
+          "409": {
+            "description": "版本或请求键冲突"
+          },
+          "422": {
+            "description": "校验失败或未适配"
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/b/sequences/{id}/preview": {
+      "get": {
+        "summary": "预览下一序号，不耗号",
+        "security": [
+          {
+            "xhskySession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；已提交事务"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "无权"
+          },
+          "404": {
+            "description": "资源不存在"
+          },
+          "409": {
+            "description": "版本或请求键冲突"
+          },
+          "422": {
+            "description": "校验失败或未适配"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/b/sequences/{id}/next": {
+      "post": {
+        "summary": "独立事务、幂等取号",
+        "security": [
+          {
+            "xhskySession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；已提交事务"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "无权"
+          },
+          "404": {
+            "description": "资源不存在"
+          },
+          "409": {
+            "description": "版本或请求键冲突"
+          },
+          "422": {
+            "description": "校验失败或未适配"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-XHSKY-CSRF",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "request_key": {
+                    "type": "string",
+                    "minLength": 8,
+                    "maxLength": 128
+                  }
+                },
+                "required": ["request_key"],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/b/publish": {
+      "post": {
+        "summary": "发布版本并刷新跨会话能力",
+        "security": [
+          {
+            "xhskySession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；已提交事务"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "无权"
+          },
+          "404": {
+            "description": "资源不存在"
+          },
+          "409": {
+            "description": "版本或请求键冲突"
+          },
+          "422": {
+            "description": "校验失败或未适配"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-XHSKY-CSRF",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/b/navigation": {
+      "get": {
+        "summary": "读取可见子系统、折叠菜单分类及可用的工作首页；模块可带 sidebar_style、home_target 和 home_menu",
+        "security": [
+          {
+            "xhskySession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "当前用户可见的导航数据",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "home": {
+                      "type": "object",
+                      "description": "portal.home_target 解析为当前用户可访问的已发布门户时返回",
+                      "properties": {
+                        "kind": { "const": "page" },
+                        "table": { "type": "string" },
+                        "page_key": { "type": "string" },
+                        "props": { "type": "object" },
+                        "portal": { "type": "string" }
+                      }
+                    },
+                    "modules": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "description": "按子系统 URL 解析 home_target；也可以选择标记为 menu_home 的可见菜单。home_menu 表示回退菜单的表键",
+                        "additionalProperties": true
+                      }
+                    },
+                    "accordions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true
+                      }
+                    },
+                    "subsystems": {
+                      "type": "array",
+                      "description": "可见且启用的子系统，module 等于子系统 id。子系统图标在对应顶栏标签中展示",
+                      "items": {
+                        "type": "object",
+                        "required": ["id", "name", "module", "icon"],
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "format": "int64"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "module": {
+                            "type": "integer",
+                            "format": "int64"
+                          },
+                          "icon": {
+                            "type": "string",
+                            "description": "AD_SUBSYSTEM.ICONURL；仅 http/https 或单斜线开头的相对路径；未配置或非法值为空串"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "无权"
+          },
+          "404": {
+            "description": "资源不存在"
+          },
+          "409": {
+            "description": "版本或请求键冲突"
+          },
+          "422": {
+            "description": "校验失败或未适配"
+          }
+        }
+      }
+    },
+    "/api/b/layouts/{table}": {
+      "get": {
+        "summary": "读取表级默认视图与列表显示配置绑定",
+        "security": [
+          {
+            "xhskySession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；已提交事务"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "无权"
+          },
+          "404": {
+            "description": "资源不存在"
+          },
+          "409": {
+            "description": "版本或请求键冲突"
+          },
+          "422": {
+            "description": "校验失败或未适配"
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "put": {
+        "summary": "带revision发布布局绑定；metadata.publish与表记录M",
+        "security": [
+          {
+            "xhskySession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；已提交事务"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "无权"
+          },
+          "404": {
+            "description": "资源不存在"
+          },
+          "409": {
+            "description": "版本或请求键冲突"
+          },
+          "422": {
+            "description": "校验失败或未适配"
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "default_layout": {
+                    "type": "integer",
+                    "format": "int64",
+                    "minimum": 0
+                  },
+                  "list_ui_id": {
+                    "type": "integer",
+                    "format": "int64",
+                    "minimum": 0
+                  },
+                  "revision": {
+                    "type": "integer",
+                    "format": "int64",
+                    "minimum": 0
+                  }
+                },
+                "required": ["default_layout", "list_ui_id", "revision"]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/b/commands/{command}": {
+      "get": {
+        "summary": "读取发布状态或下载已发布的结构快照",
+        "security": [
+          {
+            "xhskySession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "RELOAD_SCHEMA 返回当前版本、待发布变更及历史。EXPORT_SCHEMA 返回 xhsky-published-layout-v1 JSON 附件，包含有权读取的表、字段描述和系统布局。"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "无权"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "parameters": [
+          {
+            "name": "command",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["EXPORT_SCHEMA", "RELOAD_SCHEMA"]
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "执行系统命令",
+        "security": [
+          {
+            "xhskySession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "RELOAD_SCHEMA 校验并发布草稿，LOGINUSER_LIST 查询或撤销会话，WIKI 返回帮助主题，EXPORT_SCHEMA 返回发布快照。"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "无权"
+          },
+          "404": {
+            "description": "资源不存在"
+          },
+          "409": {
+            "description": "版本或请求键冲突"
+          },
+          "422": {
+            "description": "校验失败；旧发布版不变，返回 {error,errors:[{table,field?,reason}]}，逐条列出结构问题。"
+          }
+        },
+        "parameters": [
+          {
+            "name": "command",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["EXPORT_SCHEMA", "RELOAD_SCHEMA", "LOGINUSER_LIST", "WIKI"]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "confirmed": { "type": "boolean" },
+                  "user_id": { "type": "integer", "format": "int64", "minimum": 1 },
+                  "query": { "type": "string" },
+                  "page": { "type": "integer", "minimum": 1 }
+                },
+                "description": "重新装载提交 confirmed=true。会话查询可传 query、page，撤销提交 user_id 和 confirmed=true。帮助与导出可提交空对象。"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/b/commands/{command}/audit": {
+      "get": {
+        "summary": "读取当前租户最近 20 条命令执行记录",
+        "security": [{ "xhskySession": [] }],
+        "parameters": [
+          {
+            "name": "command",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["EXPORT_SCHEMA", "RELOAD_SCHEMA", "LOGINUSER_LIST", "WIKI"]
+            }
+          }
+        ],
+        "responses": {
+          "200": { "description": "执行记录数组，包含 at、actor、status 和 parameters" },
+          "401": { "description": "会话失效" },
+          "403": { "description": "无权" },
+          "404": { "description": "命令不存在" }
+        }
+      }
+    },
+    "/api/references/{table}": {
+      "get": {
+        "summary": "引用AK/DK候选；来源字段动态过滤与通用列表、写入校验一致",
+        "security": [
+          {
+            "xhskySession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；已提交事务",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ReferenceChoice"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "无权"
+          },
+          "404": {
+            "description": "资源不存在"
+          },
+          "409": {
+            "description": "版本或请求键冲突"
+          },
+          "422": {
+            "description": "校验失败或未适配"
+          }
+        },
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ak",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "source_table",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "source_field",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "record",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "record是URL编码的依赖字段JSON，不是SQL。ak精确匹配AK；id精确查ID。来源参数成对使用。通用/data列表也可接受source_table/source_field/record作为引用弹窗附加约束。"
+      }
+    },
+    "/api/b/{table}/{id}/membership-choices": {
+      "get": {
+        "summary": "成员维护的草稿候选；要求已发布管理员能力及来源对象修改权限，候选受已发布字段与行权限过滤",
+        "security": [
+          {
+            "xhskySession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["users", "groups"]
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "引用候选数组（id、label、ak），最多1000项"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "无管理员能力或来源对象修改权限"
+          },
+          "404": {
+            "description": "来源表不支持成员维护"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "xhskySession": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "xhsky_session"
+      }
+    },
+    "schemas": {
+      "RelationPolicy": {
+        "type": "object",
+        "description": "启用后仅匹配指定操作的规则。导出使用查询规则及原有导出位。省略 relation_policy 保留原值。",
+        "required": ["enabled"],
+        "additionalProperties": false,
+        "properties": {
+          "enabled": { "type": "boolean" },
+          "rules": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "type": "object",
+              "required": ["operations", "condition"],
+              "additionalProperties": false,
+              "properties": {
+                "operations": {
+                  "type": "array", "minItems": 1, "uniqueItems": true,
+                  "items": { "enum": ["query", "modify", "assign", "claim", "delegate", "create", "delete", "void", "submit", "unsubmit", "batchSubmit"] }
+                },
+                "condition": { "$ref": "#/components/schemas/Scope" },
+                "path": {
+                  "type": "array", "maxItems": 6,
+                  "items": {
+                    "type": "object",
+                    "required": ["direction", "table", "field", "condition"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "direction": { "enum": ["forward", "reverse"] },
+                      "table": { "type": "string" },
+                      "field": { "type": "string" },
+                      "condition": { "$ref": "#/components/schemas/Scope" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Scope": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "enum": ["true", "false", "and", "or", "not", "predicate"]
+          },
+          "terms": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Scope"
+            }
+          },
+          "field": {
+            "type": "string"
+          },
+          "op": {
+            "enum": [
+              "eq",
+              "ne",
+              "gt",
+              "gte",
+              "lt",
+              "lte",
+              "in",
+              "notIn",
+              "contains",
+              "isNull",
+              "notNull"
+            ]
+          },
+          "values": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            }
+          },
+          "context": {
+            "enum": ["userId", "clientId", "orgId", "orgAndDescendants"]
+          }
+        },
+        "required": ["kind"],
+        "additionalProperties": false
+      },
+      "ReferenceChoice": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "label": {
+            "type": "string",
+            "description": "DK显示；不保证唯一"
+          },
+          "ak": {
+            "type": "string",
+            "description": "可读AK编码"
+          }
+        },
+        "required": ["id", "label"]
+      }
+    }
+  }
+}

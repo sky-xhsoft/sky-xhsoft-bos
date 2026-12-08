@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport name="表定义打印" pageWidth="595" pageHeight="842" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+  <parameter name="title" class="java.lang.String"><defaultValueExpression>"表定义"</defaultValueExpression></parameter>
+  <field name="NAME" class="java.lang.String"/>
+  <field name="DESCRIPTION" class="java.lang.String"/>
+  <title><band height="36"><textField>
+    <reportElement x="0" y="0" width="500" height="30"/>
+    <textElement><font size="18" isBold="true"/></textElement>
+    <textFieldExpression>$P{title}</textFieldExpression>
+  </textField></band></title>
+  <pageHeader><band height="24"><staticText>
+    <reportElement x="0" y="0" width="500" height="20"/><text>已保存的表定义</text>
+  </staticText></band></pageHeader>
+  <columnHeader><band height="24"><staticText>
+    <reportElement x="0" y="0" width="500" height="20"/><text>表名 / 显示名称</text>
+  </staticText></band></columnHeader>
+  <detail><band height="28"><textField>
+    <reportElement x="0" y="0" width="500" height="24"/>
+    <textFieldExpression>$F{NAME} + " / " + $F{DESCRIPTION}</textFieldExpression>
+  </textField></band></detail>
+  <summary><band height="24"><textField>
+    <reportElement x="0" y="0" width="500" height="20"/>
+    <textFieldExpression>"记录数：" + $V{REPORT_COUNT}</textFieldExpression>
+  </textField></band></summary>
+</jasperReport>

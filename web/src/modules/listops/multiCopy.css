@@ -1,0 +1,157 @@
+.copy-title,
+.copy-fill,
+.copy-summary,
+.view-switch,
+.row-toolbar,
+.copy-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.copy-title {
+  width: 100%;
+}
+.copy-title span,
+small {
+  color: var(--color-text-3);
+  font-weight: normal;
+}
+.copy-body {
+  outline: none;
+  font-size: var(--density-font);
+  color: var(--color-text-1);
+}
+.copy-fill,
+.copy-summary {
+  margin: 12px 0;
+}
+.copy-fill > span,
+.copy-fill > :deep(.arco-input-wrapper) {
+  width: 90px;
+}
+.copy-fill > span {
+  box-sizing: border-box;
+  border: 1px solid var(--color-border-2);
+  padding: 2px 8px;
+}
+.view-switch,
+.row-toolbar small {
+  margin-left: auto;
+}
+.copy-grid {
+  max-height: 48vh;
+  overflow: auto;
+}
+.copy-grid table {
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--color-border-2);
+}
+.copy-grid th,
+.copy-grid td {
+  text-align: left;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--color-border-2);
+  white-space: nowrap;
+}
+.copy-grid th {
+  background: var(--color-fill-2);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.copy-grid td:last-child {
+  white-space: normal;
+  min-width: 7em;
+}
+.copy-grid td :deep(.control-wrap) {
+  min-width: 95px;
+}
+.copy-grid th:last-child,
+.copy-grid td:last-child {
+  position: sticky;
+  right: 0;
+  background: var(--color-bg-2);
+}
+.copy-grid th:last-child {
+  background: var(--color-fill-2);
+}
+.copy-footer > small {
+  margin-right: auto;
+}
+.row-toolbar {
+  background: var(--color-fill-1);
+  padding: 6px 12px;
+}
+.row-layout {
+  display: grid;
+  grid-template-columns: minmax(145px, 200px) minmax(0, 1fr);
+  height: min(72vh, 800px);
+}
+.row-layout aside,
+.row-layout main {
+  overflow: auto;
+  padding: 10px 12px;
+  min-width: 0;
+}
+.row-layout aside {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: var(--color-fill-1);
+  border-right: 1px solid var(--color-border-2);
+}
+.row-layout aside button {
+  background: var(--color-bg-2);
+  border: 1px solid var(--color-border-2);
+  color: var(--color-text-1);
+  padding: 7px 10px;
+  border-radius: 3px;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.row-layout aside button[aria-current='true'] {
+  border-color: rgb(var(--primary-6));
+  color: rgb(var(--primary-6));
+  background: var(--color-primary-light-1);
+}
+.row-layout aside small {
+  display: block;
+}
+.row-back {
+  margin-top: auto;
+  padding-top: 12px;
+}
+.ready {
+  color: rgb(var(--success-6));
+}
+.waiting {
+  color: rgb(var(--warning-6));
+}
+.failed {
+  color: rgb(var(--danger-6));
+}
+.row-layout :deep(.object-fields-area) {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+:global(.multi-copy-expanded .arco-modal-body) {
+  padding: 0;
+}
+@media (max-width: 700px) {
+  .row-layout {
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+  .view-switch {
+    margin-left: 0;
+  }
+}
+.copy-grid .invalid :deep(.control-wrap > :first-child) {
+  outline: 1px solid rgb(var(--danger-6));
+  outline-offset: -1px;
+}

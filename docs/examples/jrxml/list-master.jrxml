@@ -1,0 +1,7 @@
+<jasperReport name="@report_name" pageWidth="595" pageHeight="842">
+  <!--fields-->
+  <title><band height="25"><staticText><reportElement x="0" y="0" width="500" height="25"/><text>@TableDescription</text></staticText></band></title>
+  <columnHeader><band height="20"><!--column_headers--></band></columnHeader>
+  <detail><band height="20"><!--text_fields--></band></detail>
+  <pageFooter><band height="20"><textField><reportElement x="0" y="0" width="500" height="20"/><textFieldExpression>"第" + $V{PAGE_NUMBER} + "页"</textFieldExpression></textField></band></pageFooter>
+</jasperReport>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>W 控件验证夹具</title>
+  </head>
+  <body>
+    <div id="fixture"></div>
+    <script type="module">
+      import { createApp, h, ref } from 'vue'
+      import Arco from '@arco-design/web-vue'
+      import '@arco-design/web-vue/dist/arco.css'
+      import '/src/style.css'
+      import '/src/density.css'
+      import ObjectForm from '/src/components/object/ObjectForm.vue'
+      import FieldControl from '/src/components/common/FieldControl.vue'
+      const base = {
+        type: 'text',
+        mask: '1111111111',
+        physical: true,
+        modifiable: true,
+        required: false,
+        obtain: 'byPage',
+        default: null,
+      }
+      const fields = [
+        { id: 1, key: 'radio', label: '单选', option_group: 990001, display_type: 'radio' },
+        { id: 2, key: 'check', label: '是/否', display_type: 'check' },
+        {
+          id: 3,
+          key: 'checks',
+          label: '复选组',
+          option_group: 990002,
+          display_type: 'checkbox-group',
+        },
+        { id: 4, key: 'select', label: '下拉单选', option_group: 990002, display_type: 'select' },
+        {
+          id: 5,
+          key: 'multi',
+          label: '下拉多选',
+          option_group: 990002,
+          display_type: 'multiselect',
+        },
+        {
+          id: 6,
+          key: 'reference',
+          label: '弹出单选',
+          type: 'number',
+          reference: 990003,
+          reference_name: 'sys_subsystem',
+        },
+      ].map((field) => ({ ...base, original: field.key.toUpperCase(), ...field }))
+      const form = ref({
+        radio: 'A',
+        check: 'Y',
+        checks: 'A,C',
+        select: 'B',
+        multi: 'A,B,C,D',
+        reference: 7,
+      })
+      const selection = ref({
+        ids: [7, 8],
+        labels: ['系统管理', '智能办公'],
+        excluded_ids: [9],
+        excluded_labels: ['报表中心'],
+      })
+      createApp({
+        setup: () => () =>
+          h(
+            'main',
+            {
+              class: 'object-modal',
+              style: 'max-width:1200px;margin:auto;padding:8px;background:white',
+            },
+            [
+              h('h1', { style: 'font-size:14px' }, '对象选择控件 · 合成数据验证'),
+              h(ObjectForm, {
+                modelValue: form.value,
+                'onUpdate:modelValue': (value) => {
+                  form.value = value
+                },
+                groups: [{ key: 'controls', title: '选择控件', fields }],
+                isNew: true,
+                dirty: false,
+              }),
+              h('section', { class: 'query-card' }, [
+                h('h2', { style: 'font-size:12px' }, '弹出多选（查询）'),
+                h(FieldControl, {
+                  field: { ...fields[5], label: '引用多选' },
+                  query: true,
+                  modelValue: selection.value,
+                  'onUpdate:modelValue': (value) => {
+                    selection.value = value
+                  },
+                }),
+              ]),
+              h(ObjectForm, {
+                modelValue: form.value,
+                groups: [{ key: 'read', title: '只读状态', fields }],
+                isNew: false,
+                readonly: true,
+                dirty: false,
+              }),
+            ],
+          ),
+      })
+        .use(Arco)
+        .mount('#fixture')
+    </script>
+  </body>
+</html>

@@ -1,0 +1,623 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "D 工作流定义、审批与演示单据",
+    "version": "2.0.0"
+  },
+  "paths": {
+    "/api/d/templates/{id}/generate": {
+      "post": {
+        "summary": "创建工作流，保留模板；需要 Q、M、S 权限",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "X-XHSKY-CSRF",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "version"
+                ],
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "原子生成或重放原回执",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Generated"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "JSON 或未识别参数无效"
+          },
+          "401": {
+            "description": "未登录"
+          },
+          "403": {
+            "description": "权限、CSRF 或表 MASK 不允许"
+          },
+          "404": {
+            "description": "模板不存在"
+          },
+          "409": {
+            "description": "版本冲突、同名流程/阶段、模板作废或幂等键内容冲突"
+          },
+          "422": {
+            "description": "字段、摘要归属、条件、关联用户或名称长度校验失败"
+          }
+        }
+      }
+    },
+    "/api/d/templates/{id}/submit": {
+      "post": {
+        "summary": "模板普通提交：QS授权、匹配审批；通过后原子生成工作流并保留模板STATUS1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "X-XHSKY-CSRF",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "version"
+                ],
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "JSON格式或未知字段"
+          },
+          "401": {
+            "description": "未登录"
+          },
+          "403": {
+            "description": "权限/有效待办/CSRF拒绝"
+          },
+          "404": {
+            "description": "记录不存在"
+          },
+          "409": {
+            "description": "版本、状态或幂等冲突"
+          },
+          "422": {
+            "description": "领域参数校验失败"
+          },
+          "200": {
+            "description": "已提交事务或同键回执；审批与业务结果分开",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/d/templates/{id}/void": {
+      "post": {
+        "summary": "作废未提交模板；要求 Q、V，仅改变可用性及服务端日志/版本",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "X-XHSKY-CSRF",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "version"
+                ],
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "已作废，uiEffect=refresh"
+          },
+          "409": {
+            "description": "模板不存在、状态或版本已变更"
+          }
+        }
+      }
+    },
+    "/api/d/actions": {
+      "post": {
+        "summary": "工作流领域命令，身份取自会话",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          {
+            "name": "X-XHSKY-CSRF",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Action"
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "JSON格式或未知字段"
+          },
+          "401": {
+            "description": "未登录"
+          },
+          "403": {
+            "description": "权限/有效待办/CSRF拒绝"
+          },
+          "404": {
+            "description": "记录不存在"
+          },
+          "409": {
+            "description": "版本、状态或幂等冲突"
+          },
+          "422": {
+            "description": "领域参数校验失败"
+          },
+          "200": {
+            "description": "已提交事务或同键回执；审批与业务结果分开",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/d/actions/batch": {
+      "post": {
+        "summary": "先检查全部版本；投票逐项savepoint，转派整批原子",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "X-XHSKY-CSRF",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "items"
+                ],
+                "properties": {
+                  "items": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 20,
+                    "items": {
+                      "$ref": "#/components/schemas/Action"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "items含phaseId及result或error，逐项呈现结果"
+          },
+          "409": {
+            "description": "任一过期状态阻止本批，尚未投票"
+          }
+        }
+      }
+    },
+    "/api/d/inbox": {
+      "get": {
+        "summary": "本人有效待办或本人已转派；创建时间/ID升序，阶段去重",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 10
+            }
+          },
+          {
+            "name": "assigned",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "已授权数据，详情结构见runtime-contract.md"
+          },
+          "403": {
+            "description": "无表Q或关联审批资格"
+          }
+        }
+      }
+    },
+    "/api/d/settings": {
+      "get": {
+        "summary": "本人设置、版本与有效用户选择；无写入",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "已授权数据，详情结构见runtime-contract.md"
+          },
+          "403": {
+            "description": "无表Q或关联审批资格"
+          }
+        }
+      }
+    },
+    "/api/d/phases/{id}": {
+      "get": {
+        "summary": "受控只读审批单据、意见、批注、指派历史",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "已授权数据，详情结构见runtime-contract.md"
+          },
+          "403": {
+            "description": "无表Q或关联审批资格"
+          }
+        }
+      }
+    },
+    "/api/d/documents/{table}/{id}": {
+      "get": {
+        "summary": "对象审批历史、提交结果及允许动作",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "明确指定的已注册通用单据表或au_process_tpl，无默认值"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "已授权数据，详情结构见runtime-contract.md"
+          },
+          "403": {
+            "description": "无表Q或关联审批资格"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Generated": {
+        "type": "object",
+        "required": [
+          "processId",
+          "phaseIds",
+          "templateRetained",
+          "message",
+          "uiEffect"
+        ],
+        "properties": {
+          "processId": {
+            "type": "integer"
+          },
+          "phaseIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "templateRetained": {
+            "const": true
+          },
+          "message": {
+            "type": "string"
+          },
+          "uiEffect": {
+            "const": "close-and-refresh"
+          }
+        }
+      },
+      "Action": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action",
+          "version"
+        ],
+        "properties": {
+          "action": {
+            "enum": [
+              "submit",
+              "accept",
+              "reject",
+              "assign",
+              "cancel_assign",
+              "settings",
+              "comment",
+              "retry",
+              "void",
+              "unvoid",
+              "unsubmit"
+            ]
+          },
+          "table": {
+            "type": "string",
+            "description": "submit/retry/void/unvoid/unsubmit/comment必填；阶段动作与settings无需填写，无默认表"
+          },
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "phaseId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "slotId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "targetId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "单据/阶段/设置的版本；comment用0"
+          },
+          "comments": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "isOut": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ActionResult": {
+        "type": "object",
+        "required": [
+          "message",
+          "version",
+          "uiEffect"
+        ],
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "uiEffect": {
+            "const": "refresh"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "documentId": {
+            "type": "integer"
+          },
+          "roundId": {
+            "type": "integer"
+          },
+          "phaseId": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "executionId": {
+            "type": "integer"
+          },
+          "table": {
+            "type": "string"
+          },
+          "approval": {
+            "enum": [
+              "W",
+              "A",
+              "R",
+              "C"
+            ]
+          },
+          "execution": {
+            "enum": [
+              "ready",
+              "succeeded",
+              "failed",
+              "reversed"
+            ]
+          },
+          "slots": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-core-contract": {
+    "transport": "沿用 R0 cookie、CSRF、JSON 错误 error；当前 ID 仍用 R0 number，未私自切换字符串协议。",
+    "crud": "/api/meta、data、references复用公共实现；四定义表及演示单据PATCH传_version，待批/已提交/失败待重试单据禁止普通修改。",
+    "errors": "领域字段错误额外带 fieldErrors: {字段名: 提示}；公共客户端目前显示 error 总提示。",
+    "deletion": "DELETE au_process 返回 effect=deleted 或 archived，以及明确 message；有 W 历史返回409。模板、意见和批注无通用DELETE。",
+    "conditions": "FILTEROBJ 存储 R0 filter JSON 文本；USERFILTER 使用引用选择的 {ids:[用户ID]}；USERLINK 为已发布字段名的分号链。暂不支持任意 SQL/XML/脚本。",
+    "identity": "当前仅 R0 本地 tenant/org=1，由服务器固定赋值；待 B 主体/行权限接入后替换，不宣称多租户完成。",
+    "runtime": "固定定义修订，业务提交与审批分轴；内部TaskPort/NoticePort均复用调用事务；参见runtime-contract.md。"
+  }
+}

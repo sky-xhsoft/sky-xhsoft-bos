@@ -1,0 +1,428 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "T template interactions API fragment",
+    "version": "round-2",
+    "description": "公共会话/Origin/CSRF中间件；见t-templates.md。Layout适用于GET /meta/{table}.layouts；ReferenceFilter为GET /data/{table} filter属性的新兼容格式。C选项定义支持legacy_name=portal185，values返回portal185并兼容LOCAL_CASHIER_SIGN及七种声音。"
+  },
+  "paths": {
+    "/api/favorites/manage": {
+      "get": {
+        "summary": "025本人菜单收藏或033本人及同租户公开书签",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["menu", "link"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Favorite"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误"
+          },
+          "401": {
+            "description": "未登录"
+          },
+          "403": {
+            "description": "权限或CSRF拒绝"
+          },
+          "404": {
+            "description": "本人/共享记录不可见"
+          },
+          "409": {
+            "description": "版本过期或非所有者"
+          },
+          "422": {
+            "description": "类型、必填、字段或链接校验失败"
+          }
+        }
+      },
+      "post": {
+        "summary": "收藏维护；旧版本或非所有者写返回409",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": ["menu", "link"]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "table": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "link": {
+                    "type": "string"
+                  },
+                  "target": {
+                    "type": "string",
+                    "enum": ["_self", "_blank", "_parent", "_top", "_popup"],
+                    "default": "_self"
+                  },
+                  "id": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "version": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "order": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "public": {
+                    "type": "boolean"
+                  },
+                  "active": {
+                    "type": "boolean"
+                  },
+                  "delete": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "format": "int64"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误"
+          },
+          "401": {
+            "description": "未登录"
+          },
+          "403": {
+            "description": "权限或CSRF拒绝"
+          },
+          "404": {
+            "description": "本人/共享记录不可见"
+          },
+          "409": {
+            "description": "版本过期或非所有者"
+          },
+          "422": {
+            "description": "类型、必填、字段或链接校验失败"
+          }
+        }
+      }
+    },
+    "/api/views/{table}": {
+      "post": {
+        "summary": "兼容旧另存/默认请求，并支持带revision的修改、删除及共享模板",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "table",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "view": {
+                    "$ref": "#/components/schemas/Layout"
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": ["", "create", "update", "delete"]
+                  },
+                  "expected": {
+                    "type": "string"
+                  },
+                  "default": {
+                    "type": "boolean"
+                  },
+                  "default_id": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "system_default": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "format": "int64"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误"
+          },
+          "401": {
+            "description": "未登录"
+          },
+          "403": {
+            "description": "权限或CSRF拒绝"
+          },
+          "404": {
+            "description": "本人/共享记录不可见"
+          },
+          "409": {
+            "description": "版本过期或非所有者"
+          },
+          "422": {
+            "description": "类型、必填、字段或链接校验失败"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Favorite": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "link": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string",
+            "enum": ["_self", "_blank", "_parent", "_top", "_popup"],
+            "default": "_self"
+          },
+          "modified": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "owner": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "order": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "public": {
+            "type": "boolean"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "writable": {
+            "type": "boolean"
+          },
+          "is_report": {
+            "type": "boolean"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Layout": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "shared": {
+            "type": "boolean"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "defaults": {
+            "type": "object"
+          },
+          "selections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Selection"
+            }
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Selection"
+            }
+          },
+          "orders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["c", "t"],
+              "properties": {
+                "c": {
+                  "type": "string"
+                },
+                "t": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Selection": {
+        "type": "object",
+        "required": ["key", "c", "d"],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "c": {
+            "type": "string"
+          },
+          "d": {
+            "type": "string"
+          }
+        }
+      },
+      "ReferenceFilter": {
+        "type": "object",
+        "required": ["ids"],
+        "properties": {
+          "ids": {
+            "type": "array",
+            "maxItems": 1000,
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "excluded_ids": {
+            "type": "array",
+            "maxItems": 1000,
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "excluded_labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "exclude": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ListOptionStyle": {
+        "type": "object",
+        "required": ["value", "label", "cssclass"],
+        "properties": {
+          "value": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "cssclass": {
+            "type": "string",
+            "description": "Data only; consumers must whitelist/map every class token. Unknown classes are ignored."
+          }
+        }
+      },
+      "ListOptionStyles": {
+        "type": "object",
+        "description": "GET /api/meta/{table}.option_styles: optional map from option group ID to styled options in orderno/id order. Includes inactive historical options; limited to authorized readable list fields. Not a CSS declaration or executable style.",
+        "additionalProperties": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/ListOptionStyle"
+          }
+        }
+      }
+    }
+  }
+}

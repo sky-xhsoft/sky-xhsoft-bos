@@ -1,0 +1,171 @@
+/* CX2-3: dictionary colors are semantic tokens, never metadata CSS declarations. */
+.list-tone-muted,
+.list-row-muted {
+  --list-tone: rgb(var(--gray-6));
+  --list-ink: var(--color-text-2);
+  --list-tint: var(--color-fill-2);
+}
+.list-tone-success,
+.list-row-success {
+  --list-tone: rgb(var(--success-6));
+  --list-ink: rgb(var(--success-7));
+  --list-tint: var(--color-success-light-1);
+}
+.list-tone-info,
+.list-row-info {
+  --list-tone: rgb(var(--arcoblue-6));
+  --list-ink: rgb(var(--arcoblue-7));
+  --list-tint: var(--color-primary-light-1);
+}
+.list-tone-primary,
+.list-row-primary {
+  --list-tone: rgb(var(--purple-6));
+  --list-ink: rgb(var(--purple-7));
+  --list-tint: rgba(var(--purple-6), 0.08);
+}
+.list-tone-warning,
+.list-row-warning {
+  --list-tone: rgb(var(--warning-6));
+  --list-ink: rgb(var(--warning-7));
+  --list-tint: var(--color-warning-light-1);
+}
+.list-tone-danger,
+.list-row-danger {
+  --list-tone: rgb(var(--danger-6));
+  --list-ink: rgb(var(--danger-7));
+  --list-tint: var(--color-danger-light-1);
+}
+.list-option-values,
+.list-option-tag,
+.list-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--density-small);
+  max-width: 100%;
+}
+.list-option-values {
+  vertical-align: middle;
+  overflow: hidden;
+}
+.list-option-tag {
+  flex: none;
+  padding: 0 var(--density-small);
+  border-radius: var(--density-radius);
+  background: var(--list-tint);
+  color: var(--list-ink);
+  line-height: calc(var(--density-row) - 10px);
+  font-size: var(--density-font);
+}
+.list-style-dot {
+  display: inline-block;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--list-tone);
+}
+body .list-footer .list-legend {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--density-small) calc(2 * var(--density-gap));
+  min-width: 0;
+  margin: 0;
+  padding-top: var(--density-small);
+  border-top: 1px dashed var(--color-border-2);
+  white-space: normal;
+}
+.list-legend-title,
+.list-legend-field {
+  color: var(--color-text-3);
+  font-weight: 400;
+}
+.list-legend-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--density-small) var(--density-gap);
+  min-width: 0;
+}
+.list-legend-item {
+  color: var(--color-text-2);
+  overflow-wrap: anywhere;
+}
+body .list-grid .ag-header {
+  background: var(--color-fill-2);
+  color: var(--color-text-2);
+  border-bottom-color: var(--color-border-2);
+  font-weight: 600;
+}
+body .list-grid .ag-header-cell::after {
+  border-right-color: var(--color-border-2);
+}
+body .list-grid .ag-row {
+  color: var(--color-text-1);
+  border-bottom-color: var(--color-border-1);
+}
+body .list-grid .ag-row-odd {
+  background: var(--color-fill-1);
+}
+/* Multiple row classes accumulate like legacy alerts; CSS order defines severity. */
+body .list-grid .ag-row[class*='list-row-'] {
+  background: color-mix(in srgb, var(--list-tint) 55%, var(--color-bg-2));
+}
+body .list-grid .ag-row[class*='list-row-'] .ag-selection-checkbox {
+  border-left: 2px solid var(--list-tone);
+  padding-left: var(--density-small);
+}
+body .list-grid .ag-row.ag-row-hover {
+  background: var(--color-primary-light-1);
+}
+body .list-grid .ag-row.ag-row-selected,
+body .list-grid .ag-row.ag-row-selected.ag-row-hover {
+  background: var(--color-primary-light-2);
+  box-shadow: inset 2px 0 rgb(var(--primary-6));
+}
+body .list-grid .cell-readonly {
+  color: var(--color-text-2);
+}
+body .list-grid .cell-numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+body .list-grid .cell-numeric .inline-cell-input {
+  text-align: right;
+}
+body .list-grid .ag-cell.cell-modified {
+  background: var(--color-warning-light-1);
+}
+body .list-grid .ag-cell.cell-modified::before {
+  border-top-color: rgb(var(--warning-6));
+}
+body .list-grid .ag-cell.cell-invalid {
+  background: var(--color-danger-light-1);
+  box-shadow: inset 0 -2px rgb(var(--danger-6));
+}
+body .list-grid .ag-cell.cell-invalid::before {
+  border-top-color: rgb(var(--danger-6));
+}
+body .list-grid .row-open {
+  color: rgb(var(--primary-6));
+  border-radius: var(--density-radius);
+}
+body .list-grid .reference-jump:hover {
+  text-decoration: underline;
+}
+body .list-grid .row-open:focus-visible {
+  outline: 2px solid rgb(var(--primary-6));
+  outline-offset: 2px;
+}
+body .list-grid-container .grid-empty {
+  gap: var(--density-small);
+  color: var(--color-text-3);
+  font-size: var(--density-font);
+}
+body .list-grid-container .grid-empty p {
+  margin: var(--density-small) 0;
+}
+body .list-footer {
+  background: var(--color-bg-2);
+}

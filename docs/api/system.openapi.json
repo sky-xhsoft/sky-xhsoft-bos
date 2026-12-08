@@ -1,0 +1,1744 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "C settings, jobs and local messaging API fragment",
+    "version": "round-2",
+    "description": "Mounted through shared R0 authentication, origin and CSRF middleware. See c-jobs.md for transaction, authorization, worker and integration contracts."
+  },
+  "paths": {
+    "/api/meta/{table}": {
+      "get": {
+        "summary": "Shared metadata/data API; domain source capabilities and current permission apply",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/CLogicalTable"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Existing R0 response contract"
+          },
+          "401": {
+            "description": "No session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Unpublished or missing object"
+          }
+        }
+      }
+    },
+    "/api/data/{table}": {
+      "get": {
+        "summary": "Shared metadata/data API; domain source capabilities and current permission apply",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/CLogicalTable"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Existing R0 response contract"
+          },
+          "401": {
+            "description": "No session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Unpublished or missing object"
+          }
+        }
+      },
+      "post": {
+        "summary": "C domain write using published fields, original capability mask, parent scope and optimistic version",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "table",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/CLogicalTable"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-XHSKY-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Domain result; merged_id/exited_view may change current object"
+          },
+          "403": {
+            "description": "Permission/source mask denial"
+          },
+          "409": {
+            "description": "Stale version, immutable state or active run"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          },
+          "201": {
+            "description": "Created domain object"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Published writable fields only; PATCH must include version"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/data/{table}/{id}": {
+      "get": {
+        "summary": "Shared metadata/data API; domain source capabilities and current permission apply",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/CLogicalTable"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Existing R0 response contract"
+          },
+          "401": {
+            "description": "No session"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Unpublished or missing object"
+          }
+        }
+      },
+      "patch": {
+        "summary": "C domain write using published fields, original capability mask, parent scope and optimistic version",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "table",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/CLogicalTable"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-XHSKY-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Domain result; merged_id/exited_view may change current object"
+          },
+          "403": {
+            "description": "Permission/source mask denial"
+          },
+          "409": {
+            "description": "Stale version, immutable state or active run"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Published writable fields only; PATCH must include version"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "C domain write using published fields, original capability mask, parent scope and optimistic version",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "table",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/CLogicalTable"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-XHSKY-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "version",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Domain result; merged_id/exited_view may change current object"
+          },
+          "403": {
+            "description": "Permission/source mask denial"
+          },
+          "409": {
+            "description": "Stale version, immutable state or active run"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        }
+      }
+    },
+    "/api/c/me/options": {
+      "get": {
+        "summary": "Read authenticated user options: groups [{key,title,hint}] from sys_option_group; definitions with group_key, unit, hint, display_type, choices (option group), min/max (SYS_OPTION.VALUE_MIN/VALUE_MAX)",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Authenticated domain response"
+          },
+          "401": {
+            "description": "Session expired"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible"
+          },
+          "409": {
+            "description": "Version, idempotency or active run conflict"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Atomic per-user options save; values outside VALUE_MIN/VALUE_MAX (integers) are rejected, values listed in LEGACY_VALUES are stored as their current value, a legacy_name key accepts the choice label",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-XHSKY-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authenticated domain response"
+          },
+          "401": {
+            "description": "Session expired"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible"
+          },
+          "409": {
+            "description": "Version, idempotency or active run conflict"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OptionsPatch"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/c/me/password": {
+      "post": {
+        "summary": "Reauthenticate, change own password and revoke all own sessions",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-XHSKY-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authenticated domain response"
+          },
+          "401": {
+            "description": "Session expired"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible"
+          },
+          "409": {
+            "description": "Version, idempotency or active run conflict"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Password"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/c/me/feed": {
+      "get": {
+        "summary": "Own job notifications; D announcements and U_NOTE are pending integration",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Authenticated domain response"
+          },
+          "401": {
+            "description": "Session expired"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible"
+          },
+          "409": {
+            "description": "Version, idempotency or active run conflict"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        }
+      }
+    },
+    "/api/c/jobs/handlers": {
+      "get": {
+        "summary": "Approved handler registry",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Authenticated domain response"
+          },
+          "401": {
+            "description": "Session expired"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible"
+          },
+          "409": {
+            "description": "Version, idempotency or active run conflict"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        }
+      }
+    },
+    "/api/c/jobs/cron/preview": {
+      "post": {
+        "summary": "Preview draft without save or schedule",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-XHSKY-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authenticated domain response"
+          },
+          "401": {
+            "description": "Session expired"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible"
+          },
+          "409": {
+            "description": "Version, idempotency or active run conflict"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CronPreview"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/c/jobs/triggers/{id}/check": {
+      "post": {
+        "summary": "Check stored cron and timezone",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-XHSKY-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authenticated domain response"
+          },
+          "401": {
+            "description": "Session expired"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible"
+          },
+          "409": {
+            "description": "Version, idempotency or active run conflict"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        }
+      }
+    },
+    "/api/c/jobs/queues/{id}/status": {
+      "get": {
+        "summary": "Persistent scheduler and actual execution state",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authenticated domain response"
+          },
+          "401": {
+            "description": "Session expired"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible"
+          },
+          "409": {
+            "description": "Version, idempotency or active run conflict"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        }
+      }
+    },
+    "/api/c/jobs/processes/{id}/parameters": {
+      "get": {
+        "summary": "Ordered typed parameter definitions",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authenticated domain response"
+          },
+          "401": {
+            "description": "Session expired"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible"
+          },
+          "409": {
+            "description": "Version, idempotency or active run conflict"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        }
+      }
+    },
+    "/api/c/jobs/processes/{id}/instances": {
+      "post": {
+        "summary": "Atomically create typed instance and parameters",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-XHSKY-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Authenticated domain response"
+          },
+          "401": {
+            "description": "Session expired"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible"
+          },
+          "409": {
+            "description": "Version, idempotency or active run conflict"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateInstance"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/c/jobs/instances/{id}/run-now": {
+      "post": {
+        "summary": "Enqueue while preserving per-queue mutual exclusion",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-XHSKY-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Authenticated domain response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunRef"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session expired"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible"
+          },
+          "409": {
+            "description": "Version, idempotency or active run conflict"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Version"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/c/jobs/instances/{id}/runs": {
+      "get": {
+        "summary": "Recent 100 runs, descending",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authenticated domain response"
+          },
+          "401": {
+            "description": "Session expired"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible"
+          },
+          "409": {
+            "description": "Version, idempotency or active run conflict"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        }
+      }
+    },
+    "/api/c/jobs/runs/{id}": {
+      "get": {
+        "summary": "Run result, attempts and artifact references",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authenticated domain response"
+          },
+          "401": {
+            "description": "Session expired"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible"
+          },
+          "409": {
+            "description": "Version, idempotency or active run conflict"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        }
+      }
+    },
+    "/api/c/jobs/runs/{id}/logs": {
+      "get": {
+        "summary": "Ordered logs, after_seq cursor, maximum 100",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          },
+          {
+            "in": "query",
+            "name": "after_seq",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authenticated domain response"
+          },
+          "401": {
+            "description": "Session expired"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible"
+          },
+          "409": {
+            "description": "Version, idempotency or active run conflict"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        }
+      }
+    },
+    "/api/c/jobs/runs/{id}/cancel": {
+      "post": {
+        "summary": "Cooperative cancel request",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-XHSKY-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Authenticated domain response"
+          },
+          "401": {
+            "description": "Session expired"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible"
+          },
+          "409": {
+            "description": "Version, idempotency or active run conflict"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Version"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/c/jobs/runs/{id}/retry": {
+      "post": {
+        "summary": "New run for terminal RetrySafe job",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-XHSKY-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Authenticated domain response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunRef"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session expired"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible"
+          },
+          "409": {
+            "description": "Version, idempotency or active run conflict"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        }
+      }
+    },
+    "/api/c/jobs/runs/{id}/resolve": {
+      "post": {
+        "summary": "Audited unknown result reconciliation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-XHSKY-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authenticated domain response"
+          },
+          "401": {
+            "description": "Session expired"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible"
+          },
+          "409": {
+            "description": "Version, idempotency or active run conflict"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Resolve"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/c/parameters/{id}/effective": {
+      "get": {
+        "summary": "Saved and effective values with consumer activation mode",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "in": "query",
+            "name": "table",
+            "schema": {
+              "type": "string",
+              "enum": ["ad_param", "ad_v_param"],
+              "default": "ad_v_param"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authenticated domain response"
+          },
+          "401": {
+            "description": "Session expired"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible"
+          },
+          "409": {
+            "description": "Version, idempotency or active run conflict"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        }
+      }
+    },
+    "/api/c/messages/copy-send": {
+      "post": {
+        "summary": "Copy all selected message addresses, preserve source, local recording only",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-XHSKY-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Authenticated domain response"
+          },
+          "401": {
+            "description": "Session expired"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible"
+          },
+          "409": {
+            "description": "Version, idempotency or active run conflict"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CopySend"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/c/messages/{id}/active": {
+      "post": {
+        "summary": "Void/unvoid without rewriting delivery result",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-XHSKY-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authenticated domain response"
+          },
+          "401": {
+            "description": "Session expired"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible"
+          },
+          "409": {
+            "description": "Version, idempotency or active run conflict"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Active"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/c/messages/{id}/origin": {
+      "get": {
+        "summary": "Two-part original event object reference, reauthorized target",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authenticated domain response"
+          },
+          "401": {
+            "description": "Session expired"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible"
+          },
+          "409": {
+            "description": "Version, idempotency or active run conflict"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        }
+      }
+    },
+    "/api/c/messages/{id}/attachment": {
+      "get": {
+        "summary": "Authorized download port, explicit missing or dependency error",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authenticated domain response"
+          },
+          "401": {
+            "description": "Session expired"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible"
+          },
+          "409": {
+            "description": "Version, idempotency or active run conflict"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        }
+      }
+    },
+    "/api/c/jobs/queues/{id}/start": {
+      "post": {
+        "summary": "Explicit persistent start",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-XHSKY-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authenticated domain response"
+          },
+          "401": {
+            "description": "Session expired"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible"
+          },
+          "409": {
+            "description": "Version, idempotency or active run conflict"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Version"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/c/jobs/queues/{id}/stop": {
+      "post": {
+        "summary": "Explicit persistent stop",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-XHSKY-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authenticated domain response"
+          },
+          "401": {
+            "description": "Session expired"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible"
+          },
+          "409": {
+            "description": "Version, idempotency or active run conflict"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Version"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/c/notices/{id}/submit": {
+      "post": {
+        "summary": "Notice submit; submission does not imply delivery",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-XHSKY-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Authenticated domain response"
+          },
+          "401": {
+            "description": "Session expired"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible"
+          },
+          "409": {
+            "description": "Version, idempotency or active run conflict"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Version"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/c/notices/{id}/unsubmit": {
+      "post": {
+        "summary": "Notice unsubmit; submission does not imply delivery",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-XHSKY-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Authenticated domain response"
+          },
+          "401": {
+            "description": "Session expired"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible"
+          },
+          "409": {
+            "description": "Version, idempotency or active run conflict"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Version"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/c/notices/{id}/send-now": {
+      "post": {
+        "summary": "Notice send-now; submission does not imply delivery",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-XHSKY-CSRF",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Authenticated domain response"
+          },
+          "401": {
+            "description": "Session expired"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible"
+          },
+          "409": {
+            "description": "Version, idempotency or active run conflict"
+          },
+          "422": {
+            "description": "Validation or missing dependency"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Version"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CLogicalTable": {
+        "type": "string",
+        "enum": [
+          "u_notice2",
+          "u_message",
+          "ad_v_param",
+          "ad_trigger",
+          "ad_processqueue",
+          "ad_process",
+          "ad_pinstance",
+          "ad_option",
+          "u_message_addr",
+          "ad_process_para",
+          "ad_pinstance_para",
+          "ad_pinstance_log",
+          "ad_param"
+        ]
+      },
+      "Version": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": ["version"],
+        "additionalProperties": false
+      },
+      "OptionsPatch": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "values": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "required": ["version", "values"],
+        "additionalProperties": false
+      },
+      "Password": {
+        "type": "object",
+        "properties": {
+          "old_password": {
+            "type": "string",
+            "format": "password"
+          },
+          "password1": {
+            "type": "string",
+            "format": "password",
+            "minLength": 12,
+            "maxLength": 72
+          },
+          "password2": {
+            "type": "string",
+            "format": "password"
+          }
+        },
+        "required": ["old_password", "password1", "password2"],
+        "additionalProperties": false
+      },
+      "CronPreview": {
+        "type": "object",
+        "properties": {
+          "cron": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 5
+          }
+        },
+        "required": ["cron", "timezone"],
+        "additionalProperties": false
+      },
+      "CreateInstance": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "queue_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "record_no": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": {
+              "type": ["string", "number", "null"]
+            }
+          }
+        },
+        "required": ["version", "queue_id", "params"],
+        "additionalProperties": false
+      },
+      "CopySend": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "minItems": 1,
+            "maxItems": 20
+          },
+          "versions": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "minItems": 1,
+            "maxItems": 20
+          }
+        },
+        "required": ["ids", "versions"],
+        "additionalProperties": false
+      },
+      "Active": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "active": {
+            "type": "boolean"
+          }
+        },
+        "required": ["version", "active"],
+        "additionalProperties": false
+      },
+      "Resolve": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "outcome": {
+            "type": "string",
+            "enum": ["succeeded", "failed"]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 500
+          },
+          "receipt": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 500
+          }
+        },
+        "required": ["version", "outcome", "reason", "receipt"],
+        "additionalProperties": false
+      },
+      "RunRef": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]*$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "retry_wait",
+              "succeeded",
+              "failed",
+              "timed_out",
+              "cancelled",
+              "unknown"
+            ]
+          }
+        },
+        "required": ["run_id", "status"],
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "xhsky_session"
+      }
+    }
+  },
+  "security": [
+    {
+      "session": []
+    }
+  ]
+}

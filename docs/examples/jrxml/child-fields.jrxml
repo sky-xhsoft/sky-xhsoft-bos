@@ -1,0 +1,7 @@
+<jasperReport name="自造关联字段子模板">
+  <parameter name="heading"><defaultValueExpression>"字段"</defaultValueExpression></parameter>
+  <field name="DBNAME"/>
+  <title><band height="20"><textField><reportElement width="500" height="20"/><textFieldExpression>$P{heading}</textFieldExpression></textField></band></title>
+  <detail><band height="20"><textField><reportElement width="500" height="20"/><textFieldExpression>$F{DBNAME}</textFieldExpression></textField></band></detail>
+  <noData><band height="20"><staticText><reportElement width="500" height="20"/><text>无可读明细</text></staticText></band></noData>
+</jasperReport>

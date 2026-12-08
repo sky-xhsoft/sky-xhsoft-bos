@@ -1,0 +1,161 @@
+/* Arco pins body width in pixels while locking scroll. Keep D dialogs responsive on resize. */
+:global(body:has(.d-audit-modal, .d-demo-modal, .d-setting-modal)) {
+  width: auto !important;
+}
+.d-audit-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--color-bg-2);
+  padding: 12px 0;
+}
+.d-reply {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex: 1;
+  min-width: 220px;
+  white-space: nowrap;
+}
+.d-reply :deep(.arco-input-wrapper) {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+.d-alert {
+  margin: 12px 0;
+}
+.d-readonly-card {
+  position: relative;
+  border: 1px solid var(--color-border-2);
+  border-radius: 8px;
+  padding: 20px;
+  margin: 16px 0;
+  background: var(--color-bg-2);
+}
+.d-readonly-card h2 {
+  padding-right: 95px;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+.d-audit-fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.d-audit-fields label {
+  display: grid;
+  gap: 8px;
+  color: var(--color-text-2);
+}
+.d-wide {
+  grid-column: span 2;
+}
+.d-stamp {
+  position: absolute;
+  right: 22px;
+  top: 18px;
+  color: rgb(var(--danger-6));
+  border: 2px solid currentColor;
+  transform: rotate(-12deg);
+  font-size: 22px;
+  padding: 5px;
+}
+.d-scroll {
+  overflow-x: auto;
+}
+.d-scroll :deep(.arco-table) {
+  min-width: 650px;
+}
+.d-phase-history {
+  border-top: 1px solid var(--color-border-2);
+  padding: 12px 0;
+}
+.d-phase-history p,
+.d-comment small {
+  color: var(--color-text-3);
+}
+.d-comment {
+  border-bottom: 1px solid var(--color-border-2);
+  padding: 12px 0;
+  overflow-wrap: anywhere;
+}
+.d-readonly-card > label {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 10px;
+}
+@media (max-width: 700px) {
+  .d-audit-fields {
+    grid-template-columns: 1fr;
+  }
+  .d-wide {
+    grid-column: auto;
+  }
+  .d-readonly-card {
+    padding: 14px;
+  }
+  .d-reply {
+    flex-basis: 100%;
+  }
+}
+
+/* Two columns: the document (single-object form) on the left, the decision panel on the right. */
+.audit-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 16px;
+  align-items: start;
+}
+.audit-main {
+  min-width: 0;
+}
+.audit-side {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.audit-side .d-readonly-card {
+  margin: 0;
+  padding: 14px;
+}
+.audit-side .d-audit-toolbar {
+  position: static;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+}
+.audit-side .d-reply {
+  flex-direction: column;
+  align-items: stretch;
+  white-space: normal;
+  min-width: 0;
+}
+@media (max-width: 960px) {
+  .audit-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .audit-side {
+    position: static;
+  }
+}
+/* The reviewer table in the decision column is narrower: smaller cells, scrolling inside the card. */
+.audit-side .d-scroll :deep(.arco-table) {
+  min-width: 520px;
+  font-size: 12px;
+}
+.audit-side .d-scroll :deep(.arco-table-th),
+.audit-side .d-scroll :deep(.arco-table-td) {
+  padding: 4px 6px;
+}
+/* The log fields in the narrower decision column go two to a row. */
+.audit-side .d-audit-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}

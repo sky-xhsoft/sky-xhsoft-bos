@@ -1,0 +1,11 @@
+<jasperReport name="自造关联字段父模板" pageHeight="240">
+  <parameter name="heading"><defaultValueExpression>"关联字段"</defaultValueExpression></parameter>
+  <field name="ID"/>
+  <title><band height="20"><textField><reportElement width="500" height="20"/><textFieldExpression>$P{heading}</textFieldExpression></textField></band></title>
+  <pageHeader><band height="20"><textField><reportElement width="500" height="20"/><textFieldExpression>"父记录:" + $F{ID}</textFieldExpression></textField></band></pageHeader>
+  <detail><band height="20"><subreport><reportElement width="500" height="20"/>
+    <subreportParameter name="heading"><subreportParameterExpression>"字段定义"</subreportParameterExpression></subreportParameter>
+    <subreportExpression>"t123"</subreportExpression>
+  </subreport></band></detail>
+  <pageFooter><band height="20"><textField><reportElement width="500" height="20"/><textFieldExpression>"页:" + $V{PAGE_NUMBER}</textFieldExpression></textField></band></pageFooter>
+</jasperReport>

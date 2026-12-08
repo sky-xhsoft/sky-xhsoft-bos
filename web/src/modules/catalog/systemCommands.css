@@ -1,0 +1,158 @@
+.b-command-panel,
+.system-command-modal {
+  overflow-wrap: anywhere;
+}
+.b-command-panel .b-command-toolbar {
+  margin-bottom: var(--density-gap);
+}
+.b-command-list,
+.system-command-modal .command-summary,
+.system-command-modal .command-user-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--density-gap);
+}
+.b-command-list > li,
+.system-command-modal .command-user-list > li {
+  min-width: 0;
+  padding: var(--density-pad, 12px);
+  border: 1px solid var(--color-border-2);
+  border-radius: var(--density-radius);
+  background: var(--color-bg-2);
+}
+.b-command-list > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.5fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: var(--density-gap);
+}
+.b-command-list p,
+.system-command-modal p,
+.system-command-modal h3 {
+  margin: 0;
+}
+.b-command-name,
+.command-intro,
+.command-user-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--density-gap);
+}
+.b-command-name .arco-btn {
+  max-width: 100%;
+  height: auto;
+  min-height: 30px;
+  padding-inline: 0;
+  white-space: normal;
+  text-align: left;
+}
+.b-command-last {
+  display: grid;
+  color: var(--color-text-2);
+}
+body .arco-modal-wrapper:has(> .system-command-modal) {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+body .arco-modal-wrapper:has(> .system-command-modal)::after {
+  display: none;
+}
+body .arco-modal.system-command-modal {
+  width: min(var(--density-dialog-medium), calc(100vw - 24px)) !important;
+  height: auto;
+  max-height: calc(100dvh - 24px);
+  margin: 0;
+  border-radius: var(--density-radius);
+}
+body .system-command-modal > .arco-modal-body {
+  max-height: 75dvh;
+}
+.system-command-modal .command-section,
+.system-command-modal .command-field {
+  display: grid;
+  gap: var(--density-gap);
+  min-width: 0;
+}
+.system-command-modal .command-intro,
+.system-command-modal .command-muted {
+  color: var(--color-text-2);
+}
+.system-command-modal details {
+  border: 1px solid var(--color-border-2);
+  border-radius: var(--density-radius);
+  padding: var(--density-gap);
+}
+.system-command-modal details > :not(summary) {
+  margin-top: var(--density-gap);
+}
+.system-command-modal summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.system-command-modal .command-confirm {
+  display: grid;
+  gap: var(--density-gap);
+  padding: var(--density-gap);
+  background: var(--color-fill-2);
+  border-radius: var(--density-radius);
+}
+.system-command-modal .command-entries {
+  margin-block: var(--density-gap);
+  padding-inline-start: 1.4em;
+}
+.system-command-modal .command-entries li + li {
+  margin-top: var(--density-gap);
+}
+.system-command-modal .command-summary {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 178px), 1fr));
+}
+.system-command-modal .command-summary li {
+  display: grid;
+  padding: var(--density-gap);
+  background: var(--color-fill-2);
+  border-radius: var(--density-radius);
+}
+.system-command-modal dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--density-gap) 20px;
+  margin: var(--density-gap) 0;
+}
+.system-command-modal dd {
+  margin: 0;
+  color: var(--color-text-1);
+}
+.system-command-modal dt {
+  font-size: var(--density-font-small, 12px);
+  color: var(--color-text-2);
+}
+.system-command-modal .command-user-heading {
+  justify-content: space-between;
+}
+.system-command-modal .command-user-heading span {
+  margin-inline-start: var(--density-small);
+  color: var(--color-text-2);
+}
+.system-command-modal .command-help-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--density-gap);
+}
+.system-command-modal .command-help-nav a {
+  color: rgb(var(--link-6));
+}
+@media (max-width: 680px) {
+  .b-command-list > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .b-command-last {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--density-gap);
+  }
+}

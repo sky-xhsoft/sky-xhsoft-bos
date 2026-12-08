@@ -1,0 +1,277 @@
+.crm-page,
+.crm-source {
+  padding: 12px 16px;
+  min-width: 0;
+  color: #202532;
+  background: #f2f4f8;
+  min-height: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.crm-page h1,
+.crm-page h2,
+.crm-page p {
+  margin: 0;
+}
+.crm-page h1 {
+  font-size: 18px;
+}
+.crm-page h2 {
+  font-size: 14px;
+}
+.crm-toolbar,
+.crm-panel > header,
+.crm-notice,
+.crm-setting {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.crm-toolbar {
+  min-height: 32px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.crm-spacer {
+  flex: 1;
+}
+.crm-muted,
+.crm-page small,
+.crm-settings p {
+  color: #667085;
+  font-size: 12px;
+}
+.crm-toolbar button,
+.crm-panel button,
+.crm-page select,
+.crm-toolbar select,
+.crm-setting button,
+.crm-board button,
+.crm-notice button {
+  font: inherit;
+  color: #165dff;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.crm-toolbar button,
+.crm-toolbar select,
+.crm-toolbar input,
+.crm-setting select,
+.crm-settings select {
+  border: 1px solid #dce2ed;
+  border-radius: 4px;
+  background: white;
+  padding: 4px 8px;
+}
+.crm-toolbar label {
+  font-size: 12px;
+}
+.crm-toolbar select {
+  max-width: 150px;
+}
+.crm-toolbar .crm-primary,
+.crm-page .crm-primary {
+  background: #165dff;
+  color: white;
+  border-color: #165dff;
+}
+.crm-toolbar button:disabled,
+.crm-page button:disabled {
+  color: #98a2b3;
+  cursor: default;
+}
+.crm-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+.crm-panel,
+.crm-card,
+.crm-setting {
+  border: 1px solid #dce2ed;
+  border-radius: 5px;
+  background: white;
+}
+.crm-panel {
+  grid-column: span var(--span);
+  padding: 14px;
+  min-width: 0;
+}
+.crm-panel > header {
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.crm-panel header button {
+  font-size: 12px;
+}
+.crm-panel button.crm-kpi {
+  color: #202532;
+  font-size: 24px;
+  font-weight: 700;
+  display: block;
+  padding: 0 0 6px;
+}
+.crm-page button:hover,
+.crm-source button:hover {
+  text-decoration: underline;
+}
+.crm-lines {
+  padding: 0;
+  list-style: none;
+  margin: 0;
+}
+.crm-lines li + li {
+  margin-top: 6px;
+}
+.crm-lines button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  text-align: left;
+  padding: 2px 0;
+  color: inherit;
+  font-size: 13px;
+}
+.crm-lines small {
+  text-align: right;
+}
+.crm-lines .crm-bar-row {
+  display: grid;
+  grid-template-columns: minmax(48px, auto) 1fr minmax(105px, auto);
+}
+.crm-bar-track i {
+  height: 21px;
+  display: block;
+  border-radius: 3px;
+  background: #2466ed;
+}
+.crm-settings {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.crm-setting {
+  padding: 8px;
+  margin: 8px 0;
+  font-size: 12px;
+}
+.crm-setting strong {
+  flex: 1;
+}
+.crm-setting button {
+  cursor: grab;
+}
+.crm-settings select {
+  font: inherit;
+}
+.crm-setting input {
+  accent-color: #165dff;
+}
+.crm-page [role='alert'] {
+  color: #a52a22;
+  padding: 6px 0;
+}
+.crm-board {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(168px, 1fr);
+  gap: 10px;
+  overflow-x: auto;
+  min-height: 55vh;
+}
+.crm-column {
+  padding: 8px;
+  border-radius: 4px;
+  min-width: 0;
+  background: #edf1f7;
+}
+.crm-column.is-over {
+  outline: 2px solid #165dff;
+  outline-offset: -2px;
+  background: #e7efff;
+}
+.crm-column > header {
+  margin: 0 0 8px;
+}
+.crm-column h2 {
+  margin-bottom: 4px;
+}
+.crm-card {
+  padding: 10px;
+  margin-bottom: 8px;
+  cursor: grab;
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+}
+.crm-card > button {
+  padding: 0;
+  color: inherit;
+  text-align: left;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.crm-card footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.crm-card footer small {
+  text-align: right;
+}
+.crm-notice {
+  justify-content: space-between;
+  margin: 8px 0;
+  padding: 10px !important;
+  border: 1px solid #f1bcb9;
+  background: #fff5f3;
+  border-radius: 5px;
+}
+.crm-dialog {
+  display: grid;
+  gap: 12px;
+}
+.crm-dialog label {
+  display: grid;
+  gap: 4px;
+}
+.crm-dialog input,
+.crm-dialog select,
+.crm-dialog textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+@media (max-width: 760px) {
+  .crm-page {
+    padding: 10px;
+  }
+  .crm-panel {
+    grid-column: span 12;
+  }
+  .crm-toolbar {
+    row-gap: 8px;
+  }
+}
+.crm-card .crm-move {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+}
+.crm-card:focus-within .crm-move,
+.crm-card:hover .crm-move {
+  position: static;
+  clip-path: none;
+  width: auto;
+  height: auto;
+  font-size: 12px;
+}
+.crm-trend {
+  max-height: 240px;
+  overflow: auto;
+}

@@ -1,0 +1,1204 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "A线列表动作与门户增量契约",
+    "version": "A-round2"
+  },
+  "paths": {
+    "/api/a/lists/{table}/scope": {
+      "get": {
+        "summary": "按内核授权查询核对当前页、选中行或结果集范围；只读，不构成写入计划",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "page",
+                "selected",
+                "result"
+              ]
+            }
+          },
+          {
+            "name": "ids",
+            "in": "query",
+            "description": "当前页或选中行的十进制字符串ID，逗号分隔，最多100条，禁止重复；结果集不得传入",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "与GET /api/data/{table}相同的JSON条件DSL",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "name": "parent_table",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "parent_id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "有序范围，ID以字符串返回；最多5000条，超限拒绝而非截断。当前权限与固定父键每次重新校验。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "scope",
+                    "ids",
+                    "count"
+                  ],
+                  "properties": {
+                    "scope": {
+                      "type": "string",
+                      "enum": [
+                        "page",
+                        "selected",
+                        "result"
+                      ]
+                    },
+                    "ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[1-9][0-9]*$"
+                      }
+                    },
+                    "count": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 5000
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "查询、排序或固定父键参数无效"
+          },
+          "401": {
+            "description": "未登录或会话失效"
+          },
+          "403": {
+            "description": "当前用户没有查询权或表MASK不允许Q"
+          },
+          "404": {
+            "description": "表未发布、父对象不存在或上级停用"
+          },
+          "422": {
+            "description": "范围类型、ID或成员验证失败，或结果超过5000条"
+          }
+        }
+      }
+    },
+    "/api/a/lists/{table}/capabilities": {
+      "get": {
+        "summary": "B统一Q/A/M/BulkExport能力、字段投影、唯一键、元数据版本及支持格式",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；批量操作还须检查逐行结果和state"
+          },
+          "400": {
+            "description": "参数或查询无效"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "动作/表/字段权限不足"
+          },
+          "404": {
+            "description": "未发布或来源不可见"
+          },
+          "409": {
+            "description": "版本/计划过期或幂等冲突"
+          },
+          "422": {
+            "description": "业务校验失败"
+          },
+          "429": {
+            "description": "本线后台任务忙"
+          }
+        }
+      }
+    },
+    "/api/a/lists/{table}/plans/{kind}": {
+      "post": {
+        "summary": "冻结copy/selected/result计划；copy/selected最多20行，result最多5000行；草稿不写业务表、不取号",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；批量操作还须检查逐行结果和state"
+          },
+          "400": {
+            "description": "参数或查询无效"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "动作/表/字段权限不足"
+          },
+          "404": {
+            "description": "未发布或来源不可见"
+          },
+          "409": {
+            "description": "版本/计划过期或幂等冲突"
+          },
+          "422": {
+            "description": "业务校验失败"
+          },
+          "429": {
+            "description": "本线后台任务忙"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Prepare"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/a/operations/{operation}": {
+      "get": {
+        "summary": "读取本人计划及逐行状态；重新校验来源权限并隐藏不可见行",
+        "parameters": [
+          {
+            "name": "operation",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；批量操作还须检查逐行结果和state"
+          },
+          "400": {
+            "description": "参数或查询无效"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "动作/表/字段权限不足"
+          },
+          "404": {
+            "description": "未发布或来源不可见"
+          },
+          "409": {
+            "description": "版本/计划过期或幂等冲突"
+          },
+          "422": {
+            "description": "业务校验失败"
+          },
+          "429": {
+            "description": "本线后台任务忙"
+          }
+        }
+      }
+    },
+    "/api/a/operations/{operation}/execute": {
+      "post": {
+        "summary": "执行可重试计划；selected整批，copy/result默认逐行；后台仅超过100行且逐行策略",
+        "parameters": [
+          {
+            "name": "operation",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；批量操作还须检查逐行结果和state"
+          },
+          "400": {
+            "description": "参数或查询无效"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "动作/表/字段权限不足"
+          },
+          "404": {
+            "description": "未发布或来源不可见"
+          },
+          "409": {
+            "description": "版本/计划过期或幂等冲突"
+          },
+          "422": {
+            "description": "业务校验失败"
+          },
+          "429": {
+            "description": "本线后台任务忙"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Execute"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/a/operations/{operation}/errors": {
+      "get": {
+        "summary": "发布仅含失败/跳过行的CSV；包含原表头、物理行号、错误原因",
+        "parameters": [
+          {
+            "name": "operation",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；批量操作还须检查逐行结果和state"
+          },
+          "400": {
+            "description": "参数或查询无效"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "动作/表/字段权限不足"
+          },
+          "404": {
+            "description": "未发布或来源不可见"
+          },
+          "409": {
+            "description": "版本/计划过期或幂等冲突"
+          },
+          "422": {
+            "description": "业务校验失败"
+          },
+          "429": {
+            "description": "本线后台任务忙"
+          }
+        }
+      }
+    },
+    "/api/a/lists/{table}/exports": {
+      "post": {
+        "summary": "要求B批量导出位17；按页/选择/结果集及指定字段顺序生成真实CSV/XLSX/TXT",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；批量操作还须检查逐行结果和state"
+          },
+          "400": {
+            "description": "参数或查询无效"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "动作/表/字段权限不足"
+          },
+          "404": {
+            "description": "未发布或来源不可见"
+          },
+          "409": {
+            "description": "版本/计划过期或幂等冲突"
+          },
+          "422": {
+            "description": "业务校验失败"
+          },
+          "429": {
+            "description": "本线后台任务忙"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Export"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/a/lists/{table}/print": {
+      "post": {
+        "summary": "选择当前表L模板，生成转义HTML打印预览；不提交业务、不增加纸张计数",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；批量操作还须检查逐行结果和state"
+          },
+          "400": {
+            "description": "参数或查询无效"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "动作/表/字段权限不足"
+          },
+          "404": {
+            "description": "未发布或来源不可见"
+          },
+          "409": {
+            "description": "版本/计划过期或幂等冲突"
+          },
+          "422": {
+            "description": "业务校验失败"
+          },
+          "429": {
+            "description": "本线后台任务忙"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Print"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/a/lists/{table}/templates": {
+      "get": {
+        "summary": "读取当前表可用L模板及当前用户偏好；要求B批量导出位17",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；批量操作还须检查逐行结果和state"
+          },
+          "400": {
+            "description": "参数或查询无效"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "动作/表/字段权限不足"
+          },
+          "404": {
+            "description": "未发布或来源不可见"
+          },
+          "409": {
+            "description": "版本/计划过期或幂等冲突"
+          },
+          "422": {
+            "description": "业务校验失败"
+          },
+          "429": {
+            "description": "本线后台任务忙"
+          }
+        }
+      },
+      "post": {
+        "summary": "显式生成本线自动模板配置（201）；要求B批量导出位17及模板A权限",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；批量操作还须检查逐行结果和state"
+          },
+          "400": {
+            "description": "参数或查询无效"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "动作/表/字段权限不足"
+          },
+          "404": {
+            "description": "未发布或来源不可见"
+          },
+          "409": {
+            "description": "版本/计划过期或幂等冲突"
+          },
+          "422": {
+            "description": "业务校验失败"
+          },
+          "429": {
+            "description": "本线后台任务忙"
+          },
+          "201": {
+            "description": "已新增模板ID"
+          }
+        }
+      }
+    },
+    "/api/a/files/{artifact}": {
+      "get": {
+        "summary": "本人未过期产物；重新校验B查询/批量导出位、场景MASK、字段等级和原来源记录权限",
+        "parameters": [
+          {
+            "name": "artifact",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "文件字节；inline=1仅允许HTML；安全Content-Disposition与CSP"
+          },
+          "400": {
+            "description": "参数或查询无效"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "动作/表/字段权限不足"
+          },
+          "404": {
+            "description": "未发布或来源不可见"
+          },
+          "409": {
+            "description": "版本/计划过期或幂等冲突"
+          },
+          "422": {
+            "description": "业务校验失败"
+          },
+          "429": {
+            "description": "本线后台任务忙"
+          }
+        }
+      }
+    },
+    "/api/a/lists/{table}/import-template": {
+      "get": {
+        "summary": "下载mode=create/update的CSV/XLSX模板；更新含id；按A/M字段投影",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "create",
+                "update"
+              ]
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "csv",
+                "xlsx"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CSV/XLSX字节"
+          },
+          "400": {
+            "description": "参数或查询无效"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "动作/表/字段权限不足"
+          },
+          "404": {
+            "description": "未发布或来源不可见"
+          },
+          "409": {
+            "description": "版本/计划过期或幂等冲突"
+          },
+          "422": {
+            "description": "业务校验失败"
+          },
+          "429": {
+            "description": "本线后台任务忙"
+          }
+        }
+      }
+    },
+    "/api/a/lists/{table}/imports": {
+      "post": {
+        "summary": "解析首工作表→表头映射→授权/引用/类型/唯一键校验→持久化计划；不写业务表",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；批量操作还须检查逐行结果和state"
+          },
+          "400": {
+            "description": "参数或查询无效"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "动作/表/字段权限不足"
+          },
+          "404": {
+            "description": "未发布或来源不可见"
+          },
+          "409": {
+            "description": "版本/计划过期或幂等冲突"
+          },
+          "422": {
+            "description": "业务校验失败"
+          },
+          "429": {
+            "description": "本线后台任务忙"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file",
+                  "options"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "options": {
+                    "type": "string",
+                    "description": "JSON编码ImportOptions"
+                  },
+                  "separator": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/a/configs/{table}/{id}/clear": {
+      "post": {
+        "summary": "仅三类配置的M权限；提升该kind/id持久版本并失效配置缓存",
+        "parameters": [
+          {
+            "name": "table",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功；批量操作还须检查逐行结果和state"
+          },
+          "400": {
+            "description": "参数或查询无效"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "动作/表/字段权限不足"
+          },
+          "404": {
+            "description": "未发布或来源不可见"
+          },
+          "409": {
+            "description": "版本/计划过期或幂等冲突"
+          },
+          "422": {
+            "description": "业务校验失败"
+          },
+          "429": {
+            "description": "本线后台任务忙"
+          }
+        }
+      }
+    },
+    "/api/a/portal": {
+      "get": {
+        "summary": "列出当前用户可访问的已发布门户",
+        "responses": {
+          "200": { "description": "rows 含门户 id 和可见标题，最多 100 项" },
+          "401": { "description": "会话失效" }
+        }
+      }
+    },
+    "/api/a/portal/{id}": {
+      "get": {
+        "summary": "读取已发布门户及当前用户可访问的内容",
+        "description": "单列表门户使用固定筛选、排序、字段 MASK、搜索及分页。区块门户按发布定义和个人布局返回 blocks、block_catalog 和 layout（如有）。",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "门户内容，包含适用的列、行、分页信息或门户区块"
+          },
+          "400": {
+            "description": "参数或查询无效"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "当前用户无门户或来源访问权限"
+          },
+          "404": {
+            "description": "未发布或来源不可见"
+          },
+          "409": {
+            "description": "版本/计划过期或幂等冲突"
+          },
+          "422": {
+            "description": "业务校验失败"
+          },
+          "429": {
+            "description": "本线后台任务忙"
+          }
+        }
+      }
+    },
+    "/api/a/portal/{id}/layout": {
+      "parameters": [
+        { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } },
+        { "name": "group", "in": "query", "description": "维护指定角色布局，需门户修改权限", "schema": { "type": "integer", "format": "int64", "minimum": 1 } }
+      ],
+      "get": {
+        "summary": "读取个人布局、角色布局及管理能力",
+        "responses": {
+          "200": { "description": "返回 personal、roles、manage_roles" },
+          "401": { "description": "会话失效" },
+          "403": { "description": "权限不足" },
+          "404": { "description": "门户或角色不可用" }
+        }
+      },
+      "put": {
+        "summary": "保存个人或指定角色的门户布局",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["components", "previous"],
+                "properties": {
+                  "components": {
+                    "type": "array",
+                    "maxItems": 100,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "key": { "type": "string" },
+                        "width": { "type": "integer", "minimum": 1, "maximum": 12 },
+                        "height": { "enum": ["", "compact", "standard", "tall"] },
+                        "visible": { "type": "boolean" }
+                      }
+                    }
+                  },
+                  "previous": { "type": ["array", "null"], "description": "原布局。此前未保存布局时传 null。" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "saved 为 true" },
+          "401": { "description": "会话失效" },
+          "403": { "description": "权限不足" },
+          "404": { "description": "门户或角色不可用" },
+          "409": { "description": "布局已有并发修改" },
+          "422": { "description": "缺少原布局或提交的布局无效" }
+        }
+      },
+      "delete": {
+        "summary": "删除个人或指定角色的门户布局",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["previous"],
+                "properties": {
+                  "previous": { "type": ["array", "null"], "description": "原布局。此前未保存布局时传 null。" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "removed 为 true" },
+          "401": { "description": "会话失效" },
+          "403": { "description": "权限不足" },
+          "404": { "description": "门户或角色不可用" },
+          "409": { "description": "布局已有并发修改" },
+          "422": { "description": "缺少原布局" }
+        }
+      }
+    }
+  },
+  "x-a-maintenance": {
+    "tables": [
+      "ad_listdataconf",
+      "ad_listuiconf",
+      "ad_objuiconf",
+      "dw_tools",
+      "a_print_template",
+      "a_portal"
+    ],
+    "crud": "复用既有/api/meta、/api/data、/api/references及会话/CSRF/表与字段MASK。",
+    "not-a-write-plan": "scope仍是只读核对；执行必须使用plans或imports生成的持久化计划。",
+    "ad-report": "E拥有规范AD_REPORT；本线a_print_template为可替换本地适配，Engine.Templates提供注入端口，不创建AD_REPORT。",
+    "retired": "Q4b7：月份/日历维度及calendar CLI退役；通用日期控件、参数、报表和导入转换保留。"
+  },
+  "components": {
+    "schemas": {
+      "Query": {
+        "type": "object",
+        "required": [
+          "scope"
+        ],
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "page",
+              "selected",
+              "result"
+            ]
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          },
+          "filter": {
+            "type": "object",
+            "description": "既有授权列表条件DSL；不接SQL"
+          },
+          "sort": {
+            "type": "string"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ]
+          },
+          "parent": {
+            "type": "object",
+            "properties": {
+              "table": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "Prepare": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "$ref": "#/components/schemas/Query"
+          },
+          "strategy": {
+            "type": "string",
+            "enum": [
+              "per-row",
+              "atomic"
+            ]
+          },
+          "assignments": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "mode"
+              ],
+              "properties": {
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "value",
+                    "null",
+                    "empty",
+                    "formula"
+                  ]
+                },
+                "value": {}
+              }
+            }
+          }
+        }
+      },
+      "Execute": {
+        "type": "object",
+        "required": [
+          "key"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "幂等请求键；同操作同键不同输入409"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "skip_invalid": {
+            "type": "boolean"
+          },
+          "background": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Export": {
+        "type": "object",
+        "required": [
+          "query",
+          "format",
+          "columns"
+        ],
+        "properties": {
+          "query": {
+            "$ref": "#/components/schemas/Query"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "csv",
+              "xlsx",
+              "txt"
+            ]
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "已发布可读字段key，保留传入顺序"
+          },
+          "headers": {
+            "type": "boolean"
+          },
+          "labels": {
+            "type": "boolean"
+          },
+          "separator": {
+            "type": "string"
+          }
+        }
+      },
+      "Print": {
+        "type": "object",
+        "required": [
+          "query",
+          "template_id"
+        ],
+        "properties": {
+          "query": {
+            "$ref": "#/components/schemas/Query"
+          },
+          "template_id": {
+            "type": "string"
+          },
+          "remember": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Artifact": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "filename": {
+            "type": "string"
+          },
+          "content_type": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer"
+          },
+          "rows": {
+            "type": "integer"
+          }
+        }
+      },
+      "ImportOptions": {
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "inspect",
+              "create",
+              "update",
+              "upsert"
+            ]
+          },
+          "strategy": {
+            "type": "string",
+            "enum": [
+              "per-row",
+              "atomic"
+            ]
+          },
+          "mapping": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "与文件列对齐；空字符串忽略该列"
+          },
+          "unique_key": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "仅发布的物理/逻辑唯一键，或id；不任意指定字段"
+          },
+          "start_row": {
+            "type": "integer",
+            "minimum": 2
+          },
+          "start_column": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "skip_rows": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "ignore_empty": {
+            "type": "boolean"
+          },
+          "parent": {
+            "type": "object",
+            "properties": {
+              "table": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-a-runtime": {
+    "limits": {
+      "plan_ttl": "1小时",
+      "artifact_ttl": "1小时",
+      "rows": 5000,
+      "copy_selected": 20,
+      "upload_bytes": 5242880,
+      "xlsx_inflated_bytes": 20971520
+    },
+    "values": "NULL：赋值mode=null/导入#NULL#；空串：mode=empty/空单元格；ignore_empty仅更新时跳过空值。",
+    "transactions": "selected固定atomic；copy/result/import可per-row或atomic；逐行成功有持久回执，重试只执行未成功行。atomic任一失败整批回滚。",
+    "formula": "仅数值有理数四则、OLD/OLD.field与sysdate±整数日；不运行SQL/Java/JS；不支持表达式明确报错。",
+    "permissions": "统一使用B Service.Authorize/Where；A动作X映射BulkExport（位17），旧MASK的X不授予导出权。所有读写复用BeginPolicy事务、操作范围、租户/组织及字段grade/MASK；普通保存、批量修改及导入共用版本检查与D工作流状态钩子。",
+    "jobs": "Dispatcher.Dispatch(operationID, work)可替换；本地最多1个任务，无持久调度器；重启后凭持久计划/逐行回执重试，不承诺自动恢复。",
+    "callbacks": "公共saveWithinTx及MutationHook CheckMutable/AC/AM/ParentAM；D接入真实生命周期时使用同一事务。",
+    "files": "本线PG bytea产物可替换E文件端口；不执行旧URL/脚本、JRXML/Velocity或PDF生成副作用。"
+  }
+}

@@ -1,0 +1,29 @@
+.c-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 18px;
+}
+.c-actions .arco-alert {
+  flex-basis: 100%;
+}
+.c-action-form {
+  display: grid;
+  gap: 16px;
+}
+.c-action-form label {
+  display: grid;
+  gap: 6px;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.c-run-logs {
+  padding: 12px 20px;
+  background: #f7f9fc;
+  max-height: 360px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}

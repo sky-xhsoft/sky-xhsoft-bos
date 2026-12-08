@@ -1,0 +1,1428 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BA 报表配置与执行契约片段",
+    "version": "2.0.0",
+    "description": "Q4b4已移除旧静态目录GET和销售演示，原目录仅离线归档；BA支持实时配置、受控多维查询、汇总导出及AD_QUERY。Jasper、MDX和原SQL/PRE不执行。"
+  },
+  "paths": {
+    "/api/e/report-query/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {"type": "integer", "minimum": 1}
+        }
+      ],
+      "get": {
+        "summary": "读取报表模板组、说明和类型化查询条件",
+        "security": [{"session": []}],
+        "responses": {
+          "200": {
+            "description": "当前已发布报表模板与条件",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/BAReportQueryView"}}}
+          },
+          "401": {"description": "会话失效"},
+          "403": {"description": "当前身份的报表、事实字段或结果权限不足"}
+        },
+        "parameters": [
+          {
+            "name": "template",
+            "in": "query",
+            "required": false,
+            "schema": {"type": "integer", "minimum": 1}
+          }
+        ]
+      }
+    },
+    "/api/e/report-query/{id}/jobs": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {"type": "integer", "minimum": 1}
+        }
+      ],
+      "post": {
+        "summary": "提交多维数据表后台任务",
+        "security": [{"session": []}],
+        "responses": {
+          "202": {
+            "description": "任务已受理",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["run_id", "status"],
+                  "properties": {"run_id": {"type": "string"}, "status": {"type": "string"}}
+                }
+              }
+            }
+          },
+          "409": {"description": "已发布报表定义已变化，或同一幂等键的请求内容不同"},
+          "422": {"description": "查询条件、任务参数或配置不满足运行规则"},
+          "401": {"description": "会话失效"},
+          "403": {"description": "当前身份的报表、事实字段或结果权限不足"}
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {"type": "string", "minLength": 1, "maxLength": 150}
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/BAReportQueryInput"}}}
+        }
+      }
+    },
+    "/api/e/report-query/{id}/quick-export": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {"type": "integer", "minimum": 1}
+        }
+      ],
+      "post": {
+        "summary": "按启用的行定义和度量直接导出 CSV",
+        "security": [{"session": []}],
+        "responses": {
+          "200": {
+            "description": "CSV 附件",
+            "content": {"text/csv": {"schema": {"type": "string", "format": "binary"}}}
+          },
+          "409": {"description": "已发布报表定义已变化，或同一幂等键的请求内容不同"},
+          "422": {"description": "查询条件、任务参数或配置不满足运行规则"},
+          "401": {"description": "会话失效"},
+          "403": {"description": "当前身份的报表、事实字段或结果权限不足"}
+        },
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/BAReportQueryInput"}}}
+        }
+      }
+    },
+    "/api/e/report-query/{id}/history": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {"type": "integer", "minimum": 1}
+        }
+      ],
+      "get": {
+        "summary": "读取当前模板的个人结果、运行统计和空间",
+        "security": [{"session": []}],
+        "responses": {
+          "200": {
+            "description": "历史文件及任务状态",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/BAReportHistory"}}}
+          },
+          "401": {"description": "会话失效"},
+          "403": {"description": "当前身份的报表、事实字段或结果权限不足"}
+        }
+      }
+    },
+    "/api/e/report-query/{id}/history/{run}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {"type": "integer", "minimum": 1}
+        },
+        {
+          "name": "run",
+          "in": "path",
+          "required": true,
+          "schema": {"type": "integer", "minimum": 1}
+        }
+      ],
+      "get": {
+        "summary": "下载 CUS 或查看、下载旧 HTML 结果",
+        "security": [{"session": []}],
+        "responses": {
+          "200": {
+            "description": "CUS 始终以附件返回。旧 HTML 默认在页内查看。下载需要当前导出权限。",
+            "content": {
+              "application/x-7z-compressed": {"schema": {"type": "string", "format": "binary"}},
+              "text/html": {"schema": {"type": "string", "format": "binary"}}
+            }
+          },
+          "404": {"description": "本人在当前租户和模板下没有该结果文件"},
+          "401": {"description": "会话失效"},
+          "403": {"description": "当前身份的报表、事实字段或结果权限不足"}
+        },
+        "parameters": [
+          {
+            "name": "download",
+            "in": "query",
+            "required": false,
+            "schema": {"type": "integer", "enum": [1]}
+          }
+        ]
+      },
+      "delete": {
+        "summary": "删除个人结果文件并释放空间",
+        "security": [{"session": []}],
+        "responses": {
+          "200": {
+            "description": "文件已删除",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["deleted"],
+                  "properties": {"deleted": {"const": true}}
+                }
+              }
+            }
+          },
+          "404": {"description": "本人在当前租户和模板下没有该结果文件"},
+          "401": {"description": "会话失效"},
+          "403": {"description": "当前身份的报表、事实字段或结果权限不足"}
+        }
+      }
+    },
+    "/api/e/report-query/{id}/history/{run}/pivot": {
+      "parameters": [{"$ref": "#/components/parameters/ReportTemplateID"}, {"$ref": "#/components/parameters/ReportRunID"}],
+      "get": {
+        "summary": "读取历史 CUS 的初始轴、度量和导出权限",
+        "security": [{"session": []}],
+        "responses": {"200": {"description": "name、dimensions（id、label、position）、measures（id、label、可选 can_group）及 can_export"}, "404": {"description": "没有可用透视结果"}}
+      },
+      "post": {
+        "summary": "按当前字段布局、成员筛选与排序汇总历史快照",
+        "security": [{"session": []}],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/BAReportPivotLayout"}}}
+        },
+        "responses": {"200": {"description": "columns、rows、source_rows，包含 grouping 标记和各轴排序序号。view.page 请求返回 row_page、column_page、row_pages、column_pages、row_groups、column_groups。"}, "422": {"description": "布局、过滤或结果尺寸无效"}}
+      }
+    },
+    "/api/e/report-query/{id}/history/{run}/pivot/export": {
+      "parameters": [{"$ref": "#/components/parameters/ReportTemplateID"}, {"$ref": "#/components/parameters/ReportRunID"}],
+      "post": {
+        "summary": "导出完整透视布局为 XLSX 或 CSV",
+        "security": [{"session": []}],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/BAReportPivotLayout"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "按 format 返回 XLSX 或 CSV 附件",
+            "content": {
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {"schema": {"type": "string", "format": "binary"}},
+              "text/csv": {"schema": {"type": "string", "format": "binary"}}
+            }
+          },
+          "403": {"description": "当前权限不允许导出"}
+        }
+      }
+    },
+    "/api/e/report-query/{id}/history/{run}/pivot/members/{dimension}": {
+      "parameters": [
+        {"$ref": "#/components/parameters/ReportTemplateID"},
+        {"$ref": "#/components/parameters/ReportRunID"},
+        {"name": "dimension", "in": "path", "required": true, "description": "维度 ID，或可作为维度的原始度量的负 ID", "schema": {"type": "integer"}},
+        {"name": "q", "in": "query", "schema": {"type": "string"}}
+      ],
+      "get": {
+        "summary": "搜索历史快照中的维度成员",
+        "security": [{"session": []}],
+        "responses": {"200": {"description": "items 返回最多 200 个成员，more 表示仍有匹配项"}}
+      }
+    },
+    "/api/e/config/templates/{id}/definition": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      ],
+      "get": {
+        "summary": "读取当前授权模板定义与事实字段候选",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "一致的定义/版本快照；不会触发运行",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BADefinitionView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求格式无效"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "模板、定义或事实字段/记录权限不足"
+          },
+          "404": {
+            "description": "未发布或不存在"
+          },
+          "422": {
+            "description": "定义校验失败；已有配置保持不变"
+          }
+        }
+      },
+      "put": {
+        "summary": "替换维度/度量；父模板锁、乐观版本、同事务授权与审计",
+        "description": "需要模板M、子表A/M/D及全部当前定义行权限。结构字段由专用设计器维护；通用对象MASK仍保留原只读限制。旧配置不会被部分删除。",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-XHSKY-CSRF",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BADefinition"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "已保存新定义",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["id", "revision"],
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "revision": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求格式无效"
+          },
+          "401": {
+            "description": "会话失效"
+          },
+          "403": {
+            "description": "模板、定义或事实字段/记录权限不足"
+          },
+          "404": {
+            "description": "未发布或不存在"
+          },
+          "409": {
+            "description": "配置版本冲突"
+          },
+          "422": {
+            "description": "定义校验失败；已有配置保持不变"
+          }
+        }
+      }
+    },
+    "/api/e/config/templates/{id}/run": {
+      "post": {
+        "summary": "运行受控多维定义",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BAResult"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "当前表/字段/行范围或导出权限不足"
+          },
+          "409": {
+            "description": "版本过期或名称重复"
+          },
+          "422": {
+            "description": "受控定义无效、资源超限或配置未迁移"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BARun"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/e/config/templates/{id}/export": {
+      "post": {
+        "summary": "重新授权并导出受控多维定义",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "当前表/字段/行范围或导出权限不足"
+          },
+          "409": {
+            "description": "版本过期或名称重复"
+          },
+          "422": {
+            "description": "受控定义无效、资源超限或配置未迁移"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BARun"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/e/queries/{id}/run": {
+      "post": {
+        "summary": "运行受控多维定义",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BAResult"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "当前表/字段/行范围或导出权限不足"
+          },
+          "409": {
+            "description": "版本过期或名称重复"
+          },
+          "422": {
+            "description": "受控定义无效、资源超限或配置未迁移"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BARun"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/e/queries/{id}/export": {
+      "post": {
+        "summary": "重新授权并导出受控多维定义",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "当前表/字段/行范围或导出权限不足"
+          },
+          "409": {
+            "description": "版本过期或名称重复"
+          },
+          "422": {
+            "description": "受控定义无效、资源超限或配置未迁移"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BARun"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/e/queries/{id}/definition": {
+      "get": {
+        "summary": "读取AD_QUERY结构化定义",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BADefinitionView"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "当前表/字段/行范围或导出权限不足"
+          },
+          "409": {
+            "description": "版本过期或名称重复"
+          },
+          "422": {
+            "description": "受控定义无效、资源超限或配置未迁移"
+          }
+        }
+      },
+      "put": {
+        "summary": "保存AD_QUERY独立结构化定义",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "revision": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "当前表/字段/行范围或导出权限不足"
+          },
+          "409": {
+            "description": "版本过期或名称重复"
+          },
+          "422": {
+            "description": "受控定义无效、资源超限或配置未迁移"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BADefinition"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/e/config/templates/{id}/plan": {
+      "post": {
+        "summary": "查看参数化编译计划；需模板修改权限；不返回绑定值且不执行",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "sql": {
+                      "type": "string"
+                    },
+                    "parameter_count": {
+                      "type": "integer"
+                    },
+                    "notice": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "当前表/字段/行范围或导出权限不足"
+          },
+          "409": {
+            "description": "版本过期或名称重复"
+          },
+          "422": {
+            "description": "受控定义无效、资源超限或配置未迁移"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BARun"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/e/config/templates/{id}/actions/{action}": {
+      "post": {
+        "summary": "报表专用动作；预览识别参数不会写入；复制校验全部授权字段；配置包不执行SQL",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "action",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": ["copy", "assign", "recognize", "generate", "package", "clear"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "当前表/字段/行范围或导出权限不足"
+          },
+          "409": {
+            "description": "版本过期或名称重复"
+          },
+          "422": {
+            "description": "受控定义无效、资源超限或配置未迁移"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BAAction"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "ReportTemplateID": {"name": "id", "in": "path", "required": true, "schema": {"type": "integer", "minimum": 1}},
+      "ReportRunID": {"name": "run", "in": "path", "required": true, "schema": {"type": "integer", "minimum": 1}}
+    },
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "xhsky_session"
+      }
+    },
+    "schemas": {
+      "BAReportPivotLayout": {
+        "type": "object",
+        "required": ["rows", "columns", "pages", "measures"],
+        "properties": {
+          "rows": {"$ref": "#/components/schemas/BAReportPivotFieldIds"},
+          "columns": {"$ref": "#/components/schemas/BAReportPivotFieldIds"},
+          "pages": {"$ref": "#/components/schemas/BAReportPivotFieldIds"},
+          "measures": {"type": "array", "items": {"type": "integer"}, "minItems": 1, "uniqueItems": true,
+            "description": "正数为度量 ID，负数为对应维度的非空计数。"},
+          "row_totals": {"type": "boolean"},
+          "column_totals": {"type": "boolean"},
+          "rows_desc": {"type": "boolean", "description": "旧布局的整轴排序。"},
+          "columns_desc": {"type": "boolean", "description": "旧布局的整轴排序。"},
+          "format": {"enum": ["xlsx", "csv"], "description": "仅导出接口接受，默认 xlsx。"},
+          "filters": {
+            "type": "array",
+            "items": {"type": "object", "required": ["id", "value"], "properties": {"id": {"type": "integer"}, "value": {"type": ["string", "null"]}}},
+            "description": "旧客户端的单值页筛选。"
+          },
+          "view": {
+            "type": "object",
+            "description": "存在时启用网页透视布局，可将字段留在可用区。",
+            "properties": {
+              "members": {
+                "type": "array", "items": {
+                  "type": "object", "required": ["id", "values"],
+                  "properties": {
+                    "id": {"type": "integer"},
+                    "exclude": {"type": "boolean", "description": "为真时选择给定集合之外的所有成员。"},
+                    "values": {"type": "array", "items": {"type": ["string", "null"]}, "maxItems": 500}
+                  }
+                }
+              },
+              "sorts": {
+                "type": "array", "items": {
+                  "type": "object", "required": ["id"],
+                  "properties": {
+                    "id": {"type": "integer"}, "desc": {"type": "boolean"},
+                    "measure": {"type": "integer", "description": "零表示成员排序，其他值使用与数据区相同的度量 ID。"}
+                  }
+                }
+              },
+              "footers": {"$ref": "#/components/schemas/BAReportPivotFieldIds"},
+              "collapsed_rows": {"$ref": "#/components/schemas/BAReportPivotGroupPaths"},
+              "collapsed_columns": {"$ref": "#/components/schemas/BAReportPivotGroupPaths"},
+              "collapse_all": {"type": "boolean", "description": "Collapse all row and column groups by default."},
+              "expanded_rows": {"$ref": "#/components/schemas/BAReportPivotGroupPaths"},
+              "expanded_columns": {"$ref": "#/components/schemas/BAReportPivotGroupPaths"},
+              "page": {
+                "type": "object",
+                "description": "零起始索引。预览每页最多 50 行组和 12 列组，越界回到最近有效页。导出始终取全量可见布局。",
+                "properties": {"row": {"type": "integer", "minimum": 0}, "column": {"type": "integer", "minimum": 0}}
+              }
+            }
+          }
+        }
+      },
+      "BAReportPivotFieldIds": {
+        "type": "array", "items": {"type": "integer"}, "uniqueItems": true,
+        "description": "正数为维度 ID，负数为可作为维度的原始度量 ID。"
+      },
+      "BAReportPivotGroupPaths": {
+        "type": "array", "maxItems": 500,
+        "items": {"type": "array", "minItems": 1, "items": {"type": ["string", "null"]}}
+      },
+      "BAReportQueryInput": {
+        "type": "object",
+        "required": ["revision"],
+        "properties": {
+          "revision": {"type": "integer", "minimum": 1},
+          "dimension_ids": {"type": "array", "items": {"type": "integer", "minimum": 1}, "uniqueItems": true},
+          "conditions": {
+            "type": "object",
+            "description": "以查询字段键为索引。缺省使用模板默认值，null 清空；文字、数字和日期用 {input}，选项用字符串，引用用受控的 ids 或 rules。",
+            "additionalProperties": {
+              "oneOf": [
+                {"type": "null"},
+                {"type": "string"},
+                {
+                  "type": "object",
+                  "required": ["input"],
+                  "properties": {"input": {"type": "string"}}
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "ids": {"type": "array", "items": {"type": "integer", "minimum": 1}},
+                    "rules": {"type": "array", "items": {"type": "object"}},
+                    "excluded_ids": {"type": "array", "items": {"type": "integer", "minimum": 1}},
+                    "exclude": {"type": "boolean"}
+                  },
+                  "anyOf": [
+                    {"required": ["ids"]},
+                    {"required": ["rules"]},
+                    {"required": ["excluded_ids"]}
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "BAReportQueryView": {
+        "type": "object",
+        "required": [
+          "id",
+          "revision",
+          "name",
+          "description",
+          "templates",
+          "conditions",
+          "runtime_status",
+          "warnings",
+          "can_modify",
+          "can_export"
+        ],
+        "properties": {
+          "id": {"type": "integer", "minimum": 1},
+          "revision": {"type": "integer", "minimum": 1},
+          "name": {"type": "string"},
+          "description": {"type": "string"},
+          "templates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "name"],
+              "properties": {"id": {"type": "integer", "minimum": 1}, "name": {"type": "string"}}
+            }
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["key", "field", "required"],
+              "properties": {
+                "key": {"type": "string"},
+                "field": {
+                  "type": "object",
+                  "description": "已授权的事实字段元数据，包括类型、引用和选项组",
+                  "properties": {
+                    "id": {"type": "integer", "minimum": 1},
+                    "key": {"type": "string"},
+                    "label": {"type": "string"},
+                    "type": {"enum": ["text", "number", "date"]},
+                    "reference": {"type": "integer", "minimum": 1},
+                    "option_group": {"type": "integer", "minimum": 1}
+                  }
+                },
+                "default": {},
+                "required": {"type": "boolean"},
+                "single": {"type": "boolean"},
+                "control": {"enum": ["date-range", "year-month"]}
+              }
+            }
+          },
+          "runtime_status": {"enum": ["ready", "empty", "unmigrated"]},
+          "warnings": {"type": "array", "items": {"type": "string"}},
+          "can_modify": {"type": "boolean"},
+          "can_export": {"type": "boolean"},
+          "dimensions": {"type": "array", "items": {"type": "object"}},
+          "dimension_limit": {"type": "integer", "minimum": 0},
+          "preferred_dimensions": {"type": "array", "items": {"type": "integer", "minimum": 1}}
+        }
+      },
+      "BAReportHistory": {
+        "type": "object",
+        "required": ["items", "statistics", "quota", "can_download"],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["run_id", "name", "size_bytes", "created_at", "status", "pivot"],
+              "properties": {
+                "run_id": {"type": "string"},
+                "name": {"type": "string"},
+                "size_bytes": {"type": "integer", "minimum": 0},
+                "created_at": {"type": ["string", "null"], "format": "date-time"},
+                "status": {
+                  "enum": [
+                    "queued",
+                    "running",
+                    "retry_wait",
+                    "succeeded",
+                    "failed",
+                    "timed_out",
+                    "cancelled",
+                    "unknown"
+                  ]
+                },
+                "message": {"type": "string"},
+                "pivot": {"type": "boolean"}
+              }
+            }
+          },
+          "statistics": {
+            "type": "object",
+            "required": ["last_ms", "last_rows", "average_ms", "average_rows"],
+            "properties": {
+              "last_ms": {"type": "integer", "minimum": 0},
+              "last_rows": {"type": "integer", "minimum": 0},
+              "average_ms": {"type": "integer", "minimum": 0},
+              "average_rows": {"type": "integer", "minimum": 0}
+            }
+          },
+          "quota": {
+            "type": "object",
+            "required": ["total_bytes", "used_bytes", "remaining_bytes", "source"],
+            "properties": {
+              "total_bytes": {"type": "integer", "minimum": 0},
+              "used_bytes": {"type": "integer", "minimum": 0},
+              "remaining_bytes": {"type": "integer", "minimum": 0},
+              "source": {"const": "default"}
+            }
+          },
+          "can_download": {"type": "boolean"}
+        }
+      },
+      "BAField": {
+        "type": "object",
+        "required": ["id", "key", "label", "type"],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["text", "number", "date"]
+          }
+        }
+      },
+      "BADimension": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["columnlink", "position_", "hidehtml", "isactive"],
+        "properties": {
+          "columnlink": {
+            "type": "string",
+            "description": "已发布且当前可读的直接事实字段 TABLE.COLUMN；SQL与引用链尚未迁移"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "position_": {
+            "type": "string",
+            "enum": ["V", "H", "P"],
+            "description": "引擎含义：V行/H列/P筛选；原维护字典的V/H文字相反"
+          },
+          "orderno": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "0或省略自动按原规则 round(max,-1)+10 分配"
+          },
+          "hidehtml": {
+            "type": "string",
+            "enum": ["Y", "N"]
+          },
+          "measure_order": {
+            "enum": ["", "A", "D"]
+          },
+          "isactive": {
+            "type": "string",
+            "enum": ["Y", "N"]
+          },
+          "ba_bucket": {
+            "enum": ["", "year", "month", "day"]
+          }
+        }
+      },
+      "BAFact": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ad_column_id", "description", "function_", "valuename", "isactive"],
+        "properties": {
+          "ad_column_id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "function_": {
+            "enum": ["", "SUM", "AVG", "MIN", "MAX", "COUNT", "VAR", "STDEV", "MEDIAN"]
+          },
+          "valuename": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,19}$",
+            "description": "同模板忽略大小写唯一"
+          },
+          "userfact": {
+            "type": "string",
+            "maxLength": 255,
+            "description": "空值为直接聚合；以=开头的数值、度量变量、括号与四则运算，拒绝未知变量/循环/SQL/函数调用。"
+          },
+          "valueformat": {
+            "type": "string",
+            "enum": ["", "#0", "#0.00", "#0.0000", "###,###,###", "###,###,##0.00", "0%", "0.00%"]
+          },
+          "sgrade": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 999
+          },
+          "orderno": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "isactive": {
+            "type": "string",
+            "enum": ["Y", "N"]
+          }
+        }
+      },
+      "BADefinition": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["revision", "dimensions", "facts"],
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "dimensions": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "$ref": "#/components/schemas/BADimension"
+            }
+          },
+          "facts": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "$ref": "#/components/schemas/BAFact"
+            }
+          },
+          "filters": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "$ref": "#/components/schemas/BAFilter"
+            }
+          },
+          "row_totals": {
+            "type": "boolean"
+          },
+          "column_totals": {
+            "type": "boolean"
+          }
+        }
+      },
+      "BADefinitionView": {
+        "type": "object",
+        "required": [
+          "revision",
+          "dimensions",
+          "facts",
+          "name",
+          "source_table",
+          "fields",
+          "warnings",
+          "runtime_status"
+        ],
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "dimensions": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "$ref": "#/components/schemas/BADimension"
+            }
+          },
+          "facts": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "$ref": "#/components/schemas/BAFact"
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "source_table": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BAField"
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "runtime_status": {
+            "enum": ["ready", "empty", "unmigrated"]
+          },
+          "parameters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BAParameter"
+            }
+          },
+          "filters": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "$ref": "#/components/schemas/BAFilter"
+            }
+          },
+          "row_totals": {
+            "type": "boolean"
+          },
+          "column_totals": {
+            "type": "boolean"
+          },
+          "can_export": {
+            "type": "boolean"
+          },
+          "can_modify": {
+            "type": "boolean"
+          }
+        }
+      },
+      "BAFilter": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["field", "op", "values"],
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "op": {
+            "enum": [
+              "eq",
+              "ne",
+              "lt",
+              "le",
+              "gt",
+              "ge",
+              "in",
+              "notIn",
+              "between",
+              "contains",
+              "isNull",
+              "notNull"
+            ]
+          },
+          "values": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "string",
+              "maxLength": 1000
+            }
+          }
+        }
+      },
+      "BAParameter": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "paratype": {
+            "type": "string"
+          },
+          "defaultvalue": {
+            "type": "string"
+          },
+          "nullable": {
+            "type": "string"
+          },
+          "selectiontype": {
+            "type": "string"
+          },
+          "ad_column_id": {
+            "type": "integer"
+          }
+        }
+      },
+      "BARun": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["revision"],
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "filters": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "$ref": "#/components/schemas/BAFilter"
+            }
+          },
+          "parameters": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "format": {
+            "enum": ["csv", "xlsx"]
+          },
+          "layout": {
+            "enum": ["pivot", "flat"],
+            "default": "pivot",
+            "description": "pivot与屏幕透视结构一致；flat为快速分组长表，均包含已启用汇总。"
+          }
+        }
+      },
+      "BAResult": {
+        "type": "object",
+        "required": ["name", "revision", "source_rows", "columns", "rows"],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "source_rows": {
+            "type": "integer"
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "axis": {
+                  "type": "string"
+                },
+                "format": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "rows": {
+            "type": "array",
+            "maxItems": 10000,
+            "items": {
+              "type": "object",
+              "description": "dN维度，g_dN=1表示汇总成员，fN十进制文本或null。"
+            }
+          }
+        }
+      },
+      "BAAction": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["revision"],
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "private": {
+            "type": "boolean"
+          },
+          "owner_id": {
+            "type": "integer"
+          },
+          "xml": {
+            "type": "string",
+            "maxLength": 262144
+          },
+          "apply": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

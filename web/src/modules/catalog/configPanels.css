@@ -1,0 +1,299 @@
+/*
+ * Shared look for the nested configuration panels shown in 表单配置 and the
+ * field detail. The panels keep their native controls (behaviour, v-model and
+ * tests stay as they are); this sheet gives them the Arco tokens, sizes and
+ * spacing used by the rest of the object page.
+ */
+.config-panels {
+  --config-control-height: 32px;
+  color: var(--color-text-1);
+  font-size: 14px;
+}
+
+/* Panel card: every topic panel is a <section aria-label>. */
+.config-panels section[aria-label]:not(.form-settings) {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border-2);
+  border-radius: var(--border-radius-medium, 4px);
+  background: var(--color-bg-2);
+  overflow-wrap: anywhere;
+}
+
+/* Collapsed panel: only the loader button (and maybe an error) is shown. */
+.config-panels section[aria-label]:not(.form-settings):not(:has(h3, fieldset, ul)) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 0;
+  padding: 6px 8px;
+}
+.config-panels section[aria-label]:not(:has(h3, fieldset, ul)) > button {
+  min-width: 168px;
+  margin: 0 8px 0 0;
+  justify-content: space-between;
+  color: var(--color-text-1);
+  font-weight: 500;
+  background: transparent;
+  border-color: transparent;
+}
+.config-panels section[aria-label]:not(:has(h3, fieldset, ul)) > button::after {
+  /* Text-free chevron: generated text would join the button's accessible name. */
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin-left: 16px;
+  border-right: 1.5px solid rgb(var(--primary-6));
+  border-bottom: 1.5px solid rgb(var(--primary-6));
+  transform: rotate(45deg) translate(-2px, -2px);
+}
+.config-panels section[aria-label]:not(:has(h3, fieldset, ul)) > button:hover:not(:disabled) {
+  background: var(--color-fill-2);
+}
+
+.config-panels h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 24px;
+}
+.config-panels h4 {
+  flex-basis: 100%;
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+.config-panels p {
+  margin: 4px 0 8px;
+  color: var(--color-text-2);
+  line-height: 1.6;
+}
+.config-panels p[role='alert'],
+.config-panels [role='alert'] {
+  color: rgb(var(--danger-6));
+}
+
+/* Lists of existing drafts. */
+.config-panels ul {
+  margin: 4px 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.config-panels li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 6px 0;
+  color: var(--color-text-2);
+  border-bottom: 1px dashed var(--color-border-1);
+}
+.config-panels li:last-child {
+  border-bottom: 0;
+}
+
+/* Buttons: Arco secondary by default, primary for save actions. */
+.config-panels button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--config-control-height);
+  max-width: 100%;
+  margin: 0 8px 8px 0;
+  padding: 0 15px;
+  color: var(--color-text-2);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: normal;
+  text-align: left;
+  background: var(--color-secondary, var(--color-fill-2));
+  border: 1px solid transparent;
+  border-radius: var(--border-radius-small);
+  cursor: pointer;
+  transition:
+    background-color 0.1s linear,
+    color 0.1s linear;
+}
+.config-panels li > button {
+  margin: 0;
+}
+.config-panels button:hover:not(:disabled) {
+  background: var(--color-secondary-hover, var(--color-fill-3));
+}
+.config-panels button[aria-pressed='true'] {
+  color: rgb(var(--primary-6));
+  background: var(--color-primary-light-1);
+}
+.config-panels button.config-primary,
+.config-panels button[type='submit'] {
+  color: var(--color-white);
+  background: rgb(var(--primary-6));
+}
+.config-panels button.config-primary:hover:not(:disabled),
+.config-panels button[type='submit']:hover:not(:disabled) {
+  background: rgb(var(--primary-5));
+}
+.config-panels button:disabled,
+.config-panels fieldset:disabled button {
+  color: var(--color-text-4);
+  background: var(--color-secondary-disabled, var(--color-fill-1));
+  cursor: not-allowed;
+}
+.config-panels button:focus-visible {
+  outline: 2px solid rgb(var(--primary-6));
+  outline-offset: 1px;
+}
+
+/* Text controls: Arco filled input look. */
+.config-panels input:not([type='checkbox']):not([type='radio']),
+.config-panels select,
+.config-panels textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--config-control-height);
+  padding: 4px 12px;
+  color: var(--color-text-1);
+  font: inherit;
+  font-size: 14px;
+  background: var(--color-fill-2);
+  border: 1px solid transparent;
+  border-radius: var(--border-radius-small);
+  outline: none;
+  transition:
+    background-color 0.1s linear,
+    border-color 0.1s linear;
+}
+.config-panels select[multiple] {
+  min-height: 96px;
+  padding: 4px 8px;
+}
+.config-panels textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+.config-panels input:not([type='checkbox']):not([type='radio']):hover,
+.config-panels select:hover,
+.config-panels textarea:hover {
+  background: var(--color-fill-3);
+}
+.config-panels input:not([type='checkbox']):not([type='radio']):focus,
+.config-panels select:focus,
+.config-panels textarea:focus {
+  background: var(--color-bg-2);
+  border-color: rgb(var(--primary-6));
+  box-shadow: 0 0 0 0 var(--color-primary-light-2);
+}
+.config-panels input:disabled,
+.config-panels select:disabled,
+.config-panels textarea:disabled,
+.config-panels fieldset:disabled input,
+.config-panels fieldset:disabled select,
+.config-panels fieldset:disabled textarea {
+  color: var(--color-text-4);
+  background: var(--color-fill-2);
+  cursor: not-allowed;
+}
+.config-panels input[type='checkbox'],
+.config-panels input[type='radio'] {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: rgb(var(--primary-6));
+}
+
+/* Edit forms: labels flow into responsive columns, actions stay inline. */
+.config-panels fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+  min-width: 0;
+  margin: 8px 0;
+  padding: 12px 16px 4px;
+  border: 1px solid var(--color-border-2);
+  border-radius: var(--border-radius-small);
+}
+.config-panels fieldset > legend {
+  padding: 0 6px;
+  color: var(--color-text-1);
+  font-weight: 500;
+}
+.config-panels fieldset > * {
+  min-width: 0;
+}
+.config-panels fieldset > :is(p, ul, div, h4, details, fieldset, section) {
+  flex-basis: 100%;
+}
+.config-panels fieldset > button {
+  margin: 0 0 8px;
+}
+.config-panels label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--color-text-2);
+  font-size: 13px;
+}
+.config-panels fieldset > label,
+.config-panels fieldset > div > label {
+  flex: 1 1 220px;
+  max-width: 100%;
+}
+/* A tall multi-select gets its own row so the neighbouring fields stay aligned. */
+.config-panels fieldset > label:has(> select[multiple]) {
+  flex-basis: 100%;
+}
+.config-panels label:has(> input[type='checkbox']),
+.config-panels label:has(> input[type='radio']) {
+  flex: 0 1 auto;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--config-control-height);
+  color: var(--color-text-1);
+  font-size: 14px;
+}
+.config-panels div:has(> label) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 12px;
+}
+.config-panels div:has(> label) > button {
+  margin: 0;
+}
+.config-panels div:has(> label) > label:not(:has(> input[type='checkbox'])) {
+  flex: 1 1 200px;
+}
+
+.config-panels details summary {
+  color: rgb(var(--primary-6));
+  cursor: pointer;
+}
+.config-panels pre {
+  max-height: 320px;
+  margin: 6px 0 0;
+  padding: 8px 12px;
+  overflow: auto;
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--color-fill-1);
+  border-radius: var(--border-radius-small);
+}
+
+/* Field detail: the panels follow the object form, stacked like the form tabs. */
+.field-config-panels {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  padding: 12px 0;
+}
+.field-config-panels > p {
+  margin: 0;
+}
