@@ -136,7 +136,7 @@ func main() {
 			defer cancel()
 			_ = s.Shutdown(c)
 		}()
-		log.Printf("XH-SKY API listening on %s", addr)
+		log.Printf("sky-xhsoft-bos API listening on %s", addr)
 		e = s.ListenAndServe()
 		if errors.Is(e, http.ErrServerClosed) {
 			e = nil
@@ -179,7 +179,7 @@ func serveWeb(ctx context.Context) error {
 		defer cancel()
 		_ = s.Shutdown(c)
 	}()
-	log.Printf("XH-SKY web listening on %s (dist %s, api %s)", addr, dist, raw)
+	log.Printf("sky-xhsoft-bos web listening on %s (dist %s, api %s)", addr, dist, raw)
 	if e = s.ListenAndServe(); errors.Is(e, http.ErrServerClosed) {
 		return nil
 	}

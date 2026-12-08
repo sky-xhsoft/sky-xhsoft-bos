@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "XH-SKY R0 API",
+    "title": "sky-xhsoft-bos R0 API",
     "version": "0.1.0",
     "description": "动态实体字段以GET /api/meta/{table}为契约；未发布表/字段不可访问；只写xhsky_dev数据库。"
   },
@@ -1771,7 +1771,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "原 XH-SKY 起始行（从0开始，pc.scrollPage）；-1 为末页，即最后 page_size 行（start = total - page_size）；超出范围按末页处理；响应返回实际 start"
+            "description": "原 sky-xhsoft-bos 起始行（从0开始，pc.scrollPage）；-1 为末页，即最后 page_size 行（start = total - page_size）；超出范围按末页处理；响应返回实际 start"
           },
           {
             "name": "page_size",
@@ -1807,7 +1807,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "JSON：文本、数值/日期范围、选项数组 IN、引用 WReferenceSelection；rules 按当前权限和来源固定过滤重新编译，参数化查询；总长度最多12000字节。；{\"input\": 文本} 按原 XH-SKY 条件语法解析（QueryUtils.toSQLClause / Expression.parseORExpr：= != * ? % is null in、数字 > < >= <= ~、日期 YYYYMMDD 与 ~ 区间；空格/逗号分隔为“或”，超过 20 项为 IN；引用字段匹配被引用表录入键；大写字段转大写）；{\"quick\": 文本} 为子表快速查找（单一条件，不拆分）"
+            "description": "JSON：文本、数值/日期范围、选项数组 IN、引用 WReferenceSelection；rules 按当前权限和来源固定过滤重新编译，参数化查询；总长度最多12000字节。；{\"input\": 文本} 按原 sky-xhsoft-bos 条件语法解析（QueryUtils.toSQLClause / Expression.parseORExpr：= != * ? % is null in、数字 > < >= <= ~、日期 YYYYMMDD 与 ~ 区间；空格/逗号分隔为“或”，超过 20 项为 IN；引用字段匹配被引用表录入键；大写字段转大写）；{\"quick\": 文本} 为子表快速查找（单一条件，不拆分）"
           },
           {
             "name": "parent_table",

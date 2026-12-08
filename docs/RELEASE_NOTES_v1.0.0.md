@@ -1,4 +1,4 @@
-# XH-SKY v1.0.0 发布说明
+# sky-xhsoft-bos v1.0.0 发布说明
 
 **发布版本**：`v1.0.0`  
 **发布日期**：2026-12-08  
@@ -8,7 +8,7 @@
 
 ## 一、版本范围与核心能力
 
-XH-SKY v1.0.0 是基于元数据驱动重构的业务平台首个正式基线版本，包含服务端单二进制 `xh-sky`（`api` / `worker` / `web` / `install` / `migrate` / `publish`）与 Vue 3 前端：
+sky-xhsoft-bos v1.0.0 是基于元数据驱动重构的业务平台首个正式基线版本，包含服务端单二进制 `xh-sky`（`api` / `worker` / `web` / `install` / `migrate` / `publish`）与 Vue 3 前端：
 
 1. **元数据与发布内核**
    - 草稿（`public`）与运行投影（`xhsky_meta_runtime`）双 schema 隔离，发布事务全量校验并通知进程刷新。

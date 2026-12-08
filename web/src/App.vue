@@ -303,13 +303,13 @@ onUnmounted(() => {
 })
 </script>
 <template>
-  <div v-if="booting" class="boot-screen">正在连接 XH-SKY…</div>
+  <div v-if="booting" class="boot-screen">正在连接 sky-xhsoft-bos…</div>
   <main v-else-if="!user" class="login-screen">
     <section class="login-story">
-      <a class="brand login-brand" href="/" aria-label="XH-SKY 首页">
+      <a class="brand login-brand" href="/" aria-label="sky-xhsoft-bos 首页">
         <span class="brand-mark">X</span>
         <span>
-          XH-SKY
+          sky-xhsoft-bos
           <span class="brand-dot">.</span>
         </span>
       </a>
@@ -321,7 +321,7 @@ onUnmounted(() => {
     <section class="login-panel">
       <div class="mobile-brand">
         <span class="brand-mark">X</span>
-        XH-SKY.
+        sky-xhsoft-bos.
       </div>
       <div class="login-form-wrap">
         <h2 aria-label="登录工作空间">登录</h2>
@@ -329,7 +329,7 @@ onUnmounted(() => {
           <span v-if="loginModuleCaption" class="mobile-login-modules">
             {{ loginModuleCaption }}
           </span>
-          <span class="login-instruction">使用 XH-SKY 账号登录</span>
+          <span class="login-instruction">使用 sky-xhsoft-bos 账号登录</span>
         </p>
         <a-alert v-if="error" type="error" class="error-alert">{{ error }}</a-alert>
         <form @submit.prevent="login">
@@ -375,17 +375,17 @@ onUnmounted(() => {
             {{ environment.name }}
             <span>·</span>
           </template>
-          XH-SKY
+          sky-xhsoft-bos
         </div>
       </div>
     </section>
   </main>
   <div v-else class="app-shell">
     <header class="topbar">
-      <a class="brand shell-brand" href="/" aria-label="XH-SKY 首页" @click.prevent="setHome(true)">
+      <a class="brand shell-brand" href="/" aria-label="sky-xhsoft-bos 首页" @click.prevent="setHome(true)">
         <span class="brand-mark">X</span>
         <span>
-          XH-SKY
+          sky-xhsoft-bos
           <span class="brand-dot">.</span>
         </span>
       </a>

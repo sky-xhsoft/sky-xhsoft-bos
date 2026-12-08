@@ -10,7 +10,7 @@ var systemHelp = struct {
 	Source string      `json:"source"`
 	Topics []helpTopic `json:"topics"`
 }{
-	Source: "随 XH-SKY 新系统发布。内容依据本系统的操作流程与仓库文档《引用布局与系统命令》《权限接口》。",
+	Source: "随 sky-xhsoft-bos 新系统发布。内容依据本系统的操作流程与仓库文档《引用布局与系统命令》《权限接口》。",
 	Topics: []helpTopic{
 		{"navigation", "导航、查询与收藏", []string{
 			"从顶部选择模块，再从左侧目录打开页面。手机上先打开菜单。",
