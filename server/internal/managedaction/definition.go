@@ -13,10 +13,12 @@ import (
 )
 
 type Parameter struct {
-	Key      string `json:"key"`
-	Label    string `json:"label"`
-	Required bool   `json:"required"`
-	Table    string `json:"table,omitempty"`
+	Key      string   `json:"key"`
+	Label    string   `json:"label"`
+	Type     string   `json:"type,omitempty"`
+	Required bool     `json:"required"`
+	Table    string   `json:"table,omitempty"`
+	Options  []string `json:"options,omitempty"`
 }
 
 // Options are SYS_ACTION.MANAGED_OPTIONS: the declared parameters, the
@@ -70,6 +72,11 @@ func (o Options) Validate(source string, forms map[string]bool) error {
 	}
 	params := map[string]bool{}
 	for _, p := range o.Parameters {
+		switch p.Type {
+		case "", "string", "number", "date", "boolean", "select", "reference":
+		default:
+			return fmt.Errorf("参数 %q 类型无效", p.Key)
+		}
 		if !meta.ValidIdentifier(p.Key) || p.Label == "" || params[p.Key] || (p.Table != "" && !forms[p.Table]) || (len(events) > 0 && p.Required) {
 			return fmt.Errorf("参数 %q 无效、重复或无法由事件提供", p.Key)
 		}

@@ -29,6 +29,8 @@ export interface ShellModule {
   /** The menu entry whose target is the home (directory nav_home). */
   home_menu?: string
   id: number
+  app_key?: string
+  config_name?: string
   name: string
   sidebar_style?: 'standard' | 'report'
   tag?: string

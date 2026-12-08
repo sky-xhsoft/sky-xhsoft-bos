@@ -3,6 +3,7 @@ import type { User } from './types'
 export type RequestOptions = { headers?: Record<string, string>; signal?: AbortSignal }
 export type ApiOptions = Record<string, string> | RequestOptions
 let csrf = ''
+let authenticated = false
 let policyVersion = ''
 let session = 0
 let revision = 0
@@ -11,6 +12,11 @@ type Pending = { controller: AbortController; promise: Promise<Result>; users: n
 const inflight = new Map<string, Pending>()
 const active = new Set<AbortController>()
 const completed = new Map<string, Result>()
+
+/** Whether an authenticated user session is currently active. */
+export function hasSession() {
+  return authenticated
+}
 
 /** The session's CSRF token, for requests that cannot use api() (e.g. uploads with progress). */
 export function csrfToken() {
@@ -25,6 +31,7 @@ function invalidate() {
 window.addEventListener('xhsky-policy-changed', invalidate)
 window.addEventListener('xhsky-favorites-changed', invalidate)
 export function setUser(user: User | null) {
+  authenticated = user !== null
   csrf = user?.csrf ?? ''
   policyVersion = ''
   session++

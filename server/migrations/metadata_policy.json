@@ -47,6 +47,7 @@
     "b_audit",
     "b_display_binding",
     "b_groupperm",
+    "sys_groupperm_draft",
     "b_policy_state",
     "b_security_admin",
     "b_sequence_request",

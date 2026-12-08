@@ -21,6 +21,7 @@ var PublicationTables = []string{
 	"sys_sms_report_binding", "sys_report_navigation", "sys_form_print_binding",
 	"sys_form_profile", "sys_form_role", "sys_form_ui_binding", "sys_command_binding", "sys_reference_label_field",
 	"sys_validation_rule", "sys_unique_rule", "sys_field_calc", "sys_form_parameter",
+	"sys_table_hook", "sys_kanban_layout",
 }
 
 func IsConfiguration(table string) bool {

@@ -110,10 +110,22 @@ export function useObjectEditor() {
       else void run()
     })
   }
-  function requestOpen(table: string, id: number | null, parent?: View['parent'], push = false) {
-    return withDiscard(() => open(table, id, parent, push))
+  function requestOpen(
+    table: string,
+    id: number | null,
+    parent?: View['parent'],
+    push = false,
+    defaults?: Record<string, unknown>,
+  ) {
+    return withDiscard(() => open(table, id, parent, push, defaults))
   }
-  async function open(table: string, id: number | null, parent?: View['parent'], push = false) {
+  async function open(
+    table: string,
+    id: number | null,
+    parent?: View['parent'],
+    push = false,
+    defaults?: Record<string, unknown>,
+  ) {
     policyPending = false
     const generation = ++loadGeneration
     const signal = reads.start()
@@ -150,6 +162,9 @@ export function useObjectEditor() {
       }
       tab.value = nextModel.tabs[0]?.table ?? ''
       const nextForm = screen?.record ?? defaultForm(nextModel)
+      if (id === null && defaults) {
+        Object.assign(nextForm, defaults)
+      }
       if (signal.aborted || generation !== loadGeneration) return
       if (id !== null) applyRecordPermissions(model.value, nextForm)
       if (screen) fixedParentKey.value = screen.parent_key

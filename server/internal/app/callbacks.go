@@ -55,13 +55,29 @@ func (a *App) legacyCallback(r *http.Request, tx pgx.Tx, table, event string, id
 					return err
 				}
 			}
-			// Only the directory created for this form is eligible. An explicitly
-			// shared directory retains its independently configured permissions.
-			_, err = tx.Exec(r.Context(), `insert into public.b_groupperm(group_id,sys_directory_id,permission)
-				select g.id,d.id,31 from public.sys_table t join public.sys_directory d on d.id=t.sys_directory_id and d.sys_table_id=t.id
-				join public.xhsky_user u on u.id=$2 join public.xhsky_group_user gu on gu.user_id=u.id
-				join public.xhsky_group g on g.id=gu.group_id and g.isactive and coalesce(g.sys_client_id,0)=coalesce(u.sys_client_id,0)
-				where t.id=$1 on conflict(group_id,sys_directory_id) do nothing`, id, current(r).ID)
+			// Route draft form default grants into sys_groupperm_draft when V2 is migrated.
+			var hasDraftPerm bool
+			if err = tx.QueryRow(r.Context(), `select to_regclass('public.sys_groupperm_draft') is not null`).Scan(&hasDraftPerm); err != nil {
+				return err
+			}
+			if hasDraftPerm {
+				_, err = tx.Exec(r.Context(), `insert into public.sys_groupperm_draft(
+					subsystem_id, group_id, sys_directory_id, permission)
+					select t.subsystem_id, g.id, d.id, 31
+					from public.sys_table t
+					join public.sys_directory d on d.id=t.sys_directory_id and d.sys_table_id=t.id
+					join public.xhsky_user u on u.id=$2
+					join public.xhsky_group_user gu on gu.user_id=u.id
+					join public.xhsky_group g on g.id=gu.group_id and g.isactive
+						and coalesce(g.sys_client_id,0)=coalesce(u.sys_client_id,0)
+					where t.id=$1 on conflict(group_id, sys_directory_id) do nothing`, id, current(r).ID)
+			} else {
+				_, err = tx.Exec(r.Context(), `insert into public.b_groupperm(group_id,sys_directory_id,permission)
+					select g.id,d.id,31 from public.sys_table t join public.sys_directory d on d.id=t.sys_directory_id and d.sys_table_id=t.id
+					join public.xhsky_user u on u.id=$2 join public.xhsky_group_user gu on gu.user_id=u.id
+					join public.xhsky_group g on g.id=gu.group_id and g.isactive and coalesce(g.sys_client_id,0)=coalesce(u.sys_client_id,0)
+					where t.id=$1 on conflict(group_id,sys_directory_id) do nothing`, id, current(r).ID)
+			}
 		}
 		return err
 	}

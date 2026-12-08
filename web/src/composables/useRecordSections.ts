@@ -36,6 +36,7 @@ export function useRecordSections(
   childDirty: () => boolean | undefined,
   tabs: Ref<Tab[]> = computed(() => editor.model.value?.tabs ?? []),
   initialCounts?: Ref<Record<string, number>>,
+  preferredSection?: () => string | undefined,
 ) {
   const { current, loading, saving, error } = editor
   const objectSection = ref('fields')
@@ -110,13 +111,15 @@ export function useRecordSections(
       if (busy) return
       // A policy refresh (e.g. saving an option row) or a late FILTER response can
       // replace tabs on the same record. Keep a still-valid selected child visible.
+      const validSections = ['fields', 'logs', ...tabs.value.map((child) => child.table)]
+      const preferred = preferredSection?.()
       if (
         table !== previousTable ||
         id !== previousID ||
         wasBusy ||
-        !['fields', 'logs', ...tabs.value.map((child) => child.table)].includes(objectSection.value)
+        !validSections.includes(objectSection.value)
       )
-        objectSection.value = 'fields'
+        objectSection.value = preferred && validSections.includes(preferred) ? preferred : 'fields'
       childCounts.value = { ...initialCounts?.value }
       if (!initialCounts) void readCounts(tabs.value.map((child) => child.table))
     },

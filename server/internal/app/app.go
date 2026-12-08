@@ -76,6 +76,7 @@ func New(db *pgxpool.Pool) *App {
 	a.calcRoutes()
 	a.stateRoutes()
 	a.recordMergeRoutes()
+	a.registerStudioRoutes()
 	a.route("GET /api/forms/{id}/table-sql", true, a.formSQL)
 	a.route("POST /api/forms/{id}/table-sql/{operation}", true, a.formSQL)
 	a.route("GET /api/meta/{table}", true, a.metadata)

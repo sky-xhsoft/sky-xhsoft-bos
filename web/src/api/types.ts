@@ -6,6 +6,8 @@ export interface User {
   csrf: string
   /** sys_param portal.environment_name / portal.environment_short; blank hides the badge. */
   environment?: Environment
+  capabilities?: Record<string, boolean>
+  is_admin?: boolean
 }
 export interface Environment {
   name: string

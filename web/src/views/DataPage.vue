@@ -36,6 +36,7 @@ import { useObjectEditor } from '../composables/useObjectEditor'
 import { useChildTabPlacement, useRecordTabs } from '../composables/useRecordTabs'
 import { useRecordAccess, useRecordSections } from '../composables/useRecordSections'
 import RecordDialogTitle from '../components/object/RecordDialogTitle.vue'
+import RecordSurface from '../components/object/RecordSurface.vue'
 import RecordNavigation from '../components/object/RecordNavigation.vue'
 import RecordSectionTabs from '../components/object/RecordSectionTabs.vue'
 import SingleCopyNotice from '../modules/listops/SingleCopyNotice.vue'
@@ -47,6 +48,9 @@ const props = defineProps<{
   table: string
   initialFilter?: Record<string, unknown>
   initialLayout?: number
+  initialTab?: string
+  defaultValues?: Record<string, unknown>
+  embedded?: boolean
   label: string
   recordParent?: ListCopySource['parent']
   record?: { table: string; id: number | null }
@@ -118,6 +122,7 @@ const { objectSection, childCounts, changeSection, refreshChildCount } = useReco
   childDirty,
   recordTabs,
   initialChildCounts,
+  () => props.initialTab,
 )
 function allowParentAction() {
   if (!childDirty()) return true
@@ -268,13 +273,15 @@ function requestOpen(
   id: number | null,
   parent?: import('../api').ParentRecord,
   push = false,
+  defaults?: Record<string, unknown>,
 ) {
-  return editor.withDiscard(() => editor.open(table, id, parent, push), childDirty())
+  return editor.withDiscard(() => editor.open(table, id, parent, push, defaults), childDirty())
 }
 watch(
   () => props.record,
   (record) => {
-    if (record) void requestOpen(record.table, record.id, props.recordParent)
+    if (record)
+      void requestOpen(record.table, record.id, props.recordParent, false, props.defaultValues)
   },
   { immediate: true },
 )
@@ -429,18 +436,14 @@ onUnmounted(() => window.removeEventListener('xhsky-c-refresh', refreshSource))
       :source="listModel?.download_source"
       :table="table"
     />
-    <a-modal
+    <RecordSurface
       v-if="current"
-      role="dialog"
-      aria-modal="true"
-      :visible="true"
+      :embedded="embedded"
       width="var(--density-dialog-record-width)"
       :modal-style="{ maxWidth: 'calc(100vw - 24px)' }"
       :title="
         (model?.ui?.['object-title'] || model?.path || label) + ' - ' + (model?.label ?? label)
       "
-      :footer="true"
-      :mask-closable="false"
       :modal-class="['object-modal', 'record-modal', { 'record-modal-max': dialogMaximized }]"
       @cancel="back"
     >
@@ -728,7 +731,7 @@ onUnmounted(() => window.removeEventListener('xhsky-c-refresh', refreshSource))
           <a-button v-if="copyState?.fromList" :disabled="saving" @click="back">关闭</a-button>
         </div>
       </template>
-    </a-modal>
+    </RecordSurface>
     <a-modal
       v-if="related"
       role="dialog"
